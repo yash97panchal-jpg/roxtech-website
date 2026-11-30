@@ -6,7 +6,7 @@
     "deploy": "npx --yes wrangler@4.166.0 deploy"
   },
   "devDependencies": {
-    "cf": "1.0.0-rc.2"
+    "cf": "1.0.0-rc.6"
   },
   "type": "module",
   "dependencies": {

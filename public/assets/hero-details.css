@@ -1,0 +1,225 @@
+/* Finish and entrance motion for the homepage emblem. */
+#scene3d .scene-floor {
+  background:
+    linear-gradient(#78a7cc22 1px, transparent 1px) 0 0 / 50px 50px,
+    linear-gradient(90deg, #78a7cc22 1px, transparent 1px) 0 0 / 50px 50px,
+    radial-gradient(ellipse at center, #122641 10%, transparent 70%);
+}
+
+#scene3d .tower {
+  animation: tower-settle 1.15s cubic-bezier(.22, .61, .36, 1) backwards;
+  animation-delay: calc(var(--d, 0s) * .12);
+}
+
+#scene3d .tower .fr {
+  box-shadow: inset 1px 0 #d0ecff47, inset -2px 0 #0b2f5a66;
+}
+
+#scene3d .tower .tp {
+  background: linear-gradient(135deg, #91bfdc, #558cb4);
+  border-color: #c8e5f283;
+}
+
+#scene3d .tower .fr::after {
+  inset: 0 auto 0 8%;
+  width: 36%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #ddf3ff40, transparent);
+  animation: tower-reflection 8s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+}
+
+#scene3d .tower::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -32px;
+  height: 64px;
+  pointer-events: none;
+  transform: rotateX(90deg) translateZ(-1px);
+  background: radial-gradient(ellipse, #030a14bc 22%, transparent 72%);
+}
+
+#scene3d .scene-floor::after {
+  content: "";
+  position: absolute;
+  inset: 22%;
+  border: 1px solid #82abc999;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: stage-ripple 1.55s ease-out .2s backwards;
+}
+
+@keyframes tower-settle {
+  0% { transform: translate3d(0, 9px, var(--z)); }
+  52% { transform: translate3d(0, -18px, var(--z)); }
+  100% { transform: translateZ(var(--z)); }
+}
+
+@keyframes stage-ripple {
+  0% { transform: scale(.68); opacity: 0; }
+  22% { opacity: .7; }
+  100% { transform: scale(1.36); opacity: 0; }
+}
+
+@keyframes tower-reflection {
+  0%, 100% { transform: translateX(0); opacity: .14; }
+  50% { transform: translateX(100%); opacity: .65; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scene3d .tower, #scene3d .tower .fr::after, #scene3d .scene-sway,
+  #scene3d .scene-floor::after { animation: none; }
+}
+
+/* Circuit traces follow the logo artwork inside the front of each tower. */
+.hero-circuit-defs { position: absolute; overflow: hidden; pointer-events: none; }
+#scene3d .hero-circuit {
+  position: absolute;
+  inset: 8% 9% 0;
+  width: 82%;
+  height: 92%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+#scene3d .hero-circuit__trace { stroke: #b0e5ff; stroke-width: 1.1; opacity: .58; }
+#scene3d .hero-circuit__flow {
+  stroke: #e6f8ff;
+  stroke-width: 1.65;
+  stroke-dasharray: 8 92;
+  stroke-dashoffset: 100;
+  animation: hero-circuit-flow 4.8s linear infinite;
+  animation-delay: calc(0s - var(--d, 0s));
+}
+#scene3d .tower:nth-last-child(-n+2) .hero-circuit { transform: scaleX(-1); }
+
+@keyframes hero-circuit-flow {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scene3d .hero-circuit__flow { display: none; animation: none; }
+}
+
+/* The tower profiles and front artwork use the proportions of the RoxTech mark. */
+#scene3d {
+  --logo-midpoint: 137.46px;
+  perspective-origin: 50% 50%;
+}
+#scene3d .scene-rig {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  transform-origin: 0 0;
+  transform: scale(var(--scale)) rotateX(calc(var(--my, 0) * 10deg))
+    rotateY(calc(var(--mx, 0) * 26deg));
+}
+#scene3d .scene-sway {
+  top: var(--logo-midpoint);
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #scene3d { touch-action: pan-y pinch-zoom; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #scene3d .scene-rig { transform: scale(var(--scale)); }
+}
+
+#scene3d .tower {
+  --bar-depth: 24px;
+  --half-depth: calc(var(--bar-depth) / 2);
+  width: var(--bar-width);
+  left: calc(var(--x) - var(--bar-width) / 2);
+}
+
+#scene3d .tower .fr, #scene3d .tower .bk {
+  width: var(--bar-width);
+  border: 0;
+  clip-path: polygon(0 var(--left-top), 100% var(--right-top), 100% 100%, 0 100%);
+}
+
+#scene3d .tower .fr {
+  transform: translateZ(var(--half-depth));
+  background: url("/assets/roxtech-symbol-clean.webp") var(--art-x) var(--art-y) / 296.96px 281.3px no-repeat, #0c2745;
+  box-shadow: none;
+}
+
+#scene3d .tower .bk {
+  transform: rotateY(180deg) translateZ(var(--half-depth));
+  clip-path: polygon(0 var(--right-top), 100% var(--left-top), 100% 100%, 0 100%);
+  background: var(--c2);
+}
+
+#scene3d .tower .lf, #scene3d .tower .rt {
+  width: var(--bar-depth);
+  left: calc((var(--bar-width) - var(--bar-depth)) / 2);
+  border: 1px solid #79aac34f;
+  background: linear-gradient(180deg, var(--c1), var(--c2));
+}
+#scene3d .tower .lf {
+  top: var(--left-top);
+  height: calc(100% - var(--left-top));
+  transform: rotateY(-90deg) translateZ(calc(var(--bar-width) / 2));
+}
+#scene3d .tower .rt {
+  top: var(--right-top);
+  height: calc(100% - var(--right-top));
+  transform: rotateY(90deg) translateZ(calc(var(--bar-width) / 2));
+}
+#scene3d .tower .tp {
+  top: var(--roof-center);
+  width: var(--bar-width);
+  height: var(--bar-depth);
+  transform: translateZ(calc(-1 * var(--half-depth))) skewY(var(--roof-angle)) rotateX(90deg);
+  background: linear-gradient(90deg, #4781a8, #78b9d8);
+  border-color: #9ed3e494;
+}
+
+#scene3d .hero-circuit__trace { opacity: .32; }
+
+/* Keep the canvas on its own paint layer during browser zoom. */
+.hero-binary-canvas { transform: translateZ(0); }
+#scene3d.hero-motion-paused .bin-col,
+#scene3d.hero-motion-paused .hero-circuit__flow,
+#scene3d.hero-motion-paused .tower .fr::after { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #scene3d .bin-col { animation: none !important; }
+}
+
+/* The RoxTech logo-bar highlight is clipped to the quotation label lettering. */
+.quote-scope-label {
+  display: inline-block;
+  max-width: 100%;
+  color: #b9d8f4;
+  font-size: 0.82rem;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .quote-scope-label {
+      background-image: linear-gradient(115deg,
+        #b9d8f4 32%, #91c9f4 39%, #d9f0ff 44%,
+        #ffffff 47%, #f7fbff 50%, #d1ebfc 54%, #b9d8f4 62%);
+      background-size: 280% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: quote-letter-wave 6.4s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes quote-letter-wave {
+  0% { background-position: 100% 0; }
+  46%, 100% { background-position: 0 0; }
+}

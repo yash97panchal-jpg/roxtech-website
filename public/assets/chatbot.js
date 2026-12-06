@@ -107,7 +107,7 @@
       <!-- Floating launcher button with 3D Company Symbol -->
       <button class="rox-chat-launcher" id="rox-chat-launcher" aria-label="Open RoxTech Assistant" aria-expanded="false" aria-controls="rox-chat-window">
         <span class="rox-chat-launcher-symbol-box">
-          <img src="assets/roxtech-symbol-trans.png" alt="RoxTech 3D Symbol" class="rox-chat-launcher-symbol" width="40" height="40">
+          <img src="assets/roxtech-symbol-trans.webp" alt="RoxTech 3D Symbol" class="rox-chat-launcher-symbol" width="40" height="40">
         </span>
         <svg class="rox-chat-launcher-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -117,7 +117,7 @@
 
       <!-- 8-Second Teaser Bubble -->
       <div class="rox-chat-teaser" id="rox-chat-teaser" role="status">
-        <img src="assets/roxtech-symbol-trans.png" alt="" width="20" height="20" class="rox-chat-teaser-symbol">
+        <img src="assets/roxtech-symbol-trans.webp" alt="" width="20" height="20" class="rox-chat-teaser-symbol">
         <span>Need help choosing a service?</span>
         <button class="rox-chat-teaser-close" id="rox-chat-teaser-close" aria-label="Dismiss teaser">&times;</button>
       </div>
@@ -128,7 +128,7 @@
         <div class="rox-chat-header">
           <div class="rox-chat-header-info">
             <div class="rox-chat-avatar-box">
-              <img src="assets/roxtech-symbol-trans.png" alt="RoxTech" width="26" height="26" class="rox-chat-avatar">
+              <img src="assets/roxtech-symbol-trans.webp" alt="RoxTech" width="26" height="26" class="rox-chat-avatar">
             </div>
             <div class="rox-chat-title-group">
               <h3 id="rox-chat-title">Rox Assistant</h3>
@@ -277,7 +277,7 @@
 
       if (msg.sender === 'bot') {
         const botAvatar = document.createElement('img');
-        botAvatar.src = 'assets/roxtech-symbol-trans.png';
+        botAvatar.src = 'assets/roxtech-symbol-trans.webp';
         botAvatar.alt = 'Rox';
         botAvatar.className = 'rox-chat-msg-avatar';
         msgEl.appendChild(botAvatar);
@@ -351,7 +351,7 @@
       const typingEl = document.createElement('div');
       typingEl.className = 'rox-chat-msg bot';
       const typingAvatar = document.createElement('img');
-      typingAvatar.src = 'assets/roxtech-symbol-trans.png';
+      typingAvatar.src = 'assets/roxtech-symbol-trans.webp';
       typingAvatar.alt = 'Rox';
       typingAvatar.className = 'rox-chat-msg-avatar';
       typingEl.appendChild(typingAvatar);

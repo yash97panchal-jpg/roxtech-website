@@ -1606,3 +1606,17 @@ body footer > .wrap > .rox-msme-badge:has(+ .legal) {
   order: 1;
   align-self: flex-start;
 }
+
+/* Capture touch drags within the logo while leaving the surrounding page scrollable. */
+.hero .rox-hero-drag-zone { display: none; }
+@media (any-pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .hero .rox-hero-drag-zone {
+    display: block;
+    position: absolute;
+    z-index: 6;
+    inset: 10% 12%;
+    max-width: 410px;
+    margin-inline: auto;
+    touch-action: none;
+  }
+}

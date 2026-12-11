@@ -8,27 +8,72 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hero = scene.closest('.hero') || scene;
   var stage = scene.closest('.hero-brand-stage') || scene.parentElement;
-  var raf = null, mx = 0, my = 0;
+  var touchTarget = stage.querySelector('.rox-hero-drag-zone');
+  var drag = null;
+  var frame = 0, lastFrame = 0;
+  var x = 0, y = 0, targetX = 0, targetY = 0;
 
-  // 1. Pointer Parallax for 3D Tower Scene
-  function applyParallax() {
-    raf = null;
-    scene.style.setProperty('--mx', mx.toFixed(3));
-    scene.style.setProperty('--my', my.toFixed(3));
+  function tilt(mx, my) {
+    targetX = mx;
+    targetY = my;
+    if (!frame) frame = requestAnimationFrame(applyTilt);
+  }
+
+  function applyTilt(now) {
+    var elapsed = lastFrame ? Math.min(40, now - lastFrame) : 16;
+    var blend = 1 - Math.exp(-elapsed / 78);
+    lastFrame = now;
+    x += (targetX - x) * blend;
+    y += (targetY - y) * blend;
+    var settled = Math.abs(targetX - x) < .005 && Math.abs(targetY - y) < .005;
+    if (settled) { x = targetX; y = targetY; }
+    scene.style.setProperty('--mx', x.toFixed(3));
+    scene.style.setProperty('--my', y.toFixed(3));
+    frame = settled ? 0 : requestAnimationFrame(applyTilt);
+    if (settled) lastFrame = 0;
+  }
+
+  function clamp(value, limit) {
+    return Math.min(limit, Math.max(-limit, value));
   }
 
   if (!reduce) {
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
-      my = ((e.clientY - r.top) / r.height - 0.5) * 2;
-      if (!raf) raf = requestAnimationFrame(applyParallax);
+    hero.addEventListener('pointermove', function (event) {
+      if (event.pointerType !== 'mouse' || drag) return;
+      var bounds = hero.getBoundingClientRect();
+      if (!bounds.width || !bounds.height) return;
+      tilt(
+        clamp((event.clientX - bounds.left) / bounds.width * 2 - 1, 1),
+        clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, 1)
+      );
     }, { passive: true });
 
-    hero.addEventListener('pointerleave', function () {
-      mx = 0; my = 0;
-      if (!raf) raf = requestAnimationFrame(applyParallax);
+    hero.addEventListener('pointerleave', function (event) {
+      if (event.pointerType === 'mouse' && !drag) tilt(0, 0);
     });
+
+    if (touchTarget) {
+      touchTarget.addEventListener('pointerdown', function (event) {
+        if (event.pointerType === 'mouse' || event.isPrimary === false || drag) return;
+        drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        touchTarget.setPointerCapture(event.pointerId);
+      });
+
+      touchTarget.addEventListener('pointermove', function (event) {
+        if (!drag || drag.id !== event.pointerId) return;
+        tilt(clamp((event.clientX - drag.x) / 42, 2.4), clamp((event.clientY - drag.y) / 28, 3.2));
+      }, { passive: true });
+
+      function endDrag(event) {
+        if (!drag || drag.id !== event.pointerId) return;
+        drag = null;
+        tilt(0, 0);
+      }
+
+      for (var type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+        touchTarget.addEventListener(type, endDrag);
+      }
+    }
   }
 
   // 2. Periodic Live Bit-Flipping for 3D Binary Wall

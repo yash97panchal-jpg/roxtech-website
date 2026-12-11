@@ -78,9 +78,15 @@
   .hero-brand-stage .scene-rig { margin-top:0; transform:scale(var(--scale)) rotateX(calc(var(--my,0)*3deg)) rotateY(calc(var(--mx,0)*8deg)); }
   .hero-brand-stage .scene-sway { animation:none; }
   .hero-brand-stage .scene-sway::before,.hero-brand-stage .scene-sway::after { top:-205px; }
-  .hero-brand-stage .hero-binary-canvas { mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 40%,transparent 95%) !important; -webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,#000 40%,transparent 95%) !important; }
+  .hero-brand-stage .hero-binary-canvas { mask-image:radial-gradient(ellipse 43% 44% at 50% 50%,#000 45%,transparent 100%) !important; -webkit-mask-image:radial-gradient(ellipse 43% 44% at 50% 50%,#000 45%,transparent 100%) !important; }
 
   .hero-brand-stage .scene-sway::after {
+    -webkit-mask: url('/assets/roxtech-symbol-clean.png') center/contain no-repeat !important;
+    mask: url('/assets/roxtech-symbol-clean.png') center/contain no-repeat !important;
+    mask-mode: alpha;
+    transform:translateZ(24px) !important;
+    filter:none !important;
+    clip-path:inset(0);
     background-image: repeating-linear-gradient(0deg,transparent 0 35px,rgba(56,189,248,.12) 40px,rgba(125,211,252,.7) 46px,rgba(224,242,254,.95) 49px,rgba(56,189,248,.35) 53px,transparent 61px,transparent 96px);
     background-size:100% 192px;
     background-repeat:repeat;
@@ -89,6 +95,7 @@
   }
   @keyframes roxHeroBarWaves { from {background-position:0 0;} to {background-position:0 -192px;} }
   @media(prefers-reduced-motion:reduce){.hero-brand-stage .scene-sway::after{animation:none;}}
+  .hero-brand-stage .scene-binary-wall { display:none !important; }
   </style>
 </head>
 <body>
@@ -422,7 +429,7 @@
   <!-- Lenis Inertial Smooth Scrolling & Interactive Scripts -->
   <script src="assets/lenis.min.js"></script>
   <script src="assets/rox.js?v=3.2"></script>
-  <script src="assets/hero3d.js?v=binary3" defer></script>
+  <script src="assets/hero3d.js?v=binary4" defer></script>
   <script src="assets/chatbot.js?v=3.2" defer></script>
 </body>
 </html>

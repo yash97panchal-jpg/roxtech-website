@@ -373,3 +373,21 @@ article.card img {
     opacity: 0.15;
   }
 }
+
+
+/* Homepage emblem: angled skyline with animated circuit traces. */
+.hero-brand-stage .scene-rig { transform: scale(var(--scale)) rotateX(calc(-5deg + var(--my,0)*3deg)) rotateY(calc(-10deg + var(--mx,0)*8deg)); }
+.hero-brand-stage .tower { --z:0px!important; }
+.hero-brand-stage .tower:nth-of-type(3) { --h:105px!important; --x:-148px!important; --roof:polygon(0 30%,100% 0,100% 100%,0 100%); }
+.hero-brand-stage .tower:nth-of-type(4) { --h:190px!important; --x:-74px!important; --roof:polygon(0 18%,100% 0,100% 100%,0 100%); }
+.hero-brand-stage .tower:nth-of-type(5) { --h:285px!important; --x:0px!important; --roof:polygon(0 12%,100% 0,100% 100%,0 100%); }
+.hero-brand-stage .tower:nth-of-type(6) { --h:210px!important; --x:74px!important; --roof:polygon(0 0,100% 18%,100% 100%,0 100%); }
+.hero-brand-stage .tower:nth-of-type(7) { --h:115px!important; --x:148px!important; --roof:polygon(0 0,100% 30%,100% 100%,0 100%); }
+.hero-brand-stage .tower .fr,.hero-brand-stage .tower .bk { clip-path:var(--roof); overflow:hidden; background:linear-gradient(90deg,rgba(6,18,38,.45),transparent 45%,rgba(56,189,248,.24)),repeating-linear-gradient(90deg,transparent 0 13px,rgba(56,189,248,.35) 13px 14px,transparent 14px 21px),linear-gradient(180deg,#147bb7,#071b3b); }
+.hero-brand-stage .tower .tp { visibility:hidden; }
+.hero-brand-stage .tower .rt,.hero-brand-stage .tower .lf { clip-path:var(--roof); }
+.hero-brand-stage .tower .fr::before { content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 28px,#7dd3fc 29px 30px,transparent 31px 47px);mask-image:repeating-linear-gradient(90deg,#000 0 3px,transparent 3px 12px,#000 12px 22px,transparent 22px 31px);opacity:.65;animation:roxCircuitFlow 3s linear infinite; }
+.hero-brand-stage .tower .fr::after { height:45%;background:linear-gradient(180deg,transparent,rgba(34,211,238,.18),rgba(186,230,253,.85) 48%,rgba(34,211,238,.18) 52%,transparent);animation-duration:3.8s; }
+@keyframes roxCircuitFlow { from{background-position:0 0}to{background-position:0 -47px} }
+.hero-brand-stage .hero-binary-canvas { opacity:.85; }
+@media(prefers-reduced-motion:reduce){.hero-brand-stage .tower .fr::before,.hero-brand-stage .tower .fr::after{animation:none}}

@@ -81,7 +81,7 @@
       }
       columns.push({
         x: i * 22 + 11,
-        y: Math.random() * height * -1,
+        y: Math.random() * height,
         speed: Math.random() * 1.6 + 1.2,
         length: len,
         chars: chars,
@@ -108,13 +108,15 @@
   resizeCanvas();
 
   // Animation Loop
-  var frameCount = 0;
-  function renderBinaryMatrix() {
+  var frameCount = 0, previousTime = 0;
+  function renderBinaryMatrix(time) {
     if (!isVisible) {
       animFrameId = null;
       return;
     }
 
+    var delta = previousTime ? Math.min(32, time - previousTime) / 16.667 : 1;
+    previousTime = time;
     frameCount++;
     ctx.clearRect(0, 0, width, height);
 
@@ -129,7 +131,7 @@
 
     for (var i = 0; i < columns.length; i++) {
       var col = columns[i];
-      col.y += col.speed;
+      col.y += col.speed * delta;
 
       // Random bit flipping inside active column
       if (frameCount % col.flipRate === 0) {
@@ -180,7 +182,7 @@
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         isVisible = entry.isIntersecting && !document.hidden;
-        if (isVisible && !animFrameId) {
+        if (!reduce && isVisible && !animFrameId) {
           animFrameId = requestAnimationFrame(renderBinaryMatrix);
         }
       });
@@ -193,9 +195,9 @@
       isVisible = false;
     } else {
       isVisible = true;
-      if (!animFrameId) animFrameId = requestAnimationFrame(renderBinaryMatrix);
+      if (!reduce && !animFrameId) animFrameId = requestAnimationFrame(renderBinaryMatrix);
     }
   });
 
-  animFrameId = requestAnimationFrame(renderBinaryMatrix);
+  if (!reduce) animFrameId = requestAnimationFrame(renderBinaryMatrix);
 })();

@@ -79,6 +79,16 @@
   .hero-brand-stage .scene-sway { animation:none; }
   .hero-brand-stage .scene-sway::before,.hero-brand-stage .scene-sway::after { top:-205px; }
   .hero-brand-stage .hero-binary-canvas { mask-image:radial-gradient(ellipse 95% 95% at 50% 50%,#000 45%,transparent 100%) !important; -webkit-mask-image:radial-gradient(ellipse 95% 95% at 50% 50%,#000 45%,transparent 100%) !important; }
+
+  .hero-brand-stage .scene-sway::after {
+    background-image: repeating-linear-gradient(0deg,transparent 0 35px,rgba(56,189,248,.12) 40px,rgba(125,211,252,.7) 46px,rgba(224,242,254,.95) 49px,rgba(56,189,248,.35) 53px,transparent 61px,transparent 96px);
+    background-size:100% 192px;
+    background-repeat:repeat;
+    background-position:0 0;
+    animation:roxHeroBarWaves 2.8s linear infinite;
+  }
+  @keyframes roxHeroBarWaves { from {background-position:0 0;} to {background-position:0 -192px;} }
+  @media(prefers-reduced-motion:reduce){.hero-brand-stage .scene-sway::after{animation:none;}}
   </style>
 </head>
 <body>

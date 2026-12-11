@@ -1632,3 +1632,14 @@ body footer .rox-msme-badge > strong {
   font-weight: 750;
 }
 body footer .rox-msme-badge > span { color: #b7cee5; font-size: .8rem; }
+
+/* Place the registration badge after the copyright row. */
+body footer > .wrap:has(> .rox-msme-badge + .legal) {
+  display: flex;
+  flex-direction: column;
+}
+body footer > .wrap > .rox-msme-badge:has(+ .legal) {
+  order: 1;
+  align-self: flex-start;
+  margin-block: .85rem 0;
+}

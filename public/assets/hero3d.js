@@ -127,10 +127,10 @@
       columns.push({
         x: i * 17 + 8.5,
         y: Math.random() * (FONT_SIZE + 2) + height,
-        speed: Math.random() * 0.35 + 0.55,
+        speed: Math.random() * 0.12 + 0.22,
         chars: chars,
         nextShift: 0,
-        shiftInterval: 350 + Math.random() * 200
+        shiftInterval: 800 + Math.random() * 300
       });
     }
   }
@@ -214,7 +214,7 @@
       // Reset column once entire stream travels past bottom
       if (col.y - col.chars.length * (FONT_SIZE + 2) > height) {
         col.y = Math.random() * -60 - 20;
-        col.speed = Math.random() * 0.35 + 0.55;
+        col.speed = Math.random() * 0.12 + 0.22;
       }
     }
 

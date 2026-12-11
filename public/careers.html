@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Careers & Engineering Culture | RoxTech</title>
-  <meta name="description" content="RoxTech careers information and general enquiries.">
+  <title>Careers | RoxTech</title>
+  <meta name="description" content="Send RoxTech a general career application and attach your résumé for future opportunities.">
   <meta name="theme-color" content="#060B13">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 
@@ -17,12 +17,13 @@
   <link rel="stylesheet" href="assets/rox-pro.css">
   <link rel="stylesheet" href="assets/rox-refresh.css">
   <link rel="stylesheet" href="assets/chatbot.css">
+  <link rel="stylesheet" href="/assets/careers.css">
   <!-- Open Graph / Social SEO -->
     <link rel="canonical" href="https://roxtech.online/careers">
   <!-- Open Graph / Social SEO -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Careers & Engineering Culture | RoxTech">
-  <meta property="og:description" content="Join RoxTech's engineering team. Explore remote career opportunities in full-stack web, custom ERP, cloud DevOps, mobile engineering, and data analytics.">
+  <meta property="og:title" content="Careers | RoxTech">
+  <meta property="og:description" content="Send RoxTech a general career application and attach your résumé for future opportunities.">
   <meta property="og:url" content="https://roxtech.online/careers">
   <meta property="og:image" content="https://roxtech.online/assets/roxtech-symbol-clean.png">
   <meta property="og:site_name" content="RoxTech">
@@ -69,28 +70,48 @@
     <section class="page-hero">
       <div class="wrap">
         <h1>Careers at RoxTech</h1>
-        <p>We have no open roles listed at the moment.</p>
-</div>
+        <p>Introduce yourself for future opportunities at RoxTech.</p>
+      </div>
     </section>
 
-    <!-- Engineering Culture & Benefits (Kora Bento Grid) -->
-    
-
-    <!-- Open Positions (Kora Career Cards) -->
-    
-
-    <!-- High-Converting CTA Box (Kora Book-a-Call Banner) -->
-    <section class="dark">
+    <section class="dark" aria-labelledby="application-title">
       <div class="wrap">
-        <div class="cta-box">
-          <h2>General career enquiries</h2>
-          <p>If you’d like to introduce yourself for future opportunities, send us your profile.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="mailto:hello@roxtech.online?subject=General%20career%20enquiry">Send your profile <span class="btn-arrow">→</span></a>
-          </div>
+        <div class="card career-card">
+          <h2 id="application-title">General application</h2>
+          <p>Tell us how to reach you and share your résumé. All fields are required unless marked optional.</p>
+          <form class="career-form" id="career-application" action="/api/careers/applications" method="post" enctype="multipart/form-data">
+            <label>Full name
+              <input name="name" autocomplete="name" maxlength="100" required>
+            </label>
+            <div class="career-form-grid">
+              <label>Email address
+                <input name="email" type="email" autocomplete="email" maxlength="254" required>
+              </label>
+              <label>Contact number
+                <input name="phone" type="tel" autocomplete="tel" maxlength="40" required>
+              </label>
+            </div>
+            <label>Résumé
+              <input name="resume" type="file" accept=".pdf,.doc,.docx" aria-describedby="resume-help" required>
+              <small id="resume-help">PDF, DOC or DOCX. Maximum file size 1 MB.</small>
+            </label>
+            <label>Tell us what kind of work interests you (optional)
+              <textarea name="message" rows="4" maxlength="1000"></textarea>
+            </label>
+            <p class="form-privacy">We use your details to review your application and contact you about suitable opportunities. <a href="/privacy">Privacy policy</a></p>
+            <button class="btn btn-primary" type="submit" disabled>Submit application <span class="btn-arrow" aria-hidden="true">→</span></button>
+            <p id="application-status" role="status" aria-live="polite"></p>
+            <noscript>Enable JavaScript to submit your application.</noscript>
+          </form>
         </div>
       </div>
     </section>
+    <dialog id="application-confirmation" class="application-dialog" aria-labelledby="application-confirmation-title">
+      <h2 id="application-confirmation-title">Thank you for applying</h2>
+      <p>We’ve received your application. Our team will contact you if a role matches your profile.</p>
+      <p id="application-reference"></p>
+      <form method="dialog"><button type="submit" class="btn btn-primary" autofocus>Done</button></form>
+    </dialog>
   </main>
 
   <!-- Multi-Column Authority Footer (Kora Style) -->
@@ -108,7 +129,6 @@
           
           <a href="/blog">Engineering Insights</a>
           <a href="/careers">Careers &amp; Culture</a>
-          <a href="/estimator">Project Cost Calculator</a>
         </div>
         <div>
           <h3>Services</h3>
@@ -143,5 +163,6 @@
   <script src="assets/lenis.min.js"></script>
   <script src="assets/rox.js"></script>
   <script src="assets/chatbot.js" defer></script>
+  <script src="/assets/careers.js" defer></script>
 </body>
 </html>

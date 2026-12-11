@@ -34,7 +34,7 @@ const now = () => Math.floor(Date.now() / 1000);
 function fixture(t, overrides = {}) {
   const sql = new DatabaseSync(':memory:');
   t.after(() => sql.close());
-  for (const file of ['booking-schema.sql', 'admin-schema.sql', 'inquiry-schema.sql']) {
+  for (const file of ['booking-schema.sql', 'admin-schema.sql', 'inquiry-schema.sql', 'careers-schema.sql']) {
     sql.exec(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'));
   }
   const env = {
@@ -352,9 +352,39 @@ test('public project inquiries are validated, persisted once, and private', asyn
   assert.equal((await submit('/api/contact', submission)).status, 201);
   assert.equal((await submit('/api/contact', submission)).status, 200);
   assert.equal((await submit('/api/contact', { ...submission, message: 'A different project.' })).status, 409);
-  assert.equal((await submit('/api/leads', { ...submission, request_id: crypto.randomUUID(), estimated_budget: '₹50,000' })).status, 201);
+  assert.equal((await submit('/api/leads', { ...submission, request_id: crypto.randomUUID(), estimated_budget: '₹50,000' })).status, 410);
   const rows = sql.prepare('SELECT source, email FROM project_inquiries ORDER BY source').all();
-  assert.deepEqual(rows.map(row => [row.source, row.email]), [['contact', 'test@example.com'], ['estimator', 'test@example.com']]);
+  assert.deepEqual(rows.map(row => [row.source, row.email]), [['contact', 'test@example.com']]);
   assert.equal((await request('/api/contact')).status, 401);
   assert.equal((await request('/api/health')).status, 200);
+});
+
+test('career applications validate uploads, persist once, and stay private', async t => {
+  const { request, sql } = fixture(t);
+  const id = crypto.randomUUID();
+  const send = (file, attachment = 'resume.pdf', requestOrigin = origin, phone = '+91 12345 67890') => {
+    const body = new FormData();
+    for (const [key, value] of Object.entries({
+      request_id: id, name: 'Test Applicant', email: 'applicant@example.com', phone,
+    })) body.set(key, value);
+    if (file) body.set('resume', new Blob([file]), attachment);
+    return request('/api/careers/applications', { method: 'POST', headers: { Origin: requestOrigin }, body });
+  };
+  const pdf = '%PDF-1.4\n%%EOF';
+  assert.equal((await send(null)).status, 400);
+  assert.equal((await send('fake')).status, 400);
+  assert.equal((await send(pdf, 'resume.html')).status, 400);
+  assert.equal((await send(pdf, 'resume.pdf', 'https://example.com')).status, 403);
+  assert.equal((await send(pdf, 'resume.pdf', origin, '555')).status, 400);
+  assert.equal((await send(new Uint8Array(1024 * 1024 + 1))).status, 400);
+  const sent = await send(pdf);
+  assert.equal(sent.status, 201);
+  assert.equal((await sent.json()).reference, id);
+  assert.equal((await send(pdf)).status, 200);
+  assert.equal((await send(pdf + ' updated')).status, 409);
+  const stored = sql.prepare('SELECT resume_data FROM career_applications').all();
+  assert.equal(stored.length, 1);
+  assert.equal(atob(stored[0].resume_data), pdf);
+  assert.equal((await request('/api/careers/applications')).status, 401);
+  assert.equal((await request('/api/admin/resumes/' + id)).status, 401);
 });

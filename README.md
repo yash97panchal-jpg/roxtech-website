@@ -33,7 +33,7 @@ The first approval turns on passkey checks for the owner. The owner then verifie
 
 ## Inquiries and releases
 
-Apply `inquiry-schema.sql` once to the `BOOKINGS` database before deploying the inquiry endpoints. Homepage and contact inquiries use `POST /api/contact`, and estimator requests use `POST /api/leads`. The authenticated Inquiries tab shows the newest 100 requests. Saving an inquiry does not send an email.
+Apply `inquiry-schema.sql` once to the `BOOKINGS` database before deploying the inquiry endpoints. Homepage and contact inquiries use `POST /api/contact`. The authenticated Inquiries tab shows the newest 100 requests. Saving an inquiry does not send an email.
 
 Run `npm test` before merging. For a local copy with isolated D1 data, run the following commands from the repository root.
 
@@ -47,3 +47,7 @@ npx wrangler@4.166.0 dev --local
 Use `/api/health` for HTTP uptime checks. Workers Logs captures explicit application errors. Automatic per-request logging is disabled.
 
 In **Workers & Pages → lingering-mountain-bef0 → Deployments**, select a known-good deployment to roll back code. Match the Worker version to the database schema. D1 Time Travel is a separate recovery mechanism. Record the current D1 bookmark before a restore and verify the expected timestamp, because restoring changes the production database. Keep OAuth credentials separate from Git in Cloudflare secrets and the owner's password manager.
+
+### Careers applications
+
+Apply `careers-schema.sql` to the `BOOKINGS` database before deployment. Applicants submit a résumé (PDF, DOC or DOCX, up to 1 MB) and their contact details. To access the latest 100 applications and download attachments, sign in to `/admin` and open **Talent Applications**. Submissions are stored in D1.

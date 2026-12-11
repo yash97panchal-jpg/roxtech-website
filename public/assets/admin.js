@@ -1,6 +1,7 @@
 const tabButtons = [...document.querySelectorAll('[data-admin-tab]')];
 const bookingsTable = document.getElementById('table-bookings');
 const inquiriesTable = document.getElementById('table-inquiries');
+const applicationsTable = document.getElementById('table-apps');
 const syncButton = document.getElementById('sync-admin-data');
 const statusMessage = document.getElementById('admin-status');
 const tabStyle = 'px-4 py-2 rounded-lg text-xs font-bold transition-colors';
@@ -90,11 +91,32 @@ function renderInquiries(inquiries, total) {
   }
 }
 
+function renderApplications(applications) {
+  applicationsTable.replaceChildren();
+  if (applications.length === 0) {
+    addText(applicationsTable.insertRow(), 'td', 'No career applications found.', 'p-6 text-center text-slate-400').colSpan = 5;
+    return;
+  }
+  for (const application of applications) {
+    const row = applicationsTable.insertRow();
+    addText(row, 'td', application.id.slice(0, 8), 'p-4 font-mono');
+    const contact = addText(row, 'td', application.name, 'p-4 font-semibold');
+    addText(contact, 'div', application.email, 'text-slate-600');
+    addText(contact, 'div', application.phone, 'text-slate-600');
+    addText(row, 'td', application.message || '—', 'p-4 whitespace-pre-wrap break-words');
+    const cell = addText(row, 'td', '', 'p-4');
+    const link = addText(cell, 'a', 'Download résumé', 'font-semibold underline');
+    link.href = '/api/admin/resumes/' + encodeURIComponent(application.id);
+    addText(row, 'td', application.created_at + ' UTC', 'p-4 whitespace-nowrap');
+  }
+}
+
 async function adminRequest(path, options) {
   const response = await fetch(path, { ...options, credentials: 'same-origin', redirect: 'error' });
   if (response.status === 401) {
     bookingsTable.replaceChildren();
     inquiriesTable.replaceChildren();
+    applicationsTable.replaceChildren();
     window.location.replace('/admin');
     return null;
   }
@@ -109,8 +131,9 @@ async function loadDashboard() {
     const results = await Promise.allSettled([
       adminRequest('/api/bookings').then(result => { if (result) renderBookings(result.data); }),
       adminRequest('/api/contact').then(result => { if (result) renderInquiries(result.data, result.total); }),
+      adminRequest('/api/careers/applications').then(result => { if (result) renderApplications(result.data); }),
     ]);
-    const failed = results.flatMap((result, index) => result.status === 'rejected' ? [index ? 'inquiries' : 'bookings'] : []);
+    const failed = results.flatMap((result, index) => result.status === 'rejected' ? [['bookings', 'inquiries', 'applications'][index]] : []);
     if (failed.length) announce(`Could not load ${failed.join(' and ')}. Use Sync Data to try again.`);
   } finally {
     syncButton.disabled = false;

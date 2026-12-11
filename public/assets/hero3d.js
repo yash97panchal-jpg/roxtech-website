@@ -78,7 +78,7 @@
 
   // 2. Periodic Live Bit-Flipping for 3D Binary Wall
   var bitElements = scene.querySelectorAll('.scene-binary-wall i');
-  if (bitElements && bitElements.length > 0) {
+  if (!reduce && bitElements.length > 0) {
     setInterval(function () {
       if (document.hidden) return;
       var count = Math.min(4, Math.floor(bitElements.length * 0.08) + 1);
@@ -116,22 +116,21 @@
   var CHAR_POOL = ['0', '1'];
 
   function initColumns() {
-    var colCount = Math.floor(width / 22);
+    var colCount = Math.max(1, Math.floor(width / 22));
     columns = [];
     for (var i = 0; i < colCount; i++) {
       var len = Math.floor(Math.random() * 12) + 10;
       var chars = [];
       for (var j = 0; j < len; j++) {
-        chars.push(CHAR_POOL[Math.floor(Math.random() * 2)]);
+        chars.push(CHAR_POOL[(i + j) % 2]);
       }
       columns.push({
         x: i * 22 + 11,
         y: Math.random() * height,
         speed: Math.random() * 1.6 + 1.2,
-        length: len,
         chars: chars,
-        lastFlip: 0,
-        flipRate: Math.floor(Math.random() * 8) + 6
+        nextShift: 0,
+        shiftInterval: 100 + Math.random() * 120
       });
     }
   }
@@ -153,16 +152,16 @@
   resizeCanvas();
 
   // Animation Loop
-  var frameCount = 0, previousTime = 0;
+  var previousTime = 0;
   function renderBinaryMatrix(time) {
-    if (!isVisible) {
+    if (!isVisible || document.hidden) {
+      previousTime = 0;
       animFrameId = null;
       return;
     }
 
     var delta = previousTime ? Math.min(32, time - previousTime) / 16.667 : 1;
     previousTime = time;
-    frameCount++;
     ctx.clearRect(0, 0, width, height);
 
     // Subtle parallax shift matching cursor movement
@@ -178,10 +177,12 @@
       var col = columns[i];
       col.y += col.speed * delta;
 
-      // Random bit flipping inside active column
-      if (frameCount % col.flipRate === 0) {
-        var flipIdx = Math.floor(Math.random() * col.chars.length);
-        col.chars[flipIdx] = col.chars[flipIdx] === '0' ? '1' : '0';
+      // Advance the alternating sequence at a steady rate across refresh rates.
+      if (time >= col.nextShift) {
+        var lastBit = col.chars[col.chars.length - 1];
+        col.chars.shift();
+        col.chars.push(lastBit === '0' ? '1' : '0');
+        col.nextShift = time + col.shiftInterval;
       }
 
       for (var j = 0; j < col.chars.length; j++) {
@@ -214,7 +215,6 @@
       if (col.y - col.chars.length * (FONT_SIZE + 4) > height) {
         col.y = Math.random() * -60 - 20;
         col.speed = Math.random() * 1.6 + 1.2;
-        col.length = Math.floor(Math.random() * 12) + 10;
       }
     }
 
@@ -226,8 +226,8 @@
   if ('IntersectionObserver' in window && stage) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        isVisible = entry.isIntersecting && !document.hidden;
-        if (!reduce && isVisible && !animFrameId) {
+        isVisible = entry.isIntersecting;
+        if (!reduce && isVisible && !document.hidden && !animFrameId) {
           animFrameId = requestAnimationFrame(renderBinaryMatrix);
         }
       });
@@ -237,10 +237,11 @@
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) {
-      isVisible = false;
-    } else {
-      isVisible = true;
-      if (!reduce && !animFrameId) animFrameId = requestAnimationFrame(renderBinaryMatrix);
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      animFrameId = null;
+      previousTime = 0;
+    } else if (!reduce && isVisible && !animFrameId) {
+      animFrameId = requestAnimationFrame(renderBinaryMatrix);
     }
   });
 

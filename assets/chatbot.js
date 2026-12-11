@@ -26,7 +26,7 @@
     isTyping: false,
     unknownCount: 0,
     booking: null, // { step, service, name, email, phone, date, time, note, availableSlots }
-    estimate: null, // { step, type, scale }
+
     messages: [] // { id, sender: 'bot'|'user', text, link, pills }
   };
 
@@ -51,7 +51,7 @@
             for (const message of state.messages) {
               if (message.sender !== 'bot') continue;
               message.text = message.text.replaceAll('hello@roxtech.io', 'hello@roxtech.online');
-              if (message.link?.url?.match(/^(services|contact|careers|estimator)\.html/)) {
+              if (message.link?.url?.match(/^(services|contact|careers)\.html/)) {
                 message.link.url = '/' + message.link.url;
                 if (message.link.text?.includes('Cloud & DevOps')) message.link.url = '/services.html#cloud';
               }
@@ -62,7 +62,7 @@
               message.text = CONTACT_REPLY;
             }
           }
-          state.estimate = parsed.estimate || null;
+
           state.unknownCount = parsed.unknownCount || 0;
           return true;
         }
@@ -79,7 +79,7 @@
         version: 2,
         messages: state.messages,
         booking: state.booking,
-        estimate: state.estimate,
+
         unknownCount: state.unknownCount
       }));
     } catch (e) {
@@ -399,7 +399,7 @@
   const MAIN_PILLS = [
     { label: 'Find a service', value: 'Find a service' },
     { label: 'Book a consultation', value: 'Book a consultation' },
-    { label: 'Get a price estimate', value: 'Get a price estimate' },
+    { label: 'Request a quote', value: 'Request a quote' },
     { label: 'Talk to a person', value: 'Talk to a person' }
   ];
 
@@ -412,7 +412,7 @@
   // 1) Find a service
   function askServiceNeeds() {
     state.booking = null;
-    state.estimate = null;
+
     botReply("What do you want to achieve?", {
       pills: [
         { label: 'Build a website', value: 'Build a website' },
@@ -464,7 +464,7 @@
 
   // 2) Book a consultation
   function startBookingFlow(preselectedService) {
-    state.estimate = null;
+
     state.booking = {
       step: 'service',
       service: preselectedService || '',
@@ -673,66 +673,10 @@
     }
   }
 
-  // 3) Price estimate
-  function startPriceEstimateFlow() {
-    state.booking = null;
-    state.estimate = { step: 'type', type: '', scale: '' };
-    botReply("Which type of project would you like a price estimate for?", {
-      pills: [
-        { label: 'Web development', value: 'Web development' },
-        { label: 'ERP & custom software', value: 'ERP & custom software' },
-        { label: 'Mobile app', value: 'Mobile app' },
-        { label: 'Cloud migration', value: 'Cloud migration' },
-        { label: 'Data services & AI', value: 'Data services & AI' }
-      ]
-    });
-  }
-
-  function askEstimateScale(type) {
-    state.estimate.type = type;
-    state.estimate.step = 'scale';
-    botReply(`What is the planned size or scope for your **${type}**?`, {
-      pills: [
-        { label: 'Starter / MVP', value: 'Starter / MVP' },
-        { label: 'Growth / Multi-module', value: 'Growth / Multi-module' },
-        { label: 'Enterprise scale', value: 'Enterprise scale' }
-      ]
-    });
-  }
-
-  function showEstimateResult(scale) {
-    const type = state.estimate ? state.estimate.type : 'Custom software';
-    state.estimate = null;
-
-    let range = '$5,000 to $12,000';
-    let timeline = '4 to 6 weeks';
-
-    const s = scale.toLowerCase();
-    if (s.includes('enterprise')) {
-      range = '$35,000 to $70,000+';
-      timeline = '12 to 20 weeks';
-    } else if (s.includes('growth') || s.includes('multi')) {
-      range = '$12,000 to $35,000';
-      timeline = '6 to 12 weeks';
-    }
-
-    const reply =
-      `Starting from **${range}** for ${scale} (${type}).\n\n` +
-      `Typical delivery timeframe is **${timeline}** in agile sprints. You receive fixed milestone pricing, 100% code ownership, and 30 days of post-launch care. You can also calculate a tailored estimate using our Project Estimator:`;
-
-    botReply(reply, {
-      link: { text: 'Open Project Estimator →', url: '/estimator.html' },
-      pills: [
-        { label: 'Book a consultation', value: 'Book a consultation' },
-        { label: 'Ask something else', value: 'Ask something else' }
-      ]
-    });
-  }
-
   // 4) Talk to a person
   function showContactInfo() {
     state.booking = null;
-    state.estimate = null;
+
     botReply(
       CONTACT_REPLY,
       {
@@ -770,7 +714,7 @@
     if (/^(?:ask something else|(?:main )?menu|start over|restart)$/.test(command)) {
       state.unknownCount = 0;
       state.booking = null;
-      state.estimate = null;
+
       showGreeting();
       return;
     }
@@ -783,11 +727,6 @@
 
     if (state.booking?.step) {
       handleBookingStep(q, lower);
-      return;
-    }
-
-    if (state.estimate?.step) {
-      handleEstimateStep(q);
       return;
     }
 
@@ -864,7 +803,10 @@
 
     if (/\b(?:prices?|estimates?|costs?|pricing|quot(?:e|es|ation|ations)|budget)\b|how much/.test(lower)) {
       state.unknownCount = 0;
-      startPriceEstimateFlow();
+      botReply("Share your project details so RoxTech can prepare a quote.", {
+        link: { text: "Request a quote →", url: "/contact" },
+        pills: MAIN_PILLS
+      });
       return;
     }
 
@@ -892,7 +834,7 @@
     // Fallback: If not understood twice, offer four main quick replies and contact link
     state.unknownCount++;
     if (state.unknownCount === 1) {
-      botReply("I'm not sure I understood that. I can help you find a service, book a consultation, or estimate project pricing.", {
+      botReply("I'm not sure I understood that. I can help you find a service, book a consultation, or request a project quote.", {
         pills: MAIN_PILLS
       });
     } else {
@@ -1020,22 +962,6 @@
           ]
         });
       }
-    }
-  }
-
-  function handleEstimateStep(raw) {
-    if (/^cancel(?: estimate)?[.!?]?$/i.test(raw)) {
-      state.estimate = null;
-      botReply("Estimate cancelled. How else can I help?", { pills: MAIN_PILLS });
-      return;
-    }
-    if (state.estimate.step === 'type') {
-      askEstimateScale(raw);
-    } else if (state.estimate.step === 'scale') {
-      const scale = ['Starter / MVP', 'Growth / Multi-module', 'Enterprise scale']
-        .find(option => option.toLowerCase().includes(raw.toLowerCase()) && raw.length > 1);
-      if (scale) showEstimateResult(scale);
-      else askEstimateScale(state.estimate.type);
     }
   }
 

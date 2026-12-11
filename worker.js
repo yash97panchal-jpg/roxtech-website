@@ -6,6 +6,7 @@ import {
   getAdminSession, hasAdminSession, oauthConfigured, sameAdminOrigin, signOut, startGoogleSignIn,
 } from './admin-auth.js';
 import { handleAdminPasskey } from './admin-passkey.js';
+import { readApplicationForm, readResume } from './career-applications.js';
 
 const HOUR_SLOTS = Array.from({ length: 8 }, (_, hour) => `${hour + 10}:00`);
 const SERVICES = [
@@ -47,7 +48,7 @@ function field(data, key, maxLength, required = true) {
   return value.trim();
 }
 
-const inquiryPaths = new Map([['/api/contact', 'contact'], ['/api/leads', 'estimator']]);
+const CAREER_PATH = '/api/careers/applications';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 async function readJson(request) {
@@ -108,7 +109,7 @@ async function saveInquiry(request, env, url) {
     [company, service, budget].includes(null)) {
     return json({ success: false, message: 'Check your contact and project details, then try again.' }, 400);
   }
-  const source = inquiryPaths.get(url.pathname);
+  const source = 'contact';
   const idLower = id.toLowerCase();
   const inserted = await env.BOOKINGS.prepare(`
     INSERT INTO project_inquiries (id, source, name, email, phone, company, service, budget, message)
@@ -123,6 +124,72 @@ async function saveInquiry(request, env, url) {
   return existing
     ? json({ success: true, reference: existing.id })
     : json({ success: false, message: 'The submission reference was already used.' }, 409);
+}
+
+async function submitApplication(request, env, url) {
+  if (request.headers.get('Origin') !== url.origin) {
+    return json({ success: false, message: 'Invalid origin.' }, 403);
+  }
+  const limited = await limitPublicRequest(request, env, url.pathname);
+  if (limited) return limited;
+
+  const { form, status, message: formError } = await readApplicationForm(request);
+  if (!form) return json({ success: false, message: formError }, status);
+
+  const id = field({ id: form.get('request_id') }, 'id', 36)?.toLowerCase();
+  const name = field({ name: form.get('name') }, 'name', 100);
+  const email = field({ email: form.get('email') }, 'email', 254)?.toLowerCase();
+  const phone = field({ phone: form.get('phone') }, 'phone', 40);
+  const message = field({ message: form.get('message') }, 'message', 1000, false);
+  const digits = phone?.replace(/\D/g, '') ?? '';
+  if (!UUID.test(id ?? '') || !name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+      !phone || !/^[\d+().\s-]+$/.test(phone) || digits.length < 10 || digits.length > 15 || message === null) {
+    return json({ success: false, message: 'Check your name, email and phone number and try again.' }, 400);
+  }
+
+  const resume = await readResume(form.get('resume'));
+  if (!resume) {
+    return json({ success: false, message: 'Attach a valid PDF, DOC or DOCX résumé up to 1 MB.' }, 400);
+  }
+
+  const input = new TextEncoder().encode(JSON.stringify([name, email, phone, message, resume.extension, resume.data]));
+  const fingerprint = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', input)),
+    byte => byte.toString(16).padStart(2, '0')).join('');
+  const saved = await env.BOOKINGS.prepare(`
+    INSERT INTO career_applications (id, name, email, phone, message, resume_extension, resume_data, fingerprint)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING RETURNING id
+  `).bind(id, name, email, phone, message, resume.extension, resume.data, fingerprint).first();
+  if (saved) return json({ success: true, reference: saved.id }, 201);
+
+  const existing = await env.BOOKINGS.prepare('SELECT fingerprint FROM career_applications WHERE id = ?').bind(id).first();
+  return existing?.fingerprint === fingerprint
+    ? json({ success: true, reference: id })
+    : json({ success: false, message: 'Please reload the form and submit again.' }, 409);
+}
+
+async function manageApplications(request, db, path) {
+  if (!['GET', 'HEAD'].includes(request.method)) return methodNotAllowed('GET, HEAD');
+  if (path === CAREER_PATH) {
+    if (request.method === 'HEAD') return new Response(null, { headers: adminHeaders });
+    const { results } = await db.prepare(`
+      SELECT id, name, email, phone, message, created_at
+      FROM career_applications ORDER BY created_at DESC, id DESC LIMIT 100
+    `).all();
+    return adminJson({ success: true, data: results });
+  }
+
+  const id = path.slice('/api/admin/resumes/'.length);
+  if (!UUID.test(id)) return adminNotFound();
+  const record = await db.prepare('SELECT resume_extension, resume_data FROM career_applications WHERE id = ?')
+    .bind(id).first();
+  if (!record) return adminNotFound();
+  return new Response(request.method === 'HEAD' ? null : Uint8Array.from(atob(record.resume_data), c => c.charCodeAt(0)), {
+    headers: {
+      ...adminHeaders,
+      'Content-Type': 'application/octet-stream',
+      'Content-Disposition': `attachment; filename="roxtech-resume-${id}.${record.resume_extension}"`,
+    },
+  });
 }
 
 async function bookingApi(request, db, url, now) {
@@ -296,6 +363,7 @@ async function adminRequest(request, env, url) {
     return adminJson({ success: false, message: 'Admin sign-in required.' }, 401);
   }
   if (path === '/api/bookings' || path.startsWith('/api/bookings/')) return manageBookings(request, env.BOOKINGS, path);
+  if (path === CAREER_PATH || path.startsWith('/api/admin/resumes/')) return manageApplications(request, env.BOOKINGS, path);
   if (path === '/api/contact') {
     if (request.method === 'HEAD') return new Response(null, { headers: adminHeaders });
     const { results } = await env.BOOKINGS.prepare(`
@@ -318,7 +386,18 @@ export default {
         ? new Response(null, { headers: { 'Cache-Control': 'no-store' } })
         : json({ success: true });
     }
-    if (inquiryPaths.has(path) && request.method === 'POST') {
+    if (path === '/api/leads') {
+      return json({ success: false, message: 'This endpoint has been retired.' }, 410);
+    }
+    if (path === CAREER_PATH && request.method === 'POST') {
+      try {
+        return await submitApplication(request, env, url);
+      } catch {
+        console.error('Career application storage failed');
+        return json({ success: false, message: 'We could not save your application. Please try again.' }, 503);
+      }
+    }
+    if (path === '/api/contact' && request.method === 'POST') {
       try {
         return await saveInquiry(request, env, url);
       } catch {

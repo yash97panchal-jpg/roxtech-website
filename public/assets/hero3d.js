@@ -116,21 +116,21 @@
   var CHAR_POOL = ['0', '1'];
 
   function initColumns() {
-    var colCount = Math.max(1, Math.floor(width / 22));
+    var colCount = Math.max(1, Math.floor(width / 17));
     columns = [];
     for (var i = 0; i < colCount; i++) {
-      var len = Math.ceil(height / (FONT_SIZE + 4)) + 4;
+      var len = Math.ceil(height / (FONT_SIZE + 2)) + 4;
       var chars = [];
       for (var j = 0; j < len; j++) {
         chars.push(CHAR_POOL[(i + j) % 2]);
       }
       columns.push({
-        x: i * 22 + 11,
-        y: Math.random() * (FONT_SIZE + 4) + height,
-        speed: Math.random() * 1.6 + 1.2,
+        x: i * 17 + 8.5,
+        y: Math.random() * (FONT_SIZE + 2) + height,
+        speed: Math.random() * 0.35 + 0.55,
         chars: chars,
         nextShift: 0,
-        shiftInterval: 100 + Math.random() * 120
+        shiftInterval: 350 + Math.random() * 200
       });
     }
   }
@@ -175,7 +175,7 @@
 
     for (var i = 0; i < columns.length; i++) {
       var col = columns[i];
-      col.y = height + ((col.y - height + col.speed * delta) % (FONT_SIZE + 4));
+      col.y = height + ((col.y - height + col.speed * delta) % (FONT_SIZE + 2));
 
       // Advance the alternating sequence at a steady rate across refresh rates.
       if (time >= col.nextShift) {
@@ -186,7 +186,7 @@
       }
 
       for (var j = 0; j < col.chars.length; j++) {
-        var charY = col.y - (col.chars.length - 1 - j) * (FONT_SIZE + 4);
+        var charY = col.y - (col.chars.length - 1 - j) * (FONT_SIZE + 2);
 
         if (charY < -20 || charY > height + 20) continue;
 
@@ -212,9 +212,9 @@
       }
 
       // Reset column once entire stream travels past bottom
-      if (col.y - col.chars.length * (FONT_SIZE + 4) > height) {
+      if (col.y - col.chars.length * (FONT_SIZE + 2) > height) {
         col.y = Math.random() * -60 - 20;
-        col.speed = Math.random() * 1.6 + 1.2;
+        col.speed = Math.random() * 0.35 + 0.55;
       }
     }
 

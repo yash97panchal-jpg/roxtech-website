@@ -166,8 +166,8 @@
 
     // Subtle parallax shift matching cursor movement
     ctx.save();
-    var pX = mx * -12;
-    var pY = my * -8;
+    var pX = x * -12;
+    var pY = y * -8;
     ctx.translate(pX, pY);
 
     ctx.font = '600 ' + FONT_SIZE + 'px "JetBrains Mono", Consolas, "Courier New", monospace';

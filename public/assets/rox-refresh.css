@@ -391,3 +391,23 @@ article.card img {
 @keyframes roxCircuitFlow { from{background-position:0 0}to{background-position:0 -47px} }
 .hero-brand-stage .hero-binary-canvas { opacity:.85; }
 @media(prefers-reduced-motion:reduce){.hero-brand-stage .tower .fr::before,.hero-brand-stage .tower .fr::after{animation:none}}
+
+
+/* Use the actual brand artwork, not reconstructed tower geometry. */
+.hero-brand-stage .tower { display:none; }
+.hero-brand-stage .scene-sway::before,.hero-brand-stage .scene-sway::after {
+ content:"";position:absolute;left:-205px;top:-350px;width:410px;height:410px;pointer-events:none;
+}
+.hero-brand-stage .scene-sway::before {
+ background:url('/assets/roxtech-symbol-clean.png') center/contain no-repeat;
+ filter:drop-shadow(0 0 18px rgba(56,189,248,.45));
+ transform:translateZ(24px);
+}
+.hero-brand-stage .scene-sway::after {
+ background:linear-gradient(115deg,transparent 35%,rgba(125,211,252,.12) 44%,rgba(186,230,253,.7) 50%,rgba(56,189,248,.15) 56%,transparent 65%) 150% 0/250% 100%;
+ -webkit-mask:url('/assets/roxtech-symbol-clean.png') center/contain no-repeat;
+ mask:url('/assets/roxtech-symbol-clean.png') center/contain no-repeat;
+ transform:translateZ(25px);mix-blend-mode:screen;animation:roxLogoEnergy 4s linear infinite;
+}
+@keyframes roxLogoEnergy {to{background-position:-150% 0}}
+@media(prefers-reduced-motion:reduce){.hero-brand-stage .scene-sway::after{animation:none}}

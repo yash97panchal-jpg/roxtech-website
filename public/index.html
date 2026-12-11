@@ -74,6 +74,12 @@
   <meta name="twitter:description" content="RoxTech is an online IT services company offering web development, custom software, ERP, mobile apps, AI automation and data services.">
   <meta name="twitter:image" content="https://roxtech.online/assets/roxtech-symbol-clean.png">
   <link rel="stylesheet" href="/card-models.css">
+  <style>
+  .hero-brand-stage .scene-rig { margin-top:0; transform:scale(var(--scale)) rotateX(calc(var(--my,0)*3deg)) rotateY(calc(var(--mx,0)*8deg)); }
+  .hero-brand-stage .scene-sway { animation:none; }
+  .hero-brand-stage .scene-sway::before,.hero-brand-stage .scene-sway::after { top:-205px; }
+  .hero-brand-stage .hero-binary-canvas { mask-image:radial-gradient(ellipse 95% 95% at 50% 50%,#000 45%,transparent 100%) !important; -webkit-mask-image:radial-gradient(ellipse 95% 95% at 50% 50%,#000 45%,transparent 100%) !important; }
+  </style>
 </head>
 <body>
 
@@ -406,7 +412,7 @@
   <!-- Lenis Inertial Smooth Scrolling & Interactive Scripts -->
   <script src="assets/lenis.min.js"></script>
   <script src="assets/rox.js?v=3.2"></script>
-  <script src="assets/hero3d.js?v=touch1" defer></script>
+  <script src="assets/hero3d.js?v=binary2" defer></script>
   <script src="assets/chatbot.js?v=3.2" defer></script>
 </body>
 </html>

@@ -119,14 +119,14 @@
     var colCount = Math.max(1, Math.floor(width / 22));
     columns = [];
     for (var i = 0; i < colCount; i++) {
-      var len = Math.floor(Math.random() * 12) + 10;
+      var len = Math.ceil(height / (FONT_SIZE + 4)) + 4;
       var chars = [];
       for (var j = 0; j < len; j++) {
         chars.push(CHAR_POOL[(i + j) % 2]);
       }
       columns.push({
         x: i * 22 + 11,
-        y: Math.random() * height,
+        y: Math.random() * (FONT_SIZE + 4) + height,
         speed: Math.random() * 1.6 + 1.2,
         chars: chars,
         nextShift: 0,
@@ -175,7 +175,7 @@
 
     for (var i = 0; i < columns.length; i++) {
       var col = columns[i];
-      col.y += col.speed * delta;
+      col.y = height + ((col.y - height + col.speed * delta) % (FONT_SIZE + 4));
 
       // Advance the alternating sequence at a steady rate across refresh rates.
       if (time >= col.nextShift) {
@@ -190,7 +190,7 @@
 
         if (charY < -20 || charY > height + 20) continue;
 
-        var progress = j / (col.chars.length - 1); // 0 (tail) -> 1 (head)
+        var progress = 0.55 + 0.4 * Math.sin(j * 0.6 + i + time / 900); // 0 (tail) -> 1 (head)
 
         if (j === col.chars.length - 1) {
           // Leading bit: ultra bright white-cyan glow

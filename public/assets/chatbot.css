@@ -489,7 +489,7 @@ body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button)
 
 /* Older chat bundles still request the shared company symbol. */
 img:is(.rox-chat-launcher-symbol, .rox-chat-teaser-symbol, .rox-chat-avatar, .rox-chat-msg-avatar)[src*="roxtech-symbol-trans"] {
-  content: url("/assets/rox-assistant.png");
+  content: url("/assets/roxtech-hero-original.png");
   object-fit: contain;
 }
 
@@ -499,4 +499,11 @@ img:is(.rox-chat-launcher-symbol,.rox-chat-teaser-symbol,.rox-chat-avatar,.rox-c
   object-fit: contain;
   border-radius: 0;
 }
-img.rox-chat-msg-avatar { width: 28px; height: 28px; }
+img.rox-chat-msg-avatar { width: 32px; height: 32px; }
+
+img.rox-chat-launcher-symbol { width: 46px; height: 46px; flex-shrink: 0; }
+img.rox-chat-avatar { width: 30px; height: 30px; }
+img.rox-chat-teaser-symbol { width: 24px; height: 24px; }
+@media (max-width: 768px) {
+  img.rox-chat-launcher-symbol { width: 42px; height: 42px; }
+}

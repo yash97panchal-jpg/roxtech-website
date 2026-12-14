@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-15",
+  "source": "Google Search Console; performance Nov 21–Dec 12, page-indexing summary Dec 11, URL Inspection Dec 15",
+  "baseline": {
+    "clicks": 7,
+    "impressions": 122,
+    "ctrPercent": 5.7,
+    "averagePosition": 7.7,
+    "externalLinks": 2,
+    "referringDomains": 1,
+    "summaryIndexed": 9,
+    "summaryNotIndexed": 14,
+    "sitemapDiscovered": 15
+  },
+  "verifiedIndexed": [
+    "/services/web-development",
+    "/services/mobile-app-development",
+    "/services/data-services",
+    "/services/ai-automation",
+    "/services/erp-custom-software",
+    "/blog"
+  ],
+  "indexingRequested": [
+    "/security",
+    "/privacy"
+  ],
+  "retiredRoutes": [
+    "/services/cloud-devops",
+    "/guides/erp-vs-inventory-software"
+  ],
+  "notes": "Do not restore removed services. Verify intended redirect or HTTP 404/410 for retired URLs; do not request indexing for them. Search Console shows mainly branded terms; service keyword growth is the next priority.",
+  "proposedMetadata": [
+    {
+      "path": "/",
+      "query": "online IT consultancy India",
+      "title": "RoxTech | Online IT Consultancy & Software Development",
+      "description": "RoxTech builds business websites, custom software, ERP, mobile apps and AI automation for clients in India and worldwide. Book an online consultation."
+    },
+    {
+      "path": "/services/web-development",
+      "query": "business website development services",
+      "title": "Business Website Development Services | RoxTech",
+      "description": "Plan a business website, customer portal or redesign with RoxTech. Discuss responsive design, enquiry flows, integrations and launch requirements."
+    },
+    {
+      "path": "/services/erp-custom-software",
+      "query": "custom ERP software development",
+      "title": "Custom ERP & Software Development Services | RoxTech",
+      "description": "Scope custom ERP, inventory, billing and operational software around your workflows. Discuss data migration, user roles and integration with RoxTech."
+    },
+    {
+      "path": "/services/mobile-app-development",
+      "query": "mobile app development services India",
+      "title": "iOS & Android Mobile App Development | RoxTech",
+      "description": "Plan iOS and Android mobile apps with RoxTech. Discuss screen flows, platform requirements, API integration, offline access and device testing."
+    },
+    {
+      "path": "/services/ai-automation",
+      "query": "AI workflow automation services",
+      "title": "AI Workflow Automation for Businesses | RoxTech",
+      "description": "Explore AI workflow automation, document processing and chatbots with RoxTech. Start with a scoped pilot and agreed review and acceptance checks."
+    },
+    {
+      "path": "/services/data-services",
+      "query": "business dashboards and data analytics services",
+      "title": "Business Dashboards & Data Analytics Services | RoxTech",
+      "description": "Improve data quality and business reporting with RoxTech. Discuss data cleaning, analytics dashboards, KPI definitions and reporting requirements."
+    },
+    {
+      "path": "/blog",
+      "query": "website and software project checklists",
+      "title": "Website, ERP & AI Project Checklists | RoxTech",
+      "description": "Practical technical guides for planning website launches, inventory software, data migration and AI automation projects from RoxTech."
+    }
+  ]
+}

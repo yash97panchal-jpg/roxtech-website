@@ -492,3 +492,11 @@ img:is(.rox-chat-launcher-symbol, .rox-chat-teaser-symbol, .rox-chat-avatar, .ro
   content: url("/assets/rox-assistant.png");
   object-fit: contain;
 }
+
+/* Keep the small chat artwork sharp at the actual display size. */
+img:is(.rox-chat-launcher-symbol,.rox-chat-teaser-symbol,.rox-chat-avatar,.rox-chat-msg-avatar) {
+  filter: none !important;
+  object-fit: contain;
+  border-radius: 0;
+}
+img.rox-chat-msg-avatar { width: 28px; height: 28px; }

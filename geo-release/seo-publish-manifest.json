@@ -1,6 +1,6 @@
 {
   "release": "SEO and GEO editorial expansion",
-  "status": "prepared not published",
+  "status": "five guides and 20-URL sitemap deployed and verified; existing service-content and metadata changes not deployed",
   "preserve": [
     "all current homepage and service designs",
     "3D illustrations and animations",
@@ -77,5 +77,26 @@
     "Preserve all current scripts and styles on existing pages",
     "Validate JSON-LD and no broken links",
     "Confirm current consultation form still renders"
-  ]
+  ],
+  "deployment": {
+    "date": "2026-12-15",
+    "worker": "roxtech-seo-guides-20261215",
+    "routeScope": [
+      "/sitemap.xml",
+      "/blog/website-launch-checklist",
+      "/blog/erp-or-inventory-software",
+      "/blog/offline-mobile-app-checklist",
+      "/blog/ai-automation-pilot",
+      "/blog/business-dashboard-kpi-checklist"
+    ],
+    "previousSitemapWorker": "roxtech-public-claims-cleanup",
+    "existingProductionWorkerUnchanged": true,
+    "liveSitemapUrlCount": 20,
+    "googleSitemapSubmission": "accepted; previous processed count 15 until recrawl",
+    "googlePriorityIndexing": "all five requested successfully",
+    "guideCrossLinks": true,
+    "existingBlogHubLinks": "not added",
+    "healthEndpoint": "success true",
+    "homePage": "hero, model, quote and chatbot present"
+  }
 }

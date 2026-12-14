@@ -1,0 +1,81 @@
+{
+  "release": "SEO and GEO editorial expansion",
+  "status": "prepared not published",
+  "preserve": [
+    "all current homepage and service designs",
+    "3D illustrations and animations",
+    "logo and chatbot",
+    "forms and backend",
+    "existing legal pages and security"
+  ],
+  "guides": [
+    {
+      "url": "https://roxtech.online/blog/website-launch-checklist",
+      "linkText": "Website launch checklist",
+      "sourceFile": "public/blog/website-launch-checklist.html",
+      "servicePath": "/services/web-development"
+    },
+    {
+      "url": "https://roxtech.online/blog/erp-or-inventory-software",
+      "linkText": "ERP or inventory software?",
+      "sourceFile": "public/blog/erp-or-inventory-software.html",
+      "servicePath": "/services/erp-custom-software"
+    },
+    {
+      "url": "https://roxtech.online/blog/offline-mobile-app-checklist",
+      "linkText": "Offline mobile app checklist",
+      "sourceFile": "public/blog/offline-mobile-app-checklist.html",
+      "servicePath": "/services/mobile-app-development"
+    },
+    {
+      "url": "https://roxtech.online/blog/ai-automation-pilot",
+      "linkText": "AI automation pilot checklist",
+      "sourceFile": "public/blog/ai-automation-pilot.html",
+      "servicePath": "/services/ai-automation"
+    },
+    {
+      "url": "https://roxtech.online/blog/business-dashboard-kpi-checklist",
+      "linkText": "Business dashboard KPI checklist",
+      "sourceFile": "public/blog/business-dashboard-kpi-checklist.html",
+      "servicePath": "/services/data-services"
+    }
+  ],
+  "indexing": {
+    "currentSitemap": "https://roxtech.online/sitemap.xml",
+    "knownRedirects": [
+      "http://roxtech.online/",
+      "https://www.roxtech.online/",
+      "https://roxtech.online/index.html",
+      "https://roxtech.online/industries.html",
+      "https://roxtech.online/blog.html",
+      "https://roxtech.online/services.html"
+    ],
+    "instructions": "Preserve existing 15 canonical public URLs and append only five new canonical URLs after publication. Use actual publication date for lastmod. Do not include redirects, retired cloud service, admin routes or API routes. Request indexing only for changed and newly published URLs, not repeated requests for unchanged pages."
+  },
+  "audit": {
+    "liveServicePages": 5,
+    "uniqueTitle": true,
+    "selfCanonical": true,
+    "oneH1": true,
+    "serviceBreadcrumbFaqSchema": true,
+    "mainVisibleWordCountRange": [
+      249,
+      271
+    ],
+    "googleAIImpressions": 6,
+    "googleAIClicks": 0,
+    "googleAIReportRange": "2026-11-21 through 2026-12-12",
+    "googleSearchClicks": 7,
+    "googleSearchImpressions": 122,
+    "googleReportedExternalLinks": 2,
+    "googleReportedReferringDomains": 1
+  },
+  "acceptance": [
+    "Confirm 200 and no noindex for each new guide",
+    "Verify canonical agrees with public URL",
+    "Verify every guide is linked from blog hub and its service page",
+    "Preserve all current scripts and styles on existing pages",
+    "Validate JSON-LD and no broken links",
+    "Confirm current consultation form still renders"
+  ]
+}

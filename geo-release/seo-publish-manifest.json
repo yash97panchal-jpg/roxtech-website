@@ -1,6 +1,6 @@
 {
   "release": "SEO and GEO editorial expansion",
-  "status": "five guides and 20-URL sitemap deployed and verified; existing service-content and metadata changes not deployed",
+  "status": "five guides, 20-URL sitemap, and contextual links on blog and five services deployed and verified; proposed meta rewrites and additional service-content sections not deployed",
   "preserve": [
     "all current homepage and service designs",
     "3D illustrations and animations",
@@ -95,8 +95,13 @@
     "googleSitemapSubmission": "accepted; previous processed count 15 until recrawl",
     "googlePriorityIndexing": "all five requested successfully",
     "guideCrossLinks": true,
-    "existingBlogHubLinks": "not added",
+    "existingBlogHubLinks": "5 new guide links verified live",
     "healthEndpoint": "success true",
-    "homePage": "hero, model, quote and chatbot present"
+    "homePage": "hero, model, quote and chatbot present",
+    "serviceLinks": "one contextual guide link on each of 5 canonical service pages, verified",
+    "internalLinksWorker": "roxtech-seo-internal-links-20261215",
+    "previewRouteRemoved": true,
+    "changedSitemapDates": "2026-12-15 for blog and 5 service pages; 20 URLs verified",
+    "rollback": "Restore blog route to roxtech-public-claims-cleanup; remove five specific service routes to fall back to existing /services/* route. Do not alter base production Worker."
   }
 }

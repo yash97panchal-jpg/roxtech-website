@@ -1862,98 +1862,103 @@ body footer > .wrap > .rox-msme-badge:has(+ .legal) {
                 <div class="tower" style="--x:0px;--z:-60px;--h:270px;--c1:#35a0e8;--c2:#123f7d;--d:1.6s"><i class="fr"></i><i class="bk"></i><i class="rt"></i><i class="lf"></i><i class="tp"></i></div>
                 <div class="tower" style="--x:85px;--z:-20px;--h:210px;--c1:#2a86d8;--c2:#0f3a72;--d:2.4s"><i class="fr"></i><i class="bk"></i><i class="rt"></i><i class="lf"></i><i class="tp"></i></div>
                 <div class="tower" style="--x:170px;--z:40px;--h:150px;--c1:#2b7fd0;--c2:#12417a;--d:3.2s"><i class="fr"></i><i class="bk"></i><i class="rt"></i><i class="lf"></i><i class="tp"></i></div>
-                <div class="rox-bar-waves" aria-hidden="true">
-                  <span class="rox-bar-wave rox-bar-wave-1"></span>
-                  <span class="rox-bar-wave rox-bar-wave-2"></span>
-                  <span class="rox-bar-wave rox-bar-wave-3"></span>
-                  <span class="rox-bar-wave rox-bar-wave-4"></span>
-                  <span class="rox-bar-wave rox-bar-wave-5"></span>
-                </div>
+                <svg class="rox-hero-bar-wires" viewBox="0 0 512 485" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                  <!-- Bar 1 bottom wire weave -->
+                  <path d="M18 372L48 345L76 376" pathLength="100" style="--wire-speed:3.3s;--wire-delay:-0.6s"/>
+                  <path d="M18 398L52 368L78 402" pathLength="100" style="--wire-speed:3.7s;--wire-delay:-1.9s"/>
+                  <path d="M22 412L64 388L78 360" pathLength="100" style="--wire-speed:2.9s;--wire-delay:-1.1s"/>
+                  <!-- Bar 4 lower wire weave mesh -->
+                  <path d="M326 346L362 368L392 342" pathLength="100" style="--wire-speed:3.4s;--wire-delay:-0.5s"/>
+                  <path d="M326 364L356 402L390 434" pathLength="100" style="--wire-speed:3.9s;--wire-delay:-2.1s"/>
+                  <path d="M332 454L368 418L392 448" pathLength="100" style="--wire-speed:3.1s;--wire-delay:-1.3s"/>
+                  <path d="M342 352V464" pathLength="100" style="--wire-speed:3.5s;--wire-delay:-2.7s"/>
+                  <!-- Bar 5 constellation wire weave mesh -->
+                  <path d="M430 338L468 372L494 348" pathLength="100" style="--wire-speed:3.2s;--wire-delay:-0.4s"/>
+                  <path d="M430 366L458 418L494 378" pathLength="100" style="--wire-speed:3.8s;--wire-delay:-1.6s"/>
+                  <path d="M432 452L464 398L494 446" pathLength="100" style="--wire-speed:3.5s;--wire-delay:-2.5s"/>
+                  <path d="M446 318V464" pathLength="100" style="--wire-speed:4.0s;--wire-delay:-1.0s"/>
+                  <path d="M474 336V464" pathLength="100" style="--wire-speed:3.6s;--wire-delay:-2.8s"/>
+                  <!-- Glowing wire junction nodes across Bars 2, 3 & 5 -->
+                  <circle cx="154" cy="233" r="3.2" style="--node-delay:0s"/>
+                  <circle cx="136" cy="279" r="3.0" style="--node-delay:-0.7s"/>
+                  <circle cx="155" cy="334" r="3.2" style="--node-delay:-1.4s"/>
+                  <circle cx="170" cy="365" r="3.0" style="--node-delay:-2.1s"/>
+                  <circle cx="151" cy="427" r="3.0" style="--node-delay:-0.4s"/>
+                  <circle cx="254" cy="84" r="3.4" style="--node-delay:-0.3s"/>
+                  <circle cx="277" cy="136" r="3.2" style="--node-delay:-1.1s"/>
+                  <circle cx="235" cy="170" r="3.0" style="--node-delay:-1.8s"/>
+                  <circle cx="256" cy="282" r="3.4" style="--node-delay:-0.9s"/>
+                  <circle cx="278" cy="331" r="3.2" style="--node-delay:-2.3s"/>
+                  <circle cx="238" cy="411" r="2.8" style="--node-delay:-1.5s"/>
+                  <circle cx="458" cy="418" r="2.8" style="--node-delay:-0.6s"/>
+                  <circle cx="468" cy="372" r="2.8" style="--node-delay:-1.9s"/>
+                </svg>
               </div>
             </div>
           </div>
-          <style id="rox-live-bar-waves">
+          <style id="rox-live-wire-flow">
             body main .hero .hero-brand-stage .scene-sway {
-              animation: roxHeroAutoSway 7s ease-in-out infinite;
+              animation: none;
             }
-            body main .hero .hero-brand-stage .rox-bar-waves {
-              position: absolute;
-              left: -205px;
-              top: -205px;
-              width: 410px;
-              height: 410px;
-              pointer-events: none;
-              transform: translateZ(24.6px);
+            body main .hero .hero-brand-stage .rox-hero-circuits,
+            body main .hero .hero-brand-stage .rox-hero-bar-wires {
+              position: absolute !important;
+              left: -205px !important;
+              top: -205px !important;
+              width: 410px !important;
+              height: 410px !important;
+              max-width: none !important;
+              pointer-events: none !important;
               -webkit-mask: url('/assets/roxtech-hero-original.webp') center/contain no-repeat;
               mask: url('/assets/roxtech-hero-original.webp') center/contain no-repeat;
               mask-mode: alpha;
-              overflow: hidden;
             }
-            body main .hero .hero-brand-stage .rox-bar-wave {
-              position: absolute;
-              inset: 0;
+            body main .hero .hero-brand-stage .rox-hero-circuits {
+              transform: translateZ(24.6px) !important;
+              filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.95));
+            }
+            body main .hero .hero-brand-stage .rox-hero-circuits path {
+              fill: none;
+              stroke: #e0f9ff;
+              stroke-width: 1.85;
+              stroke-linecap: round;
+              stroke-dasharray: 18 82;
+              opacity: 0.95;
+              animation: roxCircuitPulse var(--pulse-speed, 3.4s) linear var(--pulse-phase, 0s) infinite;
+            }
+            body main .hero .hero-brand-stage .rox-hero-bar-wires {
+              transform: translateZ(24.8px) !important;
               mix-blend-mode: screen;
-              opacity: 0.88;
-              background-image:
-                repeating-linear-gradient(
-                  168deg,
-                  transparent 0 24px,
-                  rgba(56, 189, 248, 0.14) 30px,
-                  rgba(125, 211, 252, 0.68) 38px,
-                  rgba(224, 242, 254, 0.96) 42px,
-                  rgba(56, 189, 248, 0.32) 48px,
-                  transparent 58px,
-                  transparent 92px
-                ),
-                repeating-linear-gradient(
-                  12deg,
-                  transparent 0 36px,
-                  rgba(14, 165, 233, 0.18) 48px,
-                  rgba(186, 230, 253, 0.42) 56px,
-                  transparent 68px,
-                  transparent 110px
-                );
-              background-size: 160% 184px, 180% 220px;
-              background-repeat: repeat;
-              will-change: background-position, opacity;
+              filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.9));
             }
-            body main .hero .hero-brand-stage .rox-bar-wave-1 {
-              clip-path: polygon(1.8% 72%, 17% 58%, 17% 98%, 1.8% 98%);
-              animation: roxBarWeaveRise 3.8s linear infinite, roxBarWeavePulse 3.2s ease-in-out infinite;
+            body main .hero .hero-brand-stage .rox-hero-bar-wires path {
+              fill: none;
+              stroke: #bae6fd;
+              stroke-width: 1.5;
+              stroke-linecap: round;
+              stroke-dasharray: 16 84;
+              opacity: 0.85;
+              animation: roxWireWeaveFlow var(--wire-speed, 3.5s) linear var(--wire-delay, 0s) infinite;
             }
-            body main .hero .hero-brand-stage .rox-bar-wave-2 {
-              clip-path: polygon(21.8% 42%, 37.5% 28%, 37.5% 98%, 21.8% 98%);
-              animation: roxBarWeaveRise 4.2s linear -0.9s infinite, roxBarWeavePulse 3.6s ease-in-out -0.7s infinite;
+            body main .hero .hero-brand-stage .rox-hero-bar-wires circle {
+              fill: #e0f9ff;
+              opacity: 0.35;
+              transform-box: fill-box;
+              transform-origin: center;
+              animation: roxWireNodePulse 2.4s ease-in-out var(--node-delay, 0s) infinite;
             }
-            body main .hero .hero-brand-stage .rox-bar-wave-3 {
-              clip-path: polygon(42.5% 16%, 57.5% 2%, 57.5% 98%, 42.5% 98%);
-              animation: roxBarWeaveRise 3.6s linear -1.8s infinite, roxBarWeavePulse 3.1s ease-in-out -1.4s infinite;
+            @keyframes roxWireWeaveFlow {
+              from { stroke-dashoffset: 16; }
+              to { stroke-dashoffset: -84; }
             }
-            body main .hero .hero-brand-stage .rox-bar-wave-4 {
-              clip-path: polygon(62.5% 28%, 78% 42%, 78% 98%, 62.5% 98%);
-              animation: roxBarWeaveRise 4.3s linear -2.6s infinite, roxBarWeavePulse 3.7s ease-in-out -2.1s infinite;
-            }
-            body main .hero .hero-brand-stage .rox-bar-wave-5 {
-              clip-path: polygon(82.8% 58%, 98% 72%, 98% 98%, 82.8% 98%);
-              animation: roxBarWeaveRise 3.9s linear -3.4s infinite, roxBarWeavePulse 3.3s ease-in-out -2.8s infinite;
-            }
-            @keyframes roxBarWeaveRise {
-              0% { background-position: 0% 0px, 100% 0px; }
-              50% { background-position: 60% -92px, 40% -110px; }
-              100% { background-position: 0% -184px, 100% -220px; }
-            }
-            @keyframes roxBarWeavePulse {
-              0%, 100% { opacity: 0.72; }
-              50% { opacity: 0.96; }
-            }
-            @keyframes roxHeroAutoSway {
-              0%, 100% { transform: translateY(0px) rotateY(-1.5deg) rotateX(0.5deg); }
-              50% { transform: translateY(-4px) rotateY(1.5deg) rotateX(-0.5deg); }
+            @keyframes roxWireNodePulse {
+              0%, 100% { opacity: 0.22; transform: scale(0.85); }
+              50% { opacity: 0.98; transform: scale(1.25); }
             }
             @media (prefers-reduced-motion: reduce) {
-              body main .hero .hero-brand-stage .scene-sway,
-              body main .hero .hero-brand-stage .rox-bar-wave {
-                animation: none;
+              body main .hero .hero-brand-stage .rox-hero-circuits,
+              body main .hero .hero-brand-stage .rox-hero-bar-wires {
+                display: none !important;
               }
             }
           </style>

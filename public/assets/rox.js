@@ -101,11 +101,15 @@ function initRox() {
     const MAX_TILT = 2.5; // degrees, kept small for a professional feel
     document.querySelectorAll('.card, .pricing-card, .step-card').forEach((card) => {
       let frame = null;
-      card.addEventListener('pointerenter', () => card.classList.add('is-tilting'));
+      let rect = null;
+      card.addEventListener('pointerenter', () => {
+        rect = card.getBoundingClientRect();
+        card.classList.add('is-tilting');
+      });
       card.addEventListener('pointermove', (e) => {
         if (frame) cancelAnimationFrame(frame);
         frame = requestAnimationFrame(() => {
-          const r = card.getBoundingClientRect();
+          const r = rect || (rect = card.getBoundingClientRect());
           const x = (e.clientX - r.left) / r.width - 0.5;
           const y = (e.clientY - r.top) / r.height - 0.5;
           card.style.setProperty('--ry', (x * MAX_TILT * 2).toFixed(2) + 'deg');
@@ -114,6 +118,7 @@ function initRox() {
       });
       card.addEventListener('pointerleave', () => {
         if (frame) cancelAnimationFrame(frame);
+        rect = null;
         card.classList.remove('is-tilting');
         card.style.setProperty('--rx', '0deg');
         card.style.setProperty('--ry', '0deg');

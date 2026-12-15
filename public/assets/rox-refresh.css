@@ -443,3 +443,5 @@ article.card img {
 }
 @keyframes roxLogoEnergy {to{background-position:-150% 0}}
 @media(prefers-reduced-motion:reduce){.hero-brand-stage .scene-sway::after{animation:none}}
+main > section:not(.hero) { content-visibility: auto; contain-intrinsic-size: auto 620px; }
+footer { content-visibility: auto; contain-intrinsic-size: auto 360px; }

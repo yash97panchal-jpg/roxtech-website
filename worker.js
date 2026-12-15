@@ -20,6 +20,30 @@ const ADMIN_READ_PATHS = new Set([
   '/api/stats', '/api/contact', '/api/orders', '/api/quote', '/api/customers',
   '/api/careers/applications', '/api/newsletter',
 ]);
+const IMMUTABLE_ASSET_EXT = /\.(?:webp|woff2|png|jpe?g|svg|ico)$/i;
+const CACHEABLE_CODE_EXT = /\.(?:css|js|mjs)$/i;
+
+function withPublicCacheHeaders(request, url, response) {
+  if (!['GET', 'HEAD'].includes(request.method) || response.status !== 200) return response;
+  if (ADMIN_DOCUMENTS.has(url.pathname) || url.pathname.startsWith('/admin') || url.pathname.startsWith('/api/')) {
+    return response;
+  }
+
+  let cacheControl = null;
+  const contentType = response.headers.get('Content-Type') ?? '';
+  if (IMMUTABLE_ASSET_EXT.test(url.pathname) || url.searchParams.has('v') || url.searchParams.has('font')) {
+    cacheControl = 'public, max-age=31536000, immutable';
+  } else if (CACHEABLE_CODE_EXT.test(url.pathname)) {
+    cacheControl = 'public, max-age=604800, stale-while-revalidate=86400';
+  } else if (contentType.includes('text/html')) {
+    cacheControl = 'public, max-age=120, stale-while-revalidate=86400';
+  }
+  if (!cacheControl) return response;
+
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', cacheControl);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
 
 function todayInIndia(now) {
   return new Date(now.getTime() + IST_OFFSET).toISOString().slice(0, 10);
@@ -427,6 +451,6 @@ export default {
         return adminJson({ success: false, message: 'Admin service is temporarily unavailable.' }, 503);
       }
     }
-    return env.ASSETS.fetch(request);
+    return withPublicCacheHeaders(request, url, await env.ASSETS.fetch(request));
   }
 };

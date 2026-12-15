@@ -1008,8 +1008,8 @@
     models.forEach((el) => observer.observe(el));
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    observeCardModels();
+  function bootChatWidget() {
+    if (document.getElementById('rox-chat-root')) return;
     injectChatUI();
     const hadSession = loadSession();
     if (!hadSession) {
@@ -1020,6 +1020,15 @@
       showGreeting();
     } else {
       renderMessages();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    observeCardModels();
+    if ('requestIdleCallback' in window) {
+      requestIdleCallback(bootChatWidget, { timeout: 1200 });
+    } else {
+      setTimeout(bootChatWidget, 150);
     }
   });
 

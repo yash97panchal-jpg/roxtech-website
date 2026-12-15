@@ -227,7 +227,6 @@ nav.main a.btn-primary {
 @media (max-width: 640px) {
   :root { --header-h: 78px; --logo-h: 46px; }
   .brand-logo-img, .brand-header-logo { height: 46px; max-width: 210px; }
-}
   .scene-chip { display: none; }
   .hero-brand-stage { min-height: 320px; }
 }

@@ -105,7 +105,7 @@
     root.id = 'rox-chat-root';
     root.innerHTML = `
       <!-- Floating launcher button with 3D Company Symbol -->
-      <button class="rox-chat-launcher" id="rox-chat-launcher" aria-label="Open RoxTech Assistant — Hi! How can I help you?" aria-expanded="false" aria-controls="rox-chat-window">
+      <button class="rox-chat-launcher" id="rox-chat-launcher" aria-label="Open RoxTech Assistant" aria-expanded="false" aria-controls="rox-chat-window">
         <span class="rox-chat-launcher-symbol-box">
           <img src="/assets/rox-chat-symbol.webp" alt="Rox Assistant" class="rox-chat-launcher-symbol" width="40" height="40" decoding="async">
         </span>
@@ -115,8 +115,8 @@
         </svg>
       </button>
 
-      <!-- 8-Second Teaser Bubble -->
-      <div class="rox-chat-teaser" id="rox-chat-teaser" role="status">
+      <!-- Teaser Bubble (visible until closed with x) -->
+      <div class="rox-chat-teaser show" id="rox-chat-teaser" role="status">
         <img src="/assets/rox-chat-symbol.webp" alt="" width="20" height="20" class="rox-chat-teaser-symbol" loading="lazy" decoding="async">
         <span>Need help choosing a service?</span>
         <button class="rox-chat-teaser-close" id="rox-chat-teaser-close" aria-label="Dismiss teaser">&times;</button>
@@ -203,22 +203,15 @@
         trapFocus(e, windowEl);
       }
     });
-
-    // 8-second teaser timeout
-    if (sessionStorage.getItem(TEASER_KEY) !== 'true') {
-      setTimeout(() => {
-        if (!state.isOpen && sessionStorage.getItem(TEASER_KEY) !== 'true') {
-          const t = document.getElementById('rox-chat-teaser');
-          if (t) t.classList.add('show');
-        }
-      }, 8000);
-    }
   }
 
   function dismissTeaser() {
     sessionStorage.setItem(TEASER_KEY, 'true');
     const teaser = document.getElementById('rox-chat-teaser');
-    if (teaser) teaser.classList.remove('show');
+    if (teaser) {
+      teaser.classList.remove('show');
+      teaser.classList.add('is-dismissed');
+    }
   }
 
   function trapFocus(e, container) {

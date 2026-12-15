@@ -430,3 +430,11 @@ if (document.readyState === 'loading') {
 } else {
   initRox();
 }
+
+// Keep Rox Assistant teaser dismiss state synced with edge-served chatbot bundles
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#rox-chat-teaser-close') || e.target.closest('#rox-chat-teaser')) {
+    const teaser = document.getElementById('rox-chat-teaser');
+    if (teaser) teaser.classList.add('is-dismissed');
+  }
+});

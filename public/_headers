@@ -6,21 +6,26 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-XSS-Protection: 1; mode=block
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
-  Cache-Control: no-cache, no-store, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate
 
-# Revalidate images daily so updates at existing URLs are picked up
+# Cache static images, fonts, and versioned CSS/JS for instant page navigation
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 /assets/img/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-# Revalidate JS and CSS on every request
-/assets/*.js
-  Cache-Control: no-cache, must-revalidate
+/card-models.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-/assets/*.css
-  Cache-Control: no-cache, must-revalidate
+/card-models.css
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-/assets/roxtech-symbol-trans.png
-  Cache-Control: public, max-age=86400
+/card-model-viewer.js
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
-/assets/favicon.png
-  Cache-Control: public, max-age=86400
+/favicon.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/favicon.ico
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

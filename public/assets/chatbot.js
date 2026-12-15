@@ -107,7 +107,7 @@
       <!-- Floating launcher button with 3D Company Symbol -->
       <button class="rox-chat-launcher" id="rox-chat-launcher" aria-label="Open RoxTech Assistant" aria-expanded="false" aria-controls="rox-chat-window">
         <span class="rox-chat-launcher-symbol-box">
-          <img src="/assets/roxtech-hero-original.png" alt="Rox Assistant" class="rox-chat-launcher-symbol" width="40" height="40">
+          <img src="/assets/rox-chat-symbol.webp" alt="Rox Assistant" class="rox-chat-launcher-symbol" width="40" height="40" decoding="async">
         </span>
         <svg class="rox-chat-launcher-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -117,7 +117,7 @@
 
       <!-- 8-Second Teaser Bubble -->
       <div class="rox-chat-teaser" id="rox-chat-teaser" role="status">
-        <img src="/assets/roxtech-hero-original.png" alt="" width="20" height="20" class="rox-chat-teaser-symbol">
+        <img src="/assets/rox-chat-symbol.webp" alt="" width="20" height="20" class="rox-chat-teaser-symbol" loading="lazy" decoding="async">
         <span>Need help choosing a service?</span>
         <button class="rox-chat-teaser-close" id="rox-chat-teaser-close" aria-label="Dismiss teaser">&times;</button>
       </div>
@@ -128,7 +128,7 @@
         <div class="rox-chat-header">
           <div class="rox-chat-header-info">
             <div class="rox-chat-avatar-box">
-              <img src="/assets/roxtech-hero-original.png" alt="" width="26" height="26" class="rox-chat-avatar">
+              <img src="/assets/rox-chat-symbol.webp" alt="" width="26" height="26" class="rox-chat-avatar" loading="lazy" decoding="async">
             </div>
             <div class="rox-chat-title-group">
               <h3 id="rox-chat-title">Rox Assistant</h3>
@@ -277,7 +277,7 @@
 
       if (msg.sender === 'bot') {
         const botAvatar = document.createElement('img');
-        botAvatar.src = '/assets/roxtech-hero-original.png';
+        botAvatar.src = '/assets/rox-chat-symbol.webp';
         botAvatar.alt = 'Rox';
         botAvatar.className = 'rox-chat-msg-avatar';
         msgEl.appendChild(botAvatar);
@@ -351,7 +351,7 @@
       const typingEl = document.createElement('div');
       typingEl.className = 'rox-chat-msg bot';
       const typingAvatar = document.createElement('img');
-      typingAvatar.src = '/assets/roxtech-hero-original.png';
+      typingAvatar.src = '/assets/rox-chat-symbol.webp';
       typingAvatar.alt = 'Rox';
       typingAvatar.className = 'rox-chat-msg-avatar';
       typingEl.appendChild(typingAvatar);
@@ -987,9 +987,25 @@
   function observeCardModels() {
     const models = document.querySelectorAll('.card-model');
     if (!models.length) return;
-    import('/card-model-viewer.js')
-      .then(({ mountCardModels }) => mountCardModels(models))
-      .catch(() => {});
+    let loaded = false;
+    const loadViewer = () => {
+      if (loaded) return;
+      loaded = true;
+      import('/card-model-viewer.js')
+        .then(({ mountCardModels }) => mountCardModels(models))
+        .catch(() => {});
+    };
+    if (!('IntersectionObserver' in window)) {
+      loadViewer();
+      return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        loadViewer();
+      }
+    }, { rootMargin: '300px 0px' });
+    models.forEach((el) => observer.observe(el));
   }
 
   document.addEventListener('DOMContentLoaded', () => {

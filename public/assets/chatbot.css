@@ -491,7 +491,7 @@ body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button)
 
 /* Older chat bundles still request the shared company symbol. */
 img:is(.rox-chat-launcher-symbol, .rox-chat-teaser-symbol, .rox-chat-avatar, .rox-chat-msg-avatar)[src*="roxtech-symbol-trans"] {
-  content: url("/assets/roxtech-hero-original.png");
+  content: url("/assets/rox-chat-symbol.webp");
   object-fit: contain;
 }
 

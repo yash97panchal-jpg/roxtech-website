@@ -85,73 +85,73 @@ body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button)
 }
 
 /* Hover / Focus Greeting Tooltip beside the Rox Assistant Orb */
-.rox-chat-hover-prompt {
-  position: fixed;
-  bottom: 34px;
-  right: 98px;
-  max-width: calc(100vw - 116px);
+.rox-chat-launcher {
+  overflow: visible !important;
+}
+.rox-chat-launcher::before {
+  content: "Hi! How can I help you?";
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%) translateX(8px);
   background: rgba(10, 26, 51, 0.96);
   color: #ffffff;
-  border: 1px solid rgba(56, 189, 248, 0.45);
+  border: 1px solid rgba(56, 189, 248, 0.5);
   border-radius: 999px;
   padding: 10px 16px;
-  font-family: var(--body);
+  font-family: var(--body, "IBM Plex Sans", "Segoe UI", Arial, sans-serif);
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.25;
+  letter-spacing: 0.005em;
   white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  box-shadow: 0 12px 28px -8px rgba(6, 11, 20, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  box-shadow: 0 12px 28px -8px rgba(6, 11, 20, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
   backdrop-filter: blur(10px);
-  z-index: 9999;
-  cursor: pointer;
+  pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  pointer-events: none;
-  transform: translateX(8px);
   transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s ease;
 }
-.rox-chat-hover-prompt::after {
+.rox-chat-launcher::after {
   content: "";
   position: absolute;
-  right: -6px;
+  right: calc(100% + 9px);
   top: 50%;
   width: 10px;
   height: 10px;
   background: rgba(10, 26, 51, 0.96);
-  border-top: 1px solid rgba(56, 189, 248, 0.45);
-  border-right: 1px solid rgba(56, 189, 248, 0.45);
-  transform: translateY(-50%) rotate(45deg);
+  border-top: 1px solid rgba(56, 189, 248, 0.5);
+  border-right: 1px solid rgba(56, 189, 248, 0.5);
+  transform: translateY(-50%) translateX(8px) rotate(45deg);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.2s ease;
 }
-.rox-chat-hover-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #34D399;
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
-  flex-shrink: 0;
-}
-#rox-chat-launcher[aria-expanded="false"]:hover + .rox-chat-hover-prompt,
-#rox-chat-launcher[aria-expanded="false"]:focus-visible + .rox-chat-hover-prompt,
-.rox-chat-hover-prompt:hover {
+#rox-chat-launcher[aria-expanded="false"]:hover::before,
+#rox-chat-launcher[aria-expanded="false"]:focus-visible::before,
+#rox-chat-launcher[aria-expanded="false"]:hover::after,
+#rox-chat-launcher[aria-expanded="false"]:focus-visible::after {
   opacity: 1;
   visibility: visible;
-  pointer-events: auto;
-  transform: translateX(0);
 }
-body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button) .rox-chat-hover-prompt,
-.has-whatsapp .rox-chat-hover-prompt {
-  bottom: 106px;
+#rox-chat-launcher[aria-expanded="false"]:hover::before,
+#rox-chat-launcher[aria-expanded="false"]:focus-visible::before {
+  transform: translateY(-50%) translateX(0);
+}
+#rox-chat-launcher[aria-expanded="false"]:hover::after,
+#rox-chat-launcher[aria-expanded="false"]:focus-visible::after {
+  transform: translateY(-50%) translateX(0) rotate(45deg);
 }
 @media (hover: none) {
-  .rox-chat-hover-prompt {
+  .rox-chat-launcher::before,
+  .rox-chat-launcher::after {
     display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .rox-chat-hover-prompt {
+  .rox-chat-launcher::before,
+  .rox-chat-launcher::after {
     transition: none !important;
   }
 }

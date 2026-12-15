@@ -1862,9 +1862,101 @@ body footer > .wrap > .rox-msme-badge:has(+ .legal) {
                 <div class="tower" style="--x:0px;--z:-60px;--h:270px;--c1:#35a0e8;--c2:#123f7d;--d:1.6s"><i class="fr"></i><i class="bk"></i><i class="rt"></i><i class="lf"></i><i class="tp"></i></div>
                 <div class="tower" style="--x:85px;--z:-20px;--h:210px;--c1:#2a86d8;--c2:#0f3a72;--d:2.4s"><i class="fr"></i><i class="bk"></i><i class="rt"></i><i class="lf"></i><i class="tp"></i></div>
                 <div class="tower" style="--x:170px;--z:40px;--h:150px;--c1:#2b7fd0;--c2:#12417a;--d:3.2s"><i class="fr"></i><i class="bk"></i><i class="rt"></i><i class="lf"></i><i class="tp"></i></div>
+                <div class="rox-bar-waves" aria-hidden="true">
+                  <span class="rox-bar-wave rox-bar-wave-1"></span>
+                  <span class="rox-bar-wave rox-bar-wave-2"></span>
+                  <span class="rox-bar-wave rox-bar-wave-3"></span>
+                  <span class="rox-bar-wave rox-bar-wave-4"></span>
+                  <span class="rox-bar-wave rox-bar-wave-5"></span>
+                </div>
               </div>
             </div>
           </div>
+          <style id="rox-live-bar-waves">
+            body main .hero .hero-brand-stage .scene-sway {
+              animation: roxHeroAutoSway 7s ease-in-out infinite;
+            }
+            body main .hero .hero-brand-stage .rox-bar-waves {
+              position: absolute;
+              left: -205px;
+              top: -205px;
+              width: 410px;
+              height: 410px;
+              pointer-events: none;
+              transform: translateZ(24.6px);
+              -webkit-mask: url('/assets/roxtech-hero-original.webp') center/contain no-repeat;
+              mask: url('/assets/roxtech-hero-original.webp') center/contain no-repeat;
+              mask-mode: alpha;
+              overflow: hidden;
+            }
+            body main .hero .hero-brand-stage .rox-bar-wave {
+              position: absolute;
+              inset: 0;
+              mix-blend-mode: screen;
+              opacity: 0.88;
+              background-image:
+                repeating-linear-gradient(
+                  168deg,
+                  transparent 0 24px,
+                  rgba(56, 189, 248, 0.14) 30px,
+                  rgba(125, 211, 252, 0.68) 38px,
+                  rgba(224, 242, 254, 0.96) 42px,
+                  rgba(56, 189, 248, 0.32) 48px,
+                  transparent 58px,
+                  transparent 92px
+                ),
+                repeating-linear-gradient(
+                  12deg,
+                  transparent 0 36px,
+                  rgba(14, 165, 233, 0.18) 48px,
+                  rgba(186, 230, 253, 0.42) 56px,
+                  transparent 68px,
+                  transparent 110px
+                );
+              background-size: 160% 184px, 180% 220px;
+              background-repeat: repeat;
+              will-change: background-position, opacity;
+            }
+            body main .hero .hero-brand-stage .rox-bar-wave-1 {
+              clip-path: polygon(1.8% 72%, 17% 58%, 17% 98%, 1.8% 98%);
+              animation: roxBarWeaveRise 3.8s linear infinite, roxBarWeavePulse 3.2s ease-in-out infinite;
+            }
+            body main .hero .hero-brand-stage .rox-bar-wave-2 {
+              clip-path: polygon(21.8% 42%, 37.5% 28%, 37.5% 98%, 21.8% 98%);
+              animation: roxBarWeaveRise 4.2s linear -0.9s infinite, roxBarWeavePulse 3.6s ease-in-out -0.7s infinite;
+            }
+            body main .hero .hero-brand-stage .rox-bar-wave-3 {
+              clip-path: polygon(42.5% 16%, 57.5% 2%, 57.5% 98%, 42.5% 98%);
+              animation: roxBarWeaveRise 3.6s linear -1.8s infinite, roxBarWeavePulse 3.1s ease-in-out -1.4s infinite;
+            }
+            body main .hero .hero-brand-stage .rox-bar-wave-4 {
+              clip-path: polygon(62.5% 28%, 78% 42%, 78% 98%, 62.5% 98%);
+              animation: roxBarWeaveRise 4.3s linear -2.6s infinite, roxBarWeavePulse 3.7s ease-in-out -2.1s infinite;
+            }
+            body main .hero .hero-brand-stage .rox-bar-wave-5 {
+              clip-path: polygon(82.8% 58%, 98% 72%, 98% 98%, 82.8% 98%);
+              animation: roxBarWeaveRise 3.9s linear -3.4s infinite, roxBarWeavePulse 3.3s ease-in-out -2.8s infinite;
+            }
+            @keyframes roxBarWeaveRise {
+              0% { background-position: 0% 0px, 100% 0px; }
+              50% { background-position: 60% -92px, 40% -110px; }
+              100% { background-position: 0% -184px, 100% -220px; }
+            }
+            @keyframes roxBarWeavePulse {
+              0%, 100% { opacity: 0.72; }
+              50% { opacity: 0.96; }
+            }
+            @keyframes roxHeroAutoSway {
+              0%, 100% { transform: translateY(0px) rotateY(-1.5deg) rotateX(0.5deg); }
+              50% { transform: translateY(-4px) rotateY(1.5deg) rotateX(-0.5deg); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+              body main .hero .hero-brand-stage .scene-sway,
+              body main .hero .hero-brand-stage .rox-bar-wave {
+                animation: none;
+              }
+            }
+          </style>
         </div>
       </div>
     </section>

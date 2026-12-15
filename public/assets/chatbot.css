@@ -84,15 +84,15 @@ body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button)
   bottom: 96px;
 }
 
-/* Teaser Bubble: "Need help choosing a service?", shown on load until closed with x */
+/* Teaser Bubble: points & connects directly down to the Rox Assistant orb */
 .rox-chat-teaser {
   position: fixed;
   bottom: 96px;
   right: 24px;
   background: var(--navy);
   color: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
   padding: 10px 14px 10px 16px;
   font-family: var(--body);
   font-size: 13px;
@@ -100,13 +100,26 @@ body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button)
   display: flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 6px 20px rgba(10, 26, 51, 0.15);
+  box-shadow: 0 10px 26px rgba(6, 11, 20, 0.28);
   z-index: 9999;
   cursor: pointer;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.rox-chat-teaser::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  right: 25px;
+  width: 12px;
+  height: 12px;
+  background: var(--navy);
+  border-right: 1px solid rgba(56, 189, 248, 0.35);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+  transform: rotate(45deg);
+  pointer-events: none;
 }
 body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button) .rox-chat-teaser,
 .has-whatsapp .rox-chat-teaser {
@@ -452,8 +465,11 @@ body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button)
     height: 36px;
   }
   .rox-chat-teaser {
-    bottom: 80px;
+    bottom: 82px;
     right: 16px;
+  }
+  .rox-chat-teaser::after {
+    right: 22px;
   }
   .rox-chat-window {
     left: 12px;

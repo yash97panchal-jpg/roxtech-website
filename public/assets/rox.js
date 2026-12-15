@@ -432,9 +432,67 @@ if (document.readyState === 'loading') {
 }
 
 // Keep Rox Assistant teaser dismiss state synced with edge-served chatbot bundles
+// and rotate teaser questions across Rox Assistant's real capabilities.
 document.addEventListener('click', (e) => {
   if (e.target.closest('#rox-chat-teaser-close') || e.target.closest('#rox-chat-teaser')) {
     const teaser = document.getElementById('rox-chat-teaser');
     if (teaser) teaser.classList.add('is-dismissed');
   }
 });
+
+(function initTeaserQuestionRotator() {
+  const TEASER_QUESTIONS = [
+    'Need help choosing a service?',
+    'Want to book a free consultation?',
+    'Looking for a custom project quote?',
+    'Building a website, ERP, or mobile app?',
+    'Want to automate workflows with AI?'
+  ];
+
+  function attachRotator(teaser) {
+    if (!teaser || teaser.dataset.rotatorAttached === 'true') return;
+    teaser.dataset.rotatorAttached = 'true';
+    const label = teaser.querySelector('span');
+    if (!label || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let idx = 0;
+    const timer = setInterval(() => {
+      if (!document.body.contains(teaser) || teaser.classList.contains('is-dismissed')) {
+        clearInterval(timer);
+        return;
+      }
+      const launcher = document.getElementById('rox-chat-launcher');
+      if (launcher && launcher.getAttribute('aria-expanded') === 'true') return;
+      idx = (idx + 1) % TEASER_QUESTIONS.length;
+      label.style.opacity = '0';
+      setTimeout(() => {
+        if (teaser.classList.contains('is-dismissed')) return;
+        label.textContent = TEASER_QUESTIONS[idx];
+        label.style.opacity = '1';
+      }, 200);
+    }, 4500);
+  }
+
+  function scanForTeaser() {
+    const existing = document.getElementById('rox-chat-teaser');
+    if (existing) {
+      attachRotator(existing);
+      return;
+    }
+    if (!document.body || typeof MutationObserver === 'undefined') return;
+    const observer = new MutationObserver(() => {
+      const el = document.getElementById('rox-chat-teaser');
+      if (el) {
+        observer.disconnect();
+        attachRotator(el);
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', scanForTeaser);
+  } else {
+    scanForTeaser();
+  }
+})();

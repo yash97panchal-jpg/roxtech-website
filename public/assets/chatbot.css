@@ -119,10 +119,10 @@ body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button)
   pointer-events: none;
 }
 .rox-chat-teaser-symbol {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-  flex-shrink: 0;
+  display: none !important;
+}
+.rox-chat-teaser span {
+  transition: opacity 0.25s ease;
 }
 .rox-chat-teaser-close {
   background: none;
@@ -506,7 +506,7 @@ img.rox-chat-msg-avatar { width: 32px; height: 32px; }
 
 img.rox-chat-launcher-symbol { width: 38px; height: 38px; flex-shrink: 0; transform: translateY(-1px); }
 img.rox-chat-avatar { width: 30px; height: 30px; }
-img.rox-chat-teaser-symbol { width: 24px; height: 24px; }
+img.rox-chat-teaser-symbol { display: none !important; }
 @media (max-width: 768px) {
   img.rox-chat-launcher-symbol { width: 34px; height: 34px; }
 }

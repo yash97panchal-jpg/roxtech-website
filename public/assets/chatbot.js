@@ -117,7 +117,6 @@
 
       <!-- Teaser Bubble (visible until closed with x) -->
       <div class="rox-chat-teaser show" id="rox-chat-teaser" role="status">
-        <img src="/assets/rox-chat-symbol.webp" alt="" width="20" height="20" class="rox-chat-teaser-symbol" loading="lazy" decoding="async">
         <span>Need help choosing a service?</span>
         <button class="rox-chat-teaser-close" id="rox-chat-teaser-close" aria-label="Dismiss teaser">&times;</button>
       </div>

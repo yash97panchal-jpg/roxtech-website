@@ -8,7 +8,7 @@
     "postdeploy": "npm run backup"
   },
   "devDependencies": {
-    "cf": "1.0.0-rc.2"
+    "cf": "1.1.0"
   },
   "type": "module",
   "dependencies": {

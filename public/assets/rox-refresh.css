@@ -50,6 +50,20 @@ section:not(.hero):not(.value-strip) .head h2{letter-spacing:-.055em}.card{borde
   margin: 0 auto !important;
 }
 
+.brand-vertical-logo {
+  height: 76px !important;
+  width: auto !important;
+  max-width: 140px !important;
+  object-fit: contain !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.brand-logo-container:hover .brand-vertical-logo {
+  transform: scale(1.04) !important;
+}
+
 .brand-logo-container:hover .brand-symbol-img {
   transform: scale(1.08) rotate(2deg) !important;
 }
@@ -107,6 +121,9 @@ section:not(.hero):not(.value-strip) .head h2{letter-spacing:-.055em}.card{borde
     width: 44px !important;
     height: 44px !important;
   }
+  .brand-vertical-logo {
+    height: 66px !important;
+  }
   .brand-name {
     font-size: 16.5px !important;
   }
@@ -123,6 +140,9 @@ section:not(.hero):not(.value-strip) .head h2{letter-spacing:-.055em}.card{borde
   .brand-symbol-img {
     width: 38px !important;
     height: 38px !important;
+  }
+  .brand-vertical-logo {
+    height: 58px !important;
   }
   .brand-name {
     font-size: 14.5px !important;
@@ -214,6 +234,14 @@ footer .brand-symbol-img {
   display: block !important;
   filter: drop-shadow(0 4px 14px rgba(56, 189, 248, 0.35)) !important;
   margin: 0 auto !important;
+}
+
+footer .brand-vertical-logo {
+  height: 82px !important;
+  width: auto !important;
+  max-width: 160px !important;
+  object-fit: contain !important;
+  display: block !important;
 }
 
 footer .brand-logo-container:hover .brand-symbol-img {

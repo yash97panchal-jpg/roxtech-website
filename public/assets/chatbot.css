@@ -1,6 +1,6 @@
 /* Rox Assistant — Chatbot Styles using RoxTech Design Tokens */
 
-/* Floating Launcher Button - 3D Company Symbol Orb */
+/* Floating Launcher Button - 3D Company Symbol Orb with live electric wave border */
 .rox-chat-launcher {
   position: fixed;
   bottom: 24px;
@@ -9,16 +9,44 @@
   height: 62px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #16284a 0%, #060B14 100%);
-  border: 1.5px solid rgba(10, 165, 230, 0.45);
-  box-shadow: 0 2px 4px rgba(6, 11, 20, 0.3), 0 12px 24px -8px rgba(6, 11, 20, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+  border: 2.5px solid transparent;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.42), 0 12px 24px -8px rgba(6, 11, 20, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.25);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 9999;
   padding: 0;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  animation: roxTeaserBorderGlow 2.4s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
   backdrop-filter: blur(8px);
+}
+.rox-chat-launcher::before {
+  content: "";
+  position: absolute;
+  inset: -2.5px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: conic-gradient(
+    from 0deg,
+    rgba(14, 165, 233, 0.28) 0deg,
+    #38bdf8 90deg,
+    #ffffff 135deg,
+    #7dd3fc 175deg,
+    rgba(14, 165, 233, 0.32) 230deg,
+    #38bdf8 300deg,
+    #e0f9ff 330deg,
+    rgba(14, 165, 233, 0.28) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: roxLauncherBorderSpin 2.4s linear infinite;
+  pointer-events: none;
+}
+@keyframes roxLauncherBorderSpin {
+  to { transform: rotate(360deg); }
 }
 .rox-chat-launcher:hover {
   transform: scale(1.06);
@@ -84,14 +112,14 @@ body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button)
   bottom: 96px;
 }
 
-/* Teaser Bubble: solid --navy fill, downward pointer to orb, live electric wave border */
+/* Teaser Bubble: solid --navy fill, downward pointer to orb, bold live electric wave border */
 .rox-chat-teaser {
   position: fixed;
   bottom: 96px;
   right: 24px;
   background: var(--navy);
   color: #ffffff;
-  border: 1.5px solid transparent;
+  border: 2.5px solid transparent;
   border-radius: 14px;
   padding: 10px 14px 10px 16px;
   font-family: var(--body);
@@ -100,48 +128,48 @@ body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button)
   display: flex;
   align-items: center;
   gap: 10px;
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25), 0 10px 26px rgba(6, 11, 20, 0.3);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.4), 0 10px 26px rgba(6, 11, 20, 0.34);
   z-index: 9999;
   cursor: pointer;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  animation: roxTeaserBorderGlow 2.8s ease-in-out infinite;
+  animation: roxTeaserBorderGlow 2.4s ease-in-out infinite;
   transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 .rox-chat-teaser::before {
   content: "";
   position: absolute;
-  inset: -1.5px;
+  inset: -2.5px;
   border-radius: 14px;
-  padding: 1.5px;
+  padding: 2.5px;
   background: linear-gradient(
     90deg,
-    rgba(56, 189, 248, 0.22) 0%,
-    rgba(56, 189, 248, 0.55) 28%,
-    #e0f9ff 46%,
-    #38bdf8 58%,
-    rgba(56, 189, 248, 0.22) 80%,
-    rgba(56, 189, 248, 0.22) 100%
+    rgba(14, 165, 233, 0.3) 0%,
+    #38bdf8 26%,
+    #ffffff 45%,
+    #7dd3fc 56%,
+    rgba(14, 165, 233, 0.3) 78%,
+    rgba(14, 165, 233, 0.3) 100%
   );
-  background-size: 250% 100%;
+  background-size: 230% 100%;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  animation: roxTeaserBorderWave 2.6s linear infinite;
+  animation: roxTeaserBorderWave 2.2s linear infinite;
   pointer-events: none;
 }
 .rox-chat-teaser::after {
   content: "";
   position: absolute;
-  bottom: -6.5px;
+  bottom: -7.5px;
   right: 25px;
   width: 12px;
   height: 12px;
   background: var(--navy);
-  border-right: 1.5px solid rgba(56, 189, 248, 0.55);
-  border-bottom: 1.5px solid rgba(56, 189, 248, 0.55);
+  border-right: 2.5px solid #38bdf8;
+  border-bottom: 2.5px solid #38bdf8;
   transform: rotate(45deg);
   pointer-events: none;
 }
@@ -152,14 +180,14 @@ body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button)
 }
 @keyframes roxTeaserBorderWave {
   from { background-position: 200% 0; }
-  to { background-position: -50% 0; }
+  to { background-position: -30% 0; }
 }
 @keyframes roxTeaserBorderGlow {
   0%, 100% {
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.22), 0 10px 26px rgba(6, 11, 20, 0.3);
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.38), 0 10px 26px rgba(6, 11, 20, 0.32);
   }
   50% {
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.52), 0 10px 26px rgba(6, 11, 20, 0.34);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.8), 0 10px 28px rgba(6, 11, 20, 0.38);
   }
 }
 body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button) .rox-chat-teaser,
@@ -526,6 +554,7 @@ body:has([href*="whatsapp"], [href*="wa.me"], .whatsapp-float, .whatsapp-button)
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   .rox-chat-launcher,
+  .rox-chat-launcher::before,
   .rox-chat-window,
   .rox-chat-teaser,
   .rox-chat-teaser::before,

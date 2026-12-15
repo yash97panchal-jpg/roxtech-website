@@ -18,20 +18,66 @@
   <meta property="og:image" content="https://roxtech.online/assets/roxtech-symbol-clean.png">
   <meta property="og:site_name" content="RoxTech">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "RoxTech",
-    "url": "https://roxtech.online",
-    "logo": "https://roxtech.online/assets/roxtech-symbol-clean.png",
-    "description": "RoxTech delivers IT services, custom software engineering, cloud architecture, and modern digital products to help growing businesses scale efficiently.",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "url": "https://roxtech.online/contact"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://roxtech.online/#organization",
+      "name": "RoxTech",
+      "url": "https://roxtech.online/",
+      "logo": "https://roxtech.online/assets/roxtech-symbol-clean.png",
+      "description": "RoxTech is an online IT services company offering web development, custom software, ERP, mobile apps, AI automation and data services.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://roxtech.online/contact"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://roxtech.online/#website",
+      "url": "https://roxtech.online/",
+      "name": "RoxTech",
+      "publisher": {
+        "@id": "https://roxtech.online/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://roxtech.online/privacy#webpage",
+      "url": "https://roxtech.online/privacy",
+      "name": "Privacy Notice | RoxTech",
+      "description": "Read the RoxTech privacy notice detailing how we handle and protect information from website visitors, service inquiries, and consultation bookings.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://roxtech.online/#website"
+      },
+      "about": {
+        "@id": "https://roxtech.online/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://roxtech.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy",
+          "item": "https://roxtech.online/privacy"
+        }
+      ]
     }
-  }
-  </script>
+  ]
+}
+</script>
 </head>
 <body>
   <header class="top">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tech Blog & Engineering Insights | RoxTech</title>
+  <title>Tech Blog &amp; Engineering Insights | RoxTech</title>
   <meta name="description" content="Read expert insights and engineering notes on custom ERP systems, web architecture, cloud optimization, and modern software development from RoxTech.">
   <meta name="theme-color" content="#060B13">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -21,26 +21,72 @@
     <link rel="canonical" href="https://roxtech.online/blog">
   <!-- Open Graph / Social SEO -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Tech Blog & Engineering Insights | RoxTech">
+  <meta property="og:title" content="Tech Blog &amp; Engineering Insights | RoxTech">
   <meta property="og:description" content="Read expert insights and engineering notes on custom ERP systems, web architecture, cloud optimization, and modern software development from RoxTech.">
   <meta property="og:url" content="https://roxtech.online/blog">
   <meta property="og:image" content="https://roxtech.online/assets/roxtech-symbol-clean.png">
   <meta property="og:site_name" content="RoxTech">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "RoxTech",
-    "url": "https://roxtech.online",
-    "logo": "https://roxtech.online/assets/roxtech-symbol-clean.png",
-    "description": "RoxTech delivers IT services, custom software engineering, cloud architecture, and modern digital products to help growing businesses scale efficiently.",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "url": "https://roxtech.online/contact"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://roxtech.online/#organization",
+      "name": "RoxTech",
+      "url": "https://roxtech.online/",
+      "logo": "https://roxtech.online/assets/roxtech-symbol-clean.png",
+      "description": "RoxTech is an online IT services company offering web development, custom software, ERP, mobile apps, AI automation and data services.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://roxtech.online/contact"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://roxtech.online/#website",
+      "url": "https://roxtech.online/",
+      "name": "RoxTech",
+      "publisher": {
+        "@id": "https://roxtech.online/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://roxtech.online/blog#webpage",
+      "url": "https://roxtech.online/blog",
+      "name": "Tech Blog & Engineering Insights | RoxTech",
+      "description": "Read expert insights and engineering notes on custom ERP systems, web architecture, cloud optimization, and modern software development from RoxTech.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://roxtech.online/#website"
+      },
+      "about": {
+        "@id": "https://roxtech.online/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://roxtech.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://roxtech.online/blog"
+        }
+      ]
     }
-  }
-  </script>
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -87,17 +133,17 @@
             <img src="assets/img/blog-1.svg" alt="Modern ERP operational planning and warehouse dashboard" class="card-img" loading="lazy">
             <span class="tag" style="margin-top:0; margin-bottom:8px;">Enterprise Architecture</span>
             <h3 style="margin-top:6px;">How modern ERP removes operational bottlenecks</h3>
-            <p style="margin-top:8px;">Where spreadsheets break down across inventory, and the three modules that pay back fastest for multi-plant manufacturing.</p>
-            <span class="card-action-link" style="margin-top:16px;">Read full article <span class="btn-arrow">→</span></span>
+            <p style="margin-top:8px;">A practical checklist for planning an ERP system.</p>
+            <a class="card-action-link" style="margin-top:16px;" href="/blog-erp-planning">Read full article <span class="btn-arrow">→</span></a>
           </article>
 
           <!-- Article 2 -->
           <article class="card post" style="padding: 24px;">
             <img src="assets/img/blog-2.svg" alt="Web performance optimization and code profiling in 2026" class="card-img" loading="lazy">
             <span class="tag" style="margin-top:0; margin-bottom:8px;">Web Performance</span>
-            <h3 style="margin-top:6px;">Web performance in 2026: why milliseconds matter</h3>
-            <p style="margin-top:8px;">How sub-second page speed impacts UPI checkout conversions, and a practical checklist to shave 600ms off your LCP this week.</p>
-            <span class="card-action-link" style="margin-top:16px;">Read full article <span class="btn-arrow">→</span></span>
+            <h3 style="margin-top:6px;">Web performance: a practical optimization checklist</h3>
+            <p style="margin-top:8px;">How to diagnose slow pages, improve loading and avoid unexpected layout shifts.</p>
+            <a class="card-action-link" style="margin-top:16px;" href="/blog-web-performance">Read full article <span class="btn-arrow">→</span></a>
           </article>
 
           <!-- Article 3 -->
@@ -105,8 +151,8 @@
             <img src="assets/img/blog-3.svg" alt="Clean database architecture and data pipelines" class="card-img" loading="lazy">
             <span class="tag" style="margin-top:0; margin-bottom:8px;">Data Engineering</span>
             <h3 style="margin-top:6px;">Why clean data comes before every software project</h3>
-            <p style="margin-top:8px;">Dirty legacy data is the quiet reason many ERP migrations fail. Here is how dual-pass human-in-the-loop pipelines prevent catastrophe.</p>
-            <span class="card-action-link" style="margin-top:16px;">Read full article <span class="btn-arrow">→</span></span>
+            <p style="margin-top:8px;">A data migration checklist for inventory, CRM and ERP projects.</p>
+            <a class="card-action-link" style="margin-top:16px;" href="/blog-data-migration">Read full article <span class="btn-arrow">→</span></a>
           </article>
         </div>
       </div>
@@ -120,7 +166,7 @@
           <p>Send us your technical question or scope document so we can discuss what you need.</p>
           <div class="actions">
             <a class="btn btn-primary" href="/contact">Start a project <span class="btn-arrow">→</span></a>
-            <a class="btn btn-ghost" href="mailto:hello@roxtech.io">Email an engineer</a>
+            <a class="btn btn-ghost" href="mailto:hello@roxtech.online">Email an engineer</a>
           </div>
         </div>
       </div>
@@ -149,12 +195,12 @@
           <a href="/services#erp">ERP &amp; custom software</a>
           <a href="/services#mobile">Mobile app development</a>
           <a href="/services#data">Data services &amp; AI</a>
-          <a href="/services#cloud">Cloud &amp; DevOps</a>
+          <a href="/services#security-support">Security &amp; support</a>
         </div>
         <div>
           <h4>Contact</h4>
           <a href="/contact">Request a Quote</a>
-          <a href="mailto:hello@roxtech.io">hello@roxtech.io</a>
+          <a href="mailto:hello@roxtech.online">hello@roxtech.online</a>
           <a href="tel:+918460162774">+91 8460162774</a>
         </div>
       </div>
@@ -164,9 +210,9 @@
           &copy; 2026 RoxTech
         </div>
         <div style="display:flex; gap:20px;">
-          <a href="/contact">Privacy</a>
-          <a href="/contact">Terms</a>
-          <a href="/contact">Security</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/security">Security</a>
         </div>
       </div>
     </div>

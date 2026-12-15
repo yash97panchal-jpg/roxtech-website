@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Website Security & Reporting | RoxTech</title>
+  <title>Website Security &amp; Reporting | RoxTech</title>
   <meta name="description" content="Learn how RoxTech secures its web infrastructure and data pipelines, and find instructions on how to responsibly report a potential security vulnerability.">
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="stylesheet" href="/assets/rox.css">
@@ -12,26 +12,72 @@
     <link rel="canonical" href="https://roxtech.online/security">
   <!-- Open Graph / Social SEO -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Website Security & Reporting | RoxTech">
+  <meta property="og:title" content="Website Security &amp; Reporting | RoxTech">
   <meta property="og:description" content="Learn how RoxTech secures its web infrastructure and data pipelines, and find instructions on how to responsibly report a potential security vulnerability.">
   <meta property="og:url" content="https://roxtech.online/security">
   <meta property="og:image" content="https://roxtech.online/assets/roxtech-symbol-clean.png">
   <meta property="og:site_name" content="RoxTech">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "RoxTech",
-    "url": "https://roxtech.online",
-    "logo": "https://roxtech.online/assets/roxtech-symbol-clean.png",
-    "description": "RoxTech delivers IT services, custom software engineering, cloud architecture, and modern digital products to help growing businesses scale efficiently.",
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "url": "https://roxtech.online/contact"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://roxtech.online/#organization",
+      "name": "RoxTech",
+      "url": "https://roxtech.online/",
+      "logo": "https://roxtech.online/assets/roxtech-symbol-clean.png",
+      "description": "RoxTech is an online IT services company offering web development, custom software, ERP, mobile apps, AI automation and data services.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer support",
+        "url": "https://roxtech.online/contact"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://roxtech.online/#website",
+      "url": "https://roxtech.online/",
+      "name": "RoxTech",
+      "publisher": {
+        "@id": "https://roxtech.online/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://roxtech.online/security#webpage",
+      "url": "https://roxtech.online/security",
+      "name": "Website Security & Reporting | RoxTech",
+      "description": "Learn how RoxTech secures its web infrastructure and data pipelines, and find instructions on how to responsibly report a potential security vulnerability.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://roxtech.online/#website"
+      },
+      "about": {
+        "@id": "https://roxtech.online/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://roxtech.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Security",
+          "item": "https://roxtech.online/security"
+        }
+      ]
     }
-  }
-  </script>
+  ]
+}
+</script>
 </head>
 <body>
   <header class="top">

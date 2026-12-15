@@ -3,7 +3,9 @@
   "private": true,
   "scripts": {
     "test": "node --test",
-    "deploy": "npx --yes wrangler@4.166.0 deploy"
+    "backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-backup.ps1",
+    "deploy": "npx --yes wrangler@4.166.0 deploy",
+    "postdeploy": "npm run backup"
   },
   "devDependencies": {
     "cf": "1.0.0-rc.2"

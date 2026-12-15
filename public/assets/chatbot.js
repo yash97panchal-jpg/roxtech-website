@@ -105,7 +105,7 @@
     root.id = 'rox-chat-root';
     root.innerHTML = `
       <!-- Floating launcher button with 3D Company Symbol -->
-      <button class="rox-chat-launcher" id="rox-chat-launcher" aria-label="Open RoxTech Assistant" aria-expanded="false" aria-controls="rox-chat-window">
+      <button class="rox-chat-launcher" id="rox-chat-launcher" aria-label="Open RoxTech Assistant" aria-describedby="rox-chat-hover-prompt" aria-expanded="false" aria-controls="rox-chat-window">
         <span class="rox-chat-launcher-symbol-box">
           <img src="/assets/rox-chat-symbol.webp" alt="Rox Assistant" class="rox-chat-launcher-symbol" width="40" height="40" decoding="async">
         </span>
@@ -114,6 +114,12 @@
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
+
+      <!-- Hover / Focus Greeting Prompt -->
+      <div class="rox-chat-hover-prompt" id="rox-chat-hover-prompt" role="tooltip">
+        <span class="rox-chat-hover-dot" aria-hidden="true"></span>
+        <span>Hi! How can I help you?</span>
+      </div>
 
       <!-- 8-Second Teaser Bubble -->
       <div class="rox-chat-teaser" id="rox-chat-teaser" role="status">
@@ -163,6 +169,7 @@
 
     // Event Listeners
     const launcher = document.getElementById('rox-chat-launcher');
+    const hoverPrompt = document.getElementById('rox-chat-hover-prompt');
     const closeBtn = document.getElementById('rox-chat-close-btn');
     const teaser = document.getElementById('rox-chat-teaser');
     const teaserClose = document.getElementById('rox-chat-teaser-close');
@@ -171,6 +178,9 @@
     const windowEl = document.getElementById('rox-chat-window');
 
     launcher.addEventListener('click', toggleChat);
+    if (hoverPrompt) {
+      hoverPrompt.addEventListener('click', openChat);
+    }
     closeBtn.addEventListener('click', closeChat);
 
     teaser.addEventListener('click', (e) => {

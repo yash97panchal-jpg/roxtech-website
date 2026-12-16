@@ -400,10 +400,19 @@ async function adminRequest(request, env, url) {
   return adminNotFound();
 }
 
+const RETIRED_PATHS = new Set(['/case-studies', '/portfolio', '/services/cloud-devops']);
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+    const normalized = path.replace(/\/$/, '').replace(/\.html$/, '') || '/';
+    if (RETIRED_PATHS.has(normalized) || normalized.startsWith('/guides/')) {
+      return new Response(request.method === 'HEAD' ? null : 'This page has been removed.', {
+        status: 410,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex' }
+      });
+    }
     if (path === '/api/health') {
       if (request.method !== 'GET' && request.method !== 'HEAD') return methodNotAllowed('GET, HEAD');
       return request.method === 'HEAD'

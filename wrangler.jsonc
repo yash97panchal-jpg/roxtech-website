@@ -13,7 +13,10 @@
     "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/admin", "/admin/", "/admin.html", "/admin/passkey", "/admin/passkey/*", "/api/*"]
+    "run_worker_first": [
+      "/admin", "/admin/", "/admin.html", "/admin/passkey", "/admin/passkey/*", "/api/*",
+      "/case-studies", "/case-studies/*", "/portfolio", "/portfolio/*", "/services/cloud-devops", "/services/cloud-devops/*", "/guides/*"
+    ]
   },
   "rules": [{ "type": "Text", "globs": ["**/admin*.html"], "fallthrough": true }],
   "d1_databases": [

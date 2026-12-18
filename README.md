@@ -33,15 +33,15 @@ The first approval turns on passkey checks for the owner. The owner then verifie
 
 ## Inquiries and releases
 
-Apply `inquiry-schema.sql` once to the `BOOKINGS` database before deploying the inquiry endpoints. Homepage and contact inquiries use `POST /api/contact`. The authenticated Inquiries tab shows the newest 100 requests. Saving an inquiry does not send an email.
+Apply `inquiry-schema.sql` once to the `BOOKINGS` database before deploying the inquiry endpoints. Homepage and contact inquiries use `POST /api/contact`. The authenticated Inquiries tab shows the newest 100 requests. New inquiries, consultation bookings, and career applications send a business notification to hello@roxtech.online using the existing notify.roxtech.online sending subdomain. Delivery failure does not discard a stored request; review the admin dashboard and Worker logs. No visitor email address is used as an outbound destination.
 
 Run `npm test` before merging. For a local copy with isolated D1 data, run the following commands from the repository root.
 
 ```sh
-npx wrangler@4.166.0 d1 execute BOOKINGS --local --file booking-schema.sql
-npx wrangler@4.166.0 d1 execute BOOKINGS --local --file admin-schema.sql
-npx wrangler@4.166.0 d1 execute BOOKINGS --local --file inquiry-schema.sql
-npx wrangler@4.166.0 dev --local
+npx wrangler d1 execute BOOKINGS --local --file booking-schema.sql
+npx wrangler d1 execute BOOKINGS --local --file admin-schema.sql
+npx wrangler d1 execute BOOKINGS --local --file inquiry-schema.sql
+npx wrangler dev --local
 ```
 
 Use `/api/health` for HTTP uptime checks. Workers Logs captures explicit application errors. Automatic per-request logging is disabled.
@@ -51,3 +51,11 @@ In **Workers & Pages → lingering-mountain-bef0 → Deployments**, select a kno
 ### Careers applications
 
 Apply `careers-schema.sql` to the `BOOKINGS` database before deployment. Applicants submit a résumé (PDF, DOC or DOCX, up to 1 MB) and their contact details. To access the latest 100 applications and download attachments, sign in to `/admin` and open **Talent Applications**. Submissions are stored in D1.
+
+## Maintenance release
+
+Run `npm ci`, `npm test`, `npm run check`, and `npm run build:check` before merging. The optional Windows backup command is manual; Cloudflare deploy does not invoke PowerShell.
+
+The existing separate notification Worker and queue schema are archived in [ops/roxtech-form-mail](ops/roxtech-form-mail/README.md). They are not part of the primary website deployment. Keep the working email integration; do not configure a second sender. For fresh isolated environments, apply the website schemas before the mail queue schema and configure the separate notification Worker only when ready to test delivery.
+
+The proposed cancelled-slot database migration is deferred until it can be tested against a copy of the production database. No booking schema migration is required for this maintenance release.

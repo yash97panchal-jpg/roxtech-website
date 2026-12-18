@@ -1,2 +1,1 @@
-# RoxTech Clean URL Rewrites
-/portfolio    /case-studies    301
+# Retired routes are handled by worker.js (HTTP 410).

@@ -4,11 +4,13 @@
   "scripts": {
     "test": "node --test",
     "backup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-backup.ps1",
-    "deploy": "npx --yes wrangler@4.166.0 deploy",
-    "postdeploy": "npm run backup"
+    "deploy": "wrangler deploy",
+    "check": "node scripts/check-repository.mjs",
+    "build:check": "wrangler deploy --dry-run"
   },
   "devDependencies": {
-    "cf": "1.0.0-rc.2"
+    "cf": "1.2.0",
+    "wrangler": "4.176.0"
   },
   "type": "module",
   "dependencies": {

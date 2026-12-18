@@ -9,7 +9,13 @@
   window.RoxAssistantInitialized = true;
 
   const STORAGE_KEY = 'rox_chat_session';
-  const TEASER_KEY = 'rox_chat_teaser_dismissed';
+  const TEASER_QUESTIONS = [
+    'Need help choosing a service?',
+    'Planning a website or mobile app?',
+    'Want to automate your business?',
+    'Need a project quotation?',
+    'Ready to book a consultation?'
+  ];
 
   const CONTACT_INTRO = 'You can reach a RoxTech consultant directly:';
   const CONTACT_REPLY =
@@ -55,7 +61,7 @@
               message.text = message.text.replaceAll('hello@roxtech.io', 'hello@roxtech.online');
               if (message.link?.url?.match(/^(services|contact|careers)\.html/)) {
                 message.link.url = '/' + message.link.url;
-                if (message.link.text?.includes('Cloud & DevOps')) message.link.url = '/services.html#cloud';
+                if (message.link.text?.includes('Cloud & DevOps')) message.link = { text: 'View available services →', url: '/services' };
               }
             }
           }
@@ -116,7 +122,7 @@
       </button>
 
       <!-- Teaser Bubble (visible until closed with x) -->
-      <div class="rox-chat-teaser show" id="rox-chat-teaser" role="status">
+      <div class="rox-chat-teaser show" id="rox-chat-teaser" role="group" aria-label="Assistant questions">
         <span>Need help choosing a service?</span>
         <button class="rox-chat-teaser-close" id="rox-chat-teaser-close" aria-label="Dismiss teaser">&times;</button>
       </div>
@@ -174,7 +180,6 @@
 
     teaser.addEventListener('click', (e) => {
       if (e.target !== teaserClose) {
-        dismissTeaser();
         openChat();
       }
     });
@@ -183,6 +188,17 @@
       e.stopPropagation();
       dismissTeaser();
     });
+
+    let questionIndex = 0;
+    const question = teaser.querySelector('span');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => {
+        if (document.hidden || state.isOpen || teaser.classList.contains('is-dismissed') ||
+            teaser.matches(':hover') || teaser.contains(document.activeElement)) return;
+        questionIndex = (questionIndex + 1) % TEASER_QUESTIONS.length;
+        question.textContent = TEASER_QUESTIONS[questionIndex];
+      }, 6500);
+    }
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -205,7 +221,6 @@
   }
 
   function dismissTeaser() {
-    sessionStorage.setItem(TEASER_KEY, 'true');
     const teaser = document.getElementById('rox-chat-teaser');
     if (teaser) {
       teaser.classList.remove('show');
@@ -230,7 +245,6 @@
 
   function openChat() {
     state.isOpen = true;
-    dismissTeaser();
     const win = document.getElementById('rox-chat-window');
     const launcher = document.getElementById('rox-chat-launcher');
     const input = document.getElementById('rox-chat-input');
@@ -416,7 +430,6 @@
         { label: 'Build a website', value: 'Build a website' },
         { label: 'Manage my business with software', value: 'Manage my business with software' },
         { label: 'Create a mobile app', value: 'Create a mobile app' },
-        { label: 'Move to the cloud', value: 'Move to the cloud' },
         { label: 'Automate with AI', value: 'Automate with AI' },
         { label: 'Clean or enter data', value: 'Clean or enter data' }
       ]
@@ -429,25 +442,25 @@
     let link = null;
 
     if (t.includes('website') || t.includes('web') || t.includes('portal') || t.includes('storefront')) {
-      text = "We build fast, secure company websites and customer portals designed to convert visitors and load in under two seconds. Every build includes responsive design, secure payments, and easy content editing without needing a developer.";
-      link = { text: 'Explore Web Development →', url: '/services.html#web' };
+      text = "We build fast, secure company websites and customer portals with responsive design, appropriate security controls and content editing suited to your requirements.";
+      link = { text: 'Explore Web Development →', url: '/services/web-development' };
     } else if (t.includes('manage') || t.includes('software') || t.includes('erp') || t.includes('inventory')) {
-      text = "We replace spreadsheets and disconnected tools with tailored systems for inventory, orders, billing, and reporting in one place. Your software includes role-based access, Tally and GST integration, and full team training at handover.";
-      link = { text: 'Explore ERP & Custom Software →', url: '/services.html#erp' };
+      text = "We replace spreadsheets and disconnected tools with tailored systems for inventory, orders, billing, and reporting in one place. We can scope role-based access, integrations and team training according to your requirements.";
+      link = { text: 'Explore ERP & Custom Software →', url: '/services/erp-custom-software' };
     } else if (t.includes('mobile') || t.includes('app') || t.includes('ios') || t.includes('android')) {
-      text = "We engineer iOS and Android apps from a single Flutter codebase that your customers or field teams will actually use. Each app includes offline mode with auto-sync, push notifications, and App Store and Play Store publishing.";
-      link = { text: 'Explore Mobile Apps →', url: '/services.html#mobile' };
+      text = "We build mobile apps for iOS and Android, with offline sync, notifications and publishing support where required.";
+      link = { text: 'Explore Mobile Apps →', url: '/services/mobile-app-development' };
     } else if (t.includes('cloud') || t.includes('aws') || t.includes('azure') || t.includes('devops')) {
-      text = "We manage seamless migrations, automated deployments, and continuous monitoring on AWS, Azure, or Google Cloud. Our cloud architecture cuts monthly infrastructure spend while maintaining enterprise-grade security.";
-      link = { text: 'Explore Cloud & DevOps →', url: '/services.html#cloud' };
+      text = "Cloud & DevOps is not currently listed as a standalone RoxTech service. We can discuss your project requirements in a consultation.";
+      link = { text: 'View available services →', url: '/services' };
     } else if (t.includes('ai') || t.includes('automate') || t.includes('bot') || t.includes('chatbot')) {
       text = "We build custom chatbots, document processing pipelines, and workflow automations that remove repetitive manual work from your team. These smart automation systems integrate directly into your existing databases to save hours every week.";
-      link = { text: 'Explore AI & Automation →', url: '/services.html#data' };
+      link = { text: 'Explore AI & Automation →', url: '/services/ai-automation' };
     } else if (t.includes('data') || t.includes('clean') || t.includes('catalog') || t.includes('digitiz')) {
-      text = "We provide catalog digitization, database cleanup, and bulk data entry delivered at 99.9% accuracy. We also configure interactive dashboards for sales, stock, and operations so decisions rest on accurate numbers.";
-      link = { text: 'Explore Data Services →', url: '/services.html#data' };
+      text = "We provide catalog digitization, database cleanup, and bulk data processing with validation and quality checks. We also configure interactive dashboards for sales, stock, and operations so decisions rest on accurate numbers.";
+      link = { text: 'Explore Data Services →', url: '/services/data-services' };
     } else {
-      text = "We build tailored software, cloud infrastructure, and data workflows designed around how your business operates. Every solution is delivered on time with fixed milestone pricing and complete code ownership.";
+      text = "We build tailored software, websites, mobile apps, AI automation and data workflows designed around your business. We agree on scope, timelines, pricing and ownership before work begins.";
       link = { text: 'View All Services →', url: '/services.html' };
     }
 
@@ -463,7 +476,7 @@
   // 2) Book a consultation
   const BOOKING_SERVICES = [
     'Web development', 'ERP & custom software', 'Mobile apps',
-    'Cloud and DevOps', 'AI and automation', 'Data services'
+    'AI and automation', 'Data services'
   ];
 
   function startBookingFlow() {
@@ -647,7 +660,7 @@
       state.booking = null;
       saveSession();
 
-      botReply(`Your consultation is confirmed! Reference ID: **#BKG-${data.id}**.\n\nYour consultation is scheduled for **${b.date}** at **${b.time} IST**.`, {
+      botReply(`Your consultation booking has been received! Reference ID: **#BKG-${data.id}**.\n\nYour selected consultation time is **${b.date}** at **${b.time} IST**.`, {
         pills: [
           { label: 'Ask something else', value: 'Ask something else' },
           { label: 'Close chat', value: 'Close chat' }

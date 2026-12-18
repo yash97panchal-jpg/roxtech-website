@@ -14,8 +14,8 @@
   <link rel="stylesheet" href="assets/rox.css?v=20261215">
   <link rel="stylesheet" href="assets/rox-pro.css?v=20261216">
   <link rel="stylesheet" href="assets/rox-refresh.css?font=plex1">
-  <link rel="stylesheet" href="assets/chatbot.css?v=20261216j" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="assets/chatbot.css?v=20261216j"></noscript>
+  <link rel="stylesheet" href="assets/chatbot.css?v=20261218persistent" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="assets/chatbot.css?v=20261218persistent"></noscript>
   <!-- Canonical & Open Graph / Social SEO -->
   <link rel="canonical" href="https://roxtech.online/services">
   <meta property="og:type" content="website">
@@ -140,8 +140,6 @@ main :is(.rx-trust,.rox-cofounders) a{text-decoration:underline;text-underline-o
 .rx-help:empty{display:none}
 #home-quote-form .rx-help{color:#fff}
 #contact-form .rx-help{color:#8b2033}
-#rox-chat-root .rox-chat-teaser.show{visibility:hidden;opacity:0;pointer-events:none}
-@media(hover:hover) and (min-width:1000px){#rox-chat-root:has(.rox-chat-launcher:is(:hover,:focus-visible)) .rox-chat-teaser.show,#rox-chat-root .rox-chat-teaser.show:hover{visibility:visible;opacity:1;pointer-events:auto}}
 #rox-chat-window{max-height:min(600px,calc(var(--chat-view-height,100dvh) - 108px))!important;border-radius:18px;box-shadow:0 12px 42px #0b1b3d26}
 #rox-chat-window .rox-chat-bubble{line-height:1.55;font-size:15px}
 #rox-chat-window .rox-chat-pill{min-height:38px;padding:8px 13px}
@@ -150,7 +148,6 @@ main :is(.rx-trust,.rox-cofounders) a{text-decoration:underline;text-underline-o
 main .rx-services,main .rox-cofounders{grid-template-columns:minmax(0,1fr)!important}
 #home-quote-form .row,#contact-form .row{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
 #rox-chat-launcher{width:48px;height:48px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
-body:has(:is(#contact-form,#home-quote-form,#rox-consult-form):focus-within) #rox-chat-launcher[aria-expanded=false]{visibility:hidden}
 #rox-chat-window{bottom:calc(66px + env(safe-area-inset-bottom));max-height:min(600px,calc(var(--chat-view-height,100dvh) - 82px - env(safe-area-inset-bottom)))!important}
 #quote-section .cta-box{padding:20px 16px!important}
 }
@@ -443,6 +440,6 @@ main .rx-services .card .rox-future-model{mask-image:radial-gradient(ellipse 68%
   <!-- Lenis Inertial Smooth Scrolling & Interactive Scripts -->
   <script src="assets/lenis.min.js?v=20261215" defer></script>
   <script src="assets/rox.js?v=20261216e" defer></script>
-  <script src="assets/chatbot.js?v=20261216e" defer></script>
+  <script src="assets/chatbot.js?v=20261218persistent" defer></script>
 </body>
 </html>

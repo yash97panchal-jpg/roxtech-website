@@ -563,3 +563,12 @@ img.rox-chat-teaser-symbol { display: none !important; }
 @media (max-width: 768px) {
   img.rox-chat-launcher-symbol { width: 34px; height: 34px; }
 }
+
+
+/* Keep the question visible while the assistant is closed; dismiss only by X. */
+#rox-chat-teaser { max-width: calc(100vw - 32px); min-height: 40px; }
+#rox-chat-teaser-close { min-width: 28px; min-height: 28px; flex-shrink: 0; }
+#rox-chat-teaser-close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (max-width: 760px) {
+  #rox-chat-teaser { right: 10px; bottom: calc(70px + env(safe-area-inset-bottom)); }
+}

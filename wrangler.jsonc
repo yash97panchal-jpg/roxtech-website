@@ -3,10 +3,20 @@
   "main": "worker.js",
   "compatibility_date": "2026-11-21",
   "observability": {
-    "logs": { "enabled": true, "invocation_logs": false }
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    }
   },
   "ratelimits": [
-    { "name": "PUBLIC_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 8, "period": 60 } }
+    {
+      "name": "PUBLIC_RATE_LIMIT",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 8,
+        "period": 60
+      }
+    }
   ],
   "assets": {
     "directory": "./public",
@@ -14,16 +24,47 @@
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": [
-      "/admin", "/admin/", "/admin.html", "/admin/passkey", "/admin/passkey/*", "/api/*",
-      "/case-studies", "/case-studies/*", "/portfolio", "/portfolio/*", "/services/cloud-devops", "/services/cloud-devops/*", "/guides/*"
+      "/admin",
+      "/admin/",
+      "/admin.html",
+      "/admin/passkey",
+      "/admin/passkey/*",
+      "/api/*",
+      "/case-studies",
+      "/case-studies/*",
+      "/portfolio",
+      "/portfolio/*",
+      "/services/cloud-devops",
+      "/services/cloud-devops/*",
+      "/guides/*"
     ]
   },
-  "rules": [{ "type": "Text", "globs": ["**/admin*.html"], "fallthrough": true }],
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/admin*.html"
+      ],
+      "fallthrough": true
+    }
+  ],
   "d1_databases": [
     {
       "binding": "BOOKINGS",
       "database_name": "roxtech-consultations",
-      "database_id": "d8a35c52-b294-42a0-a14b-584d6d5e5e42"
+      "database_id": "d8a35c52-b294-42a0-a14b-584d6d5e5e42",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": [
+        "notifications@notify.roxtech.online"
+      ],
+      "allowed_destination_addresses": [
+        "hello@roxtech.online"
+      ]
     }
   ]
 }

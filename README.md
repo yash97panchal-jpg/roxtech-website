@@ -33,7 +33,7 @@ The first approval turns on passkey checks for the owner. The owner then verifie
 
 ## Inquiries and releases
 
-Apply `inquiry-schema.sql` once to the `BOOKINGS` database before deploying the inquiry endpoints. Homepage and contact inquiries use `POST /api/contact`. The authenticated Inquiries tab shows the newest 100 requests. Saving an inquiry does not send an email.
+Apply `inquiry-schema.sql` once to the `BOOKINGS` database before deploying the inquiry endpoints. Homepage and contact inquiries use `POST /api/contact`. The authenticated Inquiries tab shows the newest 100 requests. New inquiries, consultation bookings, and career applications send a business notification to hello@roxtech.online using the existing notify.roxtech.online sending subdomain. Delivery failure does not discard a stored request; review the admin dashboard and Worker logs. No visitor email address is used as an outbound destination.
 
 Run `npm test` before merging. For a local copy with isolated D1 data, run the following commands from the repository root.
 
@@ -51,3 +51,7 @@ In **Workers & Pages → lingering-mountain-bef0 → Deployments**, select a kno
 ### Careers applications
 
 Apply `careers-schema.sql` to the `BOOKINGS` database before deployment. Applicants submit a résumé (PDF, DOC or DOCX, up to 1 MB) and their contact details. To access the latest 100 applications and download attachments, sign in to `/admin` and open **Talent Applications**. Submissions are stored in D1.
+
+## Maintenance release
+
+Existing databases require the one-time migration `migrations/0001_release_cancelled_slots.sql` before deploying the new Worker. It preserves booking IDs, contact data and administrative status, then releases cancelled time slots. Back up D1 first and verify the migration on an isolated copy. Fresh databases use the current schema files instead. Run `npm ci`, `npm test`, `npm run check`, and `npm run build:check` before merging. The optional Windows backup command is now manual; Cloudflare deploy does not invoke PowerShell.

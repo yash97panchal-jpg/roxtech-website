@@ -62,7 +62,7 @@ function renderBookings(bookings) {
       ['confirmed', 'Confirm', 'bg-emerald-600 text-white hover:bg-emerald-700'],
       ['cancelled', 'Cancel', 'bg-red-50 text-red-700 hover:bg-red-100'],
     ]) {
-      if (booking.status === value) continue;
+      if (booking.status === value || booking.status === 'cancelled') continue;
       const button = addText(actions, 'button', label, `px-2.5 py-1 text-[11px] font-semibold rounded transition-colors ${style}`);
       button.type = 'button';
       button.addEventListener('click', () => updateBooking(booking.id, value, actions));

@@ -407,6 +407,9 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     const normalized = path.replace(/\/$/, '').replace(/\.html$/, '') || '/';
+    if (normalized === '/guides/erp-vs-inventory-software' && ['GET', 'HEAD'].includes(request.method)) {
+      return Response.redirect('https://roxtech.online/blog/erp-or-inventory-software', 301);
+    }
     if (RETIRED_PATHS.has(normalized) || normalized.startsWith('/guides/')) {
       return new Response(request.method === 'HEAD' ? null : 'This page has been removed.', {
         status: 410,

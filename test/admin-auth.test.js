@@ -388,3 +388,17 @@ test('career applications validate uploads, persist once, and stay private', asy
   assert.equal((await request('/api/careers/applications')).status, 401);
   assert.equal((await request('/api/admin/resumes/' + id)).status, 401);
 });
+
+test('legacy ERP guide permanently redirects while retired pages stay retired', async t => {
+  const { request } = fixture(t);
+  for (const method of ['GET', 'HEAD']) {
+    for (const path of ['/guides/erp-vs-inventory-software', '/guides/erp-vs-inventory-software/', '/guides/erp-vs-inventory-software.html']) {
+      const response = await request(path, { method });
+      assert.equal(response.status, 301);
+      assert.equal(response.headers.get('Location'), origin + '/blog/erp-or-inventory-software');
+    }
+  }
+  assert.equal((await request('/guides/erp-vs-inventory-software', { method: 'POST' })).status, 410);
+  assert.equal((await request('/guides/unknown')).status, 410);
+  assert.equal((await request('/services/cloud-devops')).status, 410);
+});

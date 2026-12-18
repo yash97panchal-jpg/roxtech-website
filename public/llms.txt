@@ -14,6 +14,16 @@
 - [AI and workflow automation](https://roxtech.online/services/ai-automation)
 - [Business dashboards and data analytics](https://roxtech.online/services/data-services)
 
+## Engineering guides
+- [Offline mobile app checklist](https://roxtech.online/blog/offline-mobile-app-checklist)
+- [AI automation pilot](https://roxtech.online/blog/ai-automation-pilot)
+- [ERP or inventory software](https://roxtech.online/blog/erp-or-inventory-software)
+- [ERP planning](https://roxtech.online/blog-erp-planning)
+- [Website launch checklist](https://roxtech.online/blog/website-launch-checklist)
+- [Web performance checklist](https://roxtech.online/blog-web-performance)
+- [Business dashboard KPI checklist](https://roxtech.online/blog/business-dashboard-kpi-checklist)
+- [Data migration checklist](https://roxtech.online/blog-data-migration)
+
 ## Further information
 - [Industries](https://roxtech.online/industries)
 - [Engineering insights](https://roxtech.online/blog)
@@ -22,4 +32,4 @@
 - [Terms and conditions](https://roxtech.online/terms)
 - [XML sitemap](https://roxtech.online/sitemap.xml)
 
-Updated: 2026-12-16. Project scope, budget, timeline and handover are agreed individually. The canonical site is roxtech.online.
+Updated: 2026-12-18. Project scope, budget, timeline and handover are agreed individually. The canonical site is roxtech.online.

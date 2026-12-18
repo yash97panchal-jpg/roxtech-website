@@ -38,10 +38,10 @@ Apply `inquiry-schema.sql` once to the `BOOKINGS` database before deploying the 
 Run `npm test` before merging. For a local copy with isolated D1 data, run the following commands from the repository root.
 
 ```sh
-npx wrangler@4.166.0 d1 execute BOOKINGS --local --file booking-schema.sql
-npx wrangler@4.166.0 d1 execute BOOKINGS --local --file admin-schema.sql
-npx wrangler@4.166.0 d1 execute BOOKINGS --local --file inquiry-schema.sql
-npx wrangler@4.166.0 dev --local
+npx wrangler d1 execute BOOKINGS --local --file booking-schema.sql
+npx wrangler d1 execute BOOKINGS --local --file admin-schema.sql
+npx wrangler d1 execute BOOKINGS --local --file inquiry-schema.sql
+npx wrangler dev --local
 ```
 
 Use `/api/health` for HTTP uptime checks. Workers Logs captures explicit application errors. Automatic per-request logging is disabled.
@@ -54,4 +54,8 @@ Apply `careers-schema.sql` to the `BOOKINGS` database before deployment. Applica
 
 ## Maintenance release
 
-Existing databases require the one-time migration `migrations/0001_release_cancelled_slots.sql` before deploying the new Worker. It preserves booking IDs, contact data and administrative status, then releases cancelled time slots. Back up D1 first and verify the migration on an isolated copy. Fresh databases use the current schema files instead. Run `npm ci`, `npm test`, `npm run check`, and `npm run build:check` before merging. The optional Windows backup command is now manual; Cloudflare deploy does not invoke PowerShell.
+Run `npm ci`, `npm test`, `npm run check`, and `npm run build:check` before merging. The optional Windows backup command is manual; Cloudflare deploy does not invoke PowerShell.
+
+The existing separate notification Worker and queue schema are archived in [ops/roxtech-form-mail](ops/roxtech-form-mail/README.md). They are not part of the primary website deployment. Keep the working email integration; do not configure a second sender. For fresh isolated environments, apply the website schemas before the mail queue schema and configure the separate notification Worker only when ready to test delivery.
+
+The proposed cancelled-slot database migration is deferred until it can be tested against a copy of the production database. No booking schema migration is required for this maintenance release.

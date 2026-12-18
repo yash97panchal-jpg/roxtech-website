@@ -52,21 +52,3 @@ CREATE TABLE IF NOT EXISTS admin_passkey_verifications (
   session_digest TEXT PRIMARY KEY REFERENCES admin_sessions (token_digest) ON DELETE CASCADE,
   credential_id TEXT NOT NULL REFERENCES admin_passkeys (credential_id)
 );
-
--- A cancellation releases the occupied slot while retaining the booking and status.
-CREATE TRIGGER IF NOT EXISTS consultation_status_cancel_insert
-AFTER INSERT ON consultation_admin_status WHEN NEW.status = 'cancelled'
-BEGIN
-  UPDATE consultations SET active = 0 WHERE id = NEW.consultation_id;
-END;
-CREATE TRIGGER IF NOT EXISTS consultation_status_cancel_update
-AFTER UPDATE OF status ON consultation_admin_status WHEN NEW.status = 'cancelled'
-BEGIN
-  UPDATE consultations SET active = 0 WHERE id = NEW.consultation_id;
-END;
-CREATE TRIGGER IF NOT EXISTS consultation_status_no_reopen
-BEFORE UPDATE OF status ON consultation_admin_status
-WHEN OLD.status = 'cancelled' AND NEW.status = 'confirmed'
-BEGIN
-  SELECT RAISE(ABORT, 'Cancelled booking cannot be reopened');
-END;

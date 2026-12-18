@@ -7,12 +7,11 @@ import {
 } from './admin-auth.js';
 import { handleAdminPasskey } from './admin-passkey.js';
 import { readApplicationForm, readResume } from './career-applications.js';
-import { notifyBusiness } from './notifications.js';
 
 const HOUR_SLOTS = Array.from({ length: 8 }, (_, hour) => `${hour + 10}:00`);
 const SERVICES = [
   'Web development', 'ERP & custom software', 'Mobile apps',
-  'AI and automation', 'Data services'
+  'Cloud and DevOps', 'AI and automation', 'Data services'
 ];
 const DAY = 86_400_000;
 const IST_OFFSET = 330 * 60_000;
@@ -110,7 +109,7 @@ async function limitPublicRequest(request, env, path) {
     { 'Retry-After': '60' });
 }
 
-async function saveInquiry(request, env, url, ctx) {
+async function saveInquiry(request, env, url) {
   if (request.headers.get('Origin') !== url.origin) {
     return json({ success: false, message: 'Invalid origin.' }, 403);
   }
@@ -141,10 +140,7 @@ async function saveInquiry(request, env, url, ctx) {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT (id) DO NOTHING RETURNING id
   `).bind(idLower, source, name, email, phone, company, service, budget, message).first();
-  if (inserted) {
-    await scheduleNotification(env, ctx, 'inquiry', inserted.id);
-    return json({ success: true, reference: inserted.id }, 201);
-  }
+  if (inserted) return json({ success: true, reference: inserted.id }, 201);
   const existing = await env.BOOKINGS.prepare(`
     SELECT id FROM project_inquiries WHERE id = ? AND source = ? AND name = ? AND email = ?
       AND phone = ? AND company = ? AND service = ? AND budget = ? AND message = ?
@@ -154,7 +150,7 @@ async function saveInquiry(request, env, url, ctx) {
     : json({ success: false, message: 'The submission reference was already used.' }, 409);
 }
 
-async function submitApplication(request, env, url, ctx) {
+async function submitApplication(request, env, url) {
   if (request.headers.get('Origin') !== url.origin) {
     return json({ success: false, message: 'Invalid origin.' }, 403);
   }
@@ -187,10 +183,7 @@ async function submitApplication(request, env, url, ctx) {
     INSERT INTO career_applications (id, name, email, phone, message, resume_extension, resume_data, fingerprint)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING RETURNING id
   `).bind(id, name, email, phone, message, resume.extension, resume.data, fingerprint).first();
-  if (saved) {
-    await scheduleNotification(env, ctx, 'career', saved.id);
-    return json({ success: true, reference: saved.id }, 201);
-  }
+  if (saved) return json({ success: true, reference: saved.id }, 201);
 
   const existing = await env.BOOKINGS.prepare('SELECT fingerprint FROM career_applications WHERE id = ?').bind(id).first();
   return existing?.fingerprint === fingerprint
@@ -223,20 +216,13 @@ async function manageApplications(request, db, path) {
   });
 }
 
-async function scheduleNotification(env, ctx, kind, reference) {
-  const pending = notifyBusiness(env, kind, reference);
-  if (ctx?.waitUntil) ctx.waitUntil(pending);
-  else await pending;
-}
-
-async function bookingApi(request, env, url, now, ctx) {
-  const db = env.BOOKINGS;
+async function bookingApi(request, db, url, now) {
   if (url.pathname === '/api/bookings/availability') {
     if (request.method !== 'GET') return json({ success: false }, 405, { Allow: 'GET' });
     const date = url.searchParams.get('date');
     if (!bookableDate(date, now)) return json({ success: false, message: 'Choose a weekday within the next 14 days.' }, 400);
 
-    const { results } = await db.prepare('SELECT booking_time FROM consultations WHERE booking_date = ? AND active = 1').bind(date).all();
+    const { results } = await db.prepare('SELECT booking_time FROM consultations WHERE booking_date = ?').bind(date).all();
     const booked = new Set(results.map(row => row.booking_time));
     return json({
       success: true,
@@ -268,12 +254,11 @@ async function bookingApi(request, env, url, now, ctx) {
   const result = await db.prepare(`
     INSERT INTO consultations (booking_date, booking_time, name, email, phone, service, note)
     VALUES (?, ?, ?, ?, ?, ?, ?)
-    ON CONFLICT (booking_date, booking_time) WHERE active = 1 DO NOTHING
+    ON CONFLICT (booking_date, booking_time) DO NOTHING
     RETURNING id
   `).bind(date, time, name, email.toLowerCase(), phone, service, note).first();
 
   if (!result) return json({ success: false, message: 'That time has just been booked. Please choose another slot.' }, 409);
-  await scheduleNotification(env, ctx, 'consultation', result.id);
   return json({ success: true, id: result.id }, 201);
 }
 
@@ -349,10 +334,6 @@ async function manageBookings(request, db, path) {
     return adminJson({ success: false, message: 'Invalid booking status.' }, 400);
   }
 
-  if (status === 'confirmed') {
-    const current = await db.prepare('SELECT active FROM consultations WHERE id = ?').bind(id).first();
-    if (current && !current.active) return adminJson({ success: false, message: 'Cancelled bookings cannot be reopened. Create a new booking.' }, 409);
-  }
   const stored = await db.prepare(`
     INSERT INTO consultation_admin_status (consultation_id, status)
     SELECT id, ? FROM consultations WHERE id = ?
@@ -422,7 +403,7 @@ async function adminRequest(request, env, url) {
 const RETIRED_PATHS = new Set(['/case-studies', '/portfolio', '/services/cloud-devops']);
 
 export default {
-  async fetch(request, env, ctx) {
+  async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
     const normalized = path.replace(/\/$/, '').replace(/\.html$/, '') || '/';
@@ -443,7 +424,7 @@ export default {
     }
     if (path === CAREER_PATH && request.method === 'POST') {
       try {
-        return await submitApplication(request, env, url, ctx);
+        return await submitApplication(request, env, url);
       } catch {
         console.error('Career application storage failed');
         return json({ success: false, message: 'We could not save your application. Please try again.' }, 503);
@@ -451,7 +432,7 @@ export default {
     }
     if (path === '/api/contact' && request.method === 'POST') {
       try {
-        return await saveInquiry(request, env, url, ctx);
+        return await saveInquiry(request, env, url);
       } catch {
         console.error('Project inquiry storage failed');
         return json({ success: false, message: 'Inquiry service is temporarily unavailable.' }, 503);
@@ -463,7 +444,7 @@ export default {
           const limited = await limitPublicRequest(request, env, path);
           if (limited) return limited;
         }
-        return await bookingApi(request, env, url, new Date(), ctx);
+        return await bookingApi(request, env.BOOKINGS, url, new Date());
       } catch (error) {
         console.error('Consultation booking request failed', error?.name);
         return json({ success: false, message: 'Booking service is temporarily unavailable.' }, 503);

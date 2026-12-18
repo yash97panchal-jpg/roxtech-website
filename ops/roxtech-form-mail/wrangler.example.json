@@ -1,0 +1,27 @@
+{
+  "name": "roxtech-form-mail",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-21",
+  "triggers": {
+    "crons": [
+      "* * * * *"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "REPLACE_WITH_TARGET_DATABASE_NAME",
+      "database_id": "REPLACE_WITH_TARGET_DATABASE_ID"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "hello@roxtech.online"
+    },
+    {
+      "name": "PERSONAL_EMAIL",
+      "destination_address": "yash97panchal@gmail.com"
+    }
+  ]
+}

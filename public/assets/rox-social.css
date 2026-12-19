@@ -1,0 +1,6 @@
+/* Official company profile icons; no external scripts or fonts. */
+footer .rox-social-links { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
+footer .rox-social-links a { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; width:44px; height:44px; min-width:44px; min-height:44px; margin:0; padding:0; border:1px solid rgba(166,204,245,.25); border-radius:8px; color:#c6d8ed; background:transparent; text-decoration:none; }
+footer .rox-social-links a:hover, footer .rox-social-links a:focus-visible { color:#fff; border-color:#67b9f5; background:rgba(103,185,245,.12); }
+footer .rox-social-links a:focus-visible { outline:2px solid #67b9f5; outline-offset:2px; }
+footer .rox-social-links svg { display:block; flex:none; width:20px; height:20px; }

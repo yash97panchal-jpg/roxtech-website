@@ -7,6 +7,11 @@
 - [Contact and project consultation](https://roxtech.online/contact): hello@roxtech.online, +91 8460162774.
 - [Services overview](https://roxtech.online/services): current service offerings and scope.
 
+## Official company profiles
+- [RoxTech on LinkedIn](https://www.linkedin.com/company/roxtech.online/)
+- [RoxTech on Instagram](https://www.instagram.com/roxtech.online/)
+- [RoxTech on GitHub](https://github.com/RoxTech-Online)
+
 ## Services
 - [Website development and redesign](https://roxtech.online/services/web-development)
 - [Custom software and ERP development](https://roxtech.online/services/erp-custom-software)
@@ -32,4 +37,4 @@
 - [Terms and conditions](https://roxtech.online/terms)
 - [XML sitemap](https://roxtech.online/sitemap.xml)
 
-Updated: 2026-12-18. Project scope, budget, timeline and handover are agreed individually. The canonical site is roxtech.online.
+Updated: 2026-12-20. Project scope, budget, timeline and handover are agreed individually. The canonical site is roxtech.online.

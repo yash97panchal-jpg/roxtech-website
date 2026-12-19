@@ -31,6 +31,8 @@
     isOpen: false,
     isTyping: false,
     unknownCount: 0,
+    flow: null,
+    context: { service: '', goal: '' },
     booking: null, // { step, service, name, email, phone, date, time, note, availableSlots }
 
     messages: [] // { id, sender: 'bot'|'user', text, link, pills }
@@ -44,12 +46,15 @@
         if (Array.isArray(parsed.messages) && parsed.messages.length > 0) {
           state.messages = parsed.messages;
           state.booking = parsed.booking || null;
+          state.flow = parsed.flow || null;
+          state.context = parsed.context || { service: '', goal: '' };
           if (parsed.version !== 3 && state.booking) {
             state.booking = null;
             state.messages.at(-1).pills = null;
           } else if (state.booking?.step === 'availability' || state.booking?.step === 'time') {
             state.booking.step = 'date';
-            state.booking.availableSlots = [];
+            state.booking.slots = [];
+            state.booking.time = '';
             state.messages.at(-1).pills = null;
           } else if (state.booking?.step === 'submitting') {
             state.booking.step = 'unconfirmed';
@@ -87,6 +92,8 @@
         version: 3,
         messages: state.messages,
         booking: state.booking,
+        flow: state.flow,
+        context: state.context,
 
         unknownCount: state.unknownCount
       }));
@@ -412,11 +419,12 @@
     { label: 'Find a service', value: 'Find a service' },
     { label: 'Book a consultation', value: 'Book a consultation' },
     { label: 'Request a quote', value: 'Request a quote' },
+    { label: 'Careers', value: 'Careers' },
     { label: 'Talk to a person', value: 'Talk to a person' }
   ];
 
   function showGreeting() {
-    botReply("Hi, I'm Rox Assistant. I can help you find the right service or book a free consultation.", {
+    botReply("Hi, I'm Rox Assistant. What brings you to RoxTech today? I can help with your project, a consultation, or career enquiries.", {
       pills: MAIN_PILLS
     });
   }
@@ -424,6 +432,7 @@
   // 1) Find a service
   function askServiceNeeds() {
     state.booking = null;
+    state.flow = { kind: 'service', step: 'choose' };
 
     botReply("What do you want to achieve?", {
       pills: [
@@ -431,7 +440,8 @@
         { label: 'Manage my business with software', value: 'Manage my business with software' },
         { label: 'Create a mobile app', value: 'Create a mobile app' },
         { label: 'Automate with AI', value: 'Automate with AI' },
-        { label: 'Clean or enter data', value: 'Clean or enter data' }
+        { label: 'Data and reporting', value: 'Data services' },
+        { label: 'Not sure yet', value: 'Not sure yet' }
       ]
     });
   }
@@ -454,23 +464,163 @@
       text = "Cloud & DevOps is not currently listed as a standalone RoxTech service. We can discuss your project requirements in a consultation.";
       link = { text: 'View available services →', url: '/services' };
     } else if (t.includes('ai') || t.includes('automate') || t.includes('bot') || t.includes('chatbot')) {
-      text = "We build custom chatbots, document processing pipelines, and workflow automations that remove repetitive manual work from your team. These smart automation systems integrate directly into your existing databases to save hours every week.";
+      text = "We can help with chatbots, document processing and workflow automation. We scope integrations, human review and security around your existing systems.";
       link = { text: 'Explore AI & Automation →', url: '/services/ai-automation' };
     } else if (t.includes('data') || t.includes('clean') || t.includes('catalog') || t.includes('digitiz')) {
       text = "We provide catalog digitization, database cleanup, and bulk data processing with validation and quality checks. We also configure interactive dashboards for sales, stock, and operations so decisions rest on accurate numbers.";
       link = { text: 'Explore Data Services →', url: '/services/data-services' };
     } else {
       text = "We build tailored software, websites, mobile apps, AI automation and data workflows designed around your business. We agree on scope, timelines, pricing and ownership before work begins.";
-      link = { text: 'View All Services →', url: '/services.html' };
+      link = { text: 'View All Services →', url: '/services' };
     }
 
+    if (state.context.goal && SERVICE_INFO[state.context.service] && type === state.context.service) {
+      text = 'Based on your goal (' + state.context.goal + '), here is how RoxTech can help.\n\n' + text;
+    }
     botReply(text, {
       link,
       pills: [
         { label: 'Book a consultation', value: 'Book a consultation' },
+        { label: 'Request a quote', value: 'Request a quote' },
         { label: 'Ask something else', value: 'Ask something else' }
       ]
     });
+  }
+
+
+  // Guided discovery and quotation. The quote draft is local to this tab;
+  // the existing contact form remains the only place that submits the enquiry.
+  const QUOTE_DRAFT_KEY = 'rox_chat_quote_draft';
+  const SERVICE_INFO = {
+    website: { booking: 'Web development', form: 'Web development', question: 'What kind of website do you need?', choices: ['New business website', 'Redesign an existing website', 'Online store', 'Customer portal'] },
+    erp: { booking: 'ERP & custom software', form: 'ERP and custom software', question: 'Which business process would you like to improve?', choices: ['Inventory and orders', 'Billing and reporting', 'Internal workflow', 'Custom business application'] },
+    mobile: { booking: 'Mobile apps', form: 'Mobile app', question: 'What kind of app are you planning?', choices: ['Customer-facing app', 'Internal team app', 'iOS and Android', 'Improve an existing app'] },
+    ai: { booking: 'AI and automation', form: 'AI and automation', question: 'Which task would you like to automate?', choices: ['Customer enquiries', 'Document processing', 'Repetitive workflows', 'Data extraction'] },
+    data: { booking: 'Data services', form: 'Data services', question: 'What would you like to do with your data?', choices: ['Dashboards and reporting', 'Data cleanup', 'Data migration', 'Data entry and digitization'] }
+  };
+  function identifyService(value) {
+    const s = String(value).toLowerCase();
+    if (/\b(?:cloud|aws|azure|devops)\b/.test(s)) return 'cloud';
+    if (/\b(?:ai|chatbots?|automat\w*|ocr|machine learning|manual work|repetitive tasks)\b/.test(s)) return 'ai';
+    if (/\b(?:data|analytics|dashboards?|catalog\w*|digitiz\w*|reporting)\b/.test(s)) return 'data';
+    if (/\b(?:erp|inventory|billing|tally|software|manage my business)\b/.test(s)) return 'erp';
+    if (/\b(?:websites?|web|portals?|storefronts?|e-commerce|ecommerce|online store|sell(?:ing)? online)\b/.test(s)) return 'website';
+    if (/\b(?:apps?|mobile|ios|android|flutter)\b/.test(s)) return 'mobile';
+    return '';
+  }
+  function chooseService(raw) {
+    const service = (Object.hasOwn(SERVICE_INFO, raw) || raw === 'cloud') ? raw : identifyService(raw);
+    if (service === 'cloud') {
+      state.flow = null;
+      state.context.service = '';
+      state.context.goal = '';
+      handleServiceRecommendation('cloud');
+      return;
+    }
+    if (!service || !SERVICE_INFO[service]) {
+      if (/^(?:not sure yet|not sure|other)$/i.test(raw)) {
+        state.flow = { kind: 'service', step: 'clarify' };
+        botReply('No problem. Tell me what your business needs to improve, such as selling online, managing stock or reducing manual work.');
+      } else {
+        askServiceNeeds();
+      }
+      return;
+    }
+    state.context = { service, goal: '' };
+    state.flow = { kind: 'service', step: 'goal', service };
+    const info = SERVICE_INFO[service];
+    botReply(info.question, { pills: [...info.choices.map(x => ({ label: x, value: x })), { label: 'Not sure yet', value: 'Not sure yet' }] });
+  }
+  function beginQuote() {
+    state.booking = null;
+    const known = SERVICE_INFO[state.context.service] ? state.context.service : '';
+    state.flow = { kind: 'quote', step: known ? 'requirements' : 'service', service: known, requirements: state.context.goal || '', timeline: '', budget: '' };
+    if (known) {
+      botReply('Tell me a little more about your project requirements. What should the solution do?', {
+        pills: state.context.goal ? [{ label: 'Use previous requirements', value: 'Use previous requirements' }] : null
+      });
+    } else {
+      botReply('Which service would you like a quote for?', { pills: Object.values(SERVICE_INFO).map(x => ({ label: x.booking, value: x.booking })) });
+    }
+  }
+  function quoteSummary() {
+    const f = state.flow;
+    const info = SERVICE_INFO[f.service];
+    const message = 'Project requirements: ' + f.requirements + '\nPreferred timeline: ' + f.timeline + '\nBudget: ' + f.budget;
+    try { sessionStorage.setItem(QUOTE_DRAFT_KEY, JSON.stringify({ service: info.form, message, createdAt: Date.now() })); }
+    catch (_) { /* Visitor can still use the form manually. */ }
+    state.context = { service: f.service, goal: f.requirements };
+    state.flow = null;
+    botReply('Your project brief is ready.\n\n**Service:** ' + info.booking + '\n**Requirements:** ' + f.requirements + '\n**Timeline:** ' + f.timeline + '\n**Budget:** ' + f.budget + '\n\nOpen the quote form to review the brief, enter your contact details and submit. Nothing has been sent yet.', {
+      link: { text: 'Review and request a quote →', url: '/contact?roxquote=1#contact-form' },
+      pills: [{ label: 'Book a consultation', value: 'Book a consultation' }, { label: 'Main menu', value: 'Menu' }]
+    });
+  }
+  function applyQuoteDraft() {
+    if (!/^(?:\/contact(?:\.html)?\/?$)/.test(window.location.pathname) || new URLSearchParams(window.location.search).get('roxquote') !== '1') return;
+    try {
+      const raw = sessionStorage.getItem(QUOTE_DRAFT_KEY);
+      if (!raw) return;
+      const draft = JSON.parse(raw);
+      const form = document.getElementById('contact-form');
+      if (!form || !draft || Date.now() - draft.createdAt > 3600000 || typeof draft.message !== 'string' ||
+          draft.message.length > 1800 || !Object.values(SERVICE_INFO).some(x => x.form === draft.service)) return;
+      const service = form.elements.namedItem('service');
+      const message = form.elements.namedItem('message');
+      if (message && !message.value.trim()) {
+        if (service && [...service.options].some(o => o.value === draft.service)) service.value = draft.service;
+        message.value = draft.message;
+        sessionStorage.removeItem(QUOTE_DRAFT_KEY);
+      }
+    } catch (_) { /* Do not interfere with the existing quote form. */ }
+  }
+  function handleGuidedFlow(raw, command) {
+    const f = state.flow;
+    if (!f) return false;
+    if (f.kind === 'service') {
+      if (f.step === 'choose') { chooseService(raw); return true; }
+      if (f.step === 'clarify') {
+        const service = identifyService(raw);
+        if (service) chooseService(raw);
+        else {
+          state.flow = null;
+          botReply('I recommend discussing your requirements with a RoxTech consultant so we can identify the best service.', { pills: MAIN_PILLS, link: { text: 'Explore services →', url: '/services' } });
+        }
+        return true;
+      }
+      if (f.step === 'goal') {
+        if (raw.length > 1000) { botReply('Please describe your goal in 1,000 characters or fewer.'); return true; }
+        state.context.goal = command === 'not sure yet' ? '' : raw;
+        state.flow = null;
+        handleServiceRecommendation(f.service);
+        return true;
+      }
+    }
+    if (f.kind === 'quote') {
+      if (f.step === 'service') {
+        const s = identifyService(raw);
+        if (!SERVICE_INFO[s]) {
+          botReply('Please choose one of the listed services so I can prepare the right brief.', { pills: Object.values(SERVICE_INFO).map(x => ({ label: x.booking, value: x.booking })) });
+          return true;
+        }
+        f.service = s; f.step = 'requirements';
+        botReply('What should the solution do? Tell me about your main requirements.');
+      } else if (f.step === 'requirements') {
+        const req = command === 'use previous requirements' ? f.requirements : raw;
+        if (req.length < 5 || req.length > 1000) { botReply('Please describe your requirements in 5–1,000 characters.'); return true; }
+        f.requirements = req; f.step = 'timeline';
+        botReply('When would you like to get started?', { pills: ['As soon as possible', 'Within a month', 'In 1–3 months', 'Flexible / not decided'].map(x => ({ label: x, value: x })) });
+      } else if (f.step === 'timeline') {
+        if (raw.length > 150) { botReply('Please enter a short timeframe (150 characters or fewer).'); return true; }
+        f.timeline = raw; f.step = 'budget';
+        botReply('Do you have an estimated project budget? You can enter a range in your currency or choose Not sure yet.', { pills: [{ label: 'Not sure yet', value: 'Not sure yet' }] });
+      } else if (f.step === 'budget') {
+        if (raw.length > 150) { botReply('Please enter a short budget range or Not sure yet.'); return true; }
+        f.budget = raw; quoteSummary();
+      }
+      return true;
+    }
+    return false;
   }
 
   // 2) Book a consultation
@@ -481,8 +631,11 @@
 
   function startBookingFlow() {
 
-    state.booking = { date: '', time: '', service: '', name: '', email: '', phone: '', note: '', slots: [] };
-    askBookingDate();
+    state.flow = null;
+    const prior = SERVICE_INFO[state.context.service];
+    state.booking = { date: '', time: '', service: prior?.booking || '', name: '', email: '', phone: '', note: '', slots: [] };
+    if (prior) askBookingDate();
+    else askBookingService();
   }
 
   function askBookingService() {
@@ -530,7 +683,7 @@
     state.booking.step = 'date';
     const weekdays = generateNextWeekdays(14);
     botReply("Please choose a preferred consultation date (weekdays only):", {
-      pills: weekdays
+      pills: [...weekdays, { label: 'Change service', value: 'Change service' }, { label: 'Cancel', value: 'Cancel booking' }]
     });
   }
 
@@ -570,7 +723,7 @@
       if (state.booking !== booking || booking.step !== 'availability') return;
       booking.step = 'date';
       botReply("I couldn't verify consultation times. Please try another date or email **hello@roxtech.online** to arrange a call.", {
-        link: { text: 'Contact RoxTech →', url: '/contact.html' },
+        link: { text: 'Contact RoxTech →', url: '/contact' },
         pills: [
           { label: 'Retry availability', value: selectedDate },
           { label: 'Choose another date', value: 'Choose another date' },
@@ -669,7 +822,7 @@
     } catch (err) {
       b.step = 'unconfirmed';
       botReply("I couldn't verify whether your booking was saved. Please email **hello@roxtech.online** before trying again so we can check for an existing booking.", {
-        link: { text: 'Contact RoxTech →', url: '/contact.html' },
+        link: { text: 'Contact RoxTech →', url: '/contact' },
         pills: [
           { label: 'Talk to a person', value: 'Talk to a person' },
           { label: 'Main menu', value: 'Menu' }
@@ -681,11 +834,12 @@
   // 4) Talk to a person
   function showContactInfo() {
     state.booking = null;
+    state.flow = null;
 
     botReply(
       CONTACT_REPLY,
       {
-        link: { text: 'Go to Contact Page →', url: '/contact.html' },
+        link: { text: 'Go to Contact Page →', url: '/contact' },
         pills: [
           { label: 'Book a consultation', value: 'Book a consultation' },
           { label: 'Ask something else', value: 'Ask something else' }
@@ -698,6 +852,8 @@
   // USER INPUT & INTENT MATCHING
   // ---------------------------------------------------------------------------
   function handleUserMessage(text, displayLabel) {
+    if (state.isTyping || typeof text !== 'string') return;
+    if (text.length > 2000) { botReply('Please use 2,000 characters or fewer.'); return; }
     state.messages.push({
       id: Date.now(),
       sender: 'user',
@@ -719,7 +875,8 @@
     if (/^(?:ask something else|(?:main )?menu|start over|restart)$/.test(command)) {
       state.unknownCount = 0;
       state.booking = null;
-
+      state.flow = null;
+      if (/^(?:start over|restart)$/.test(command)) state.context = { service: '', goal: '' };
       showGreeting();
       return;
     }
@@ -734,6 +891,17 @@
       handleBookingStep(q, lower);
       return;
     }
+    if (command === 'cancel') {
+      state.flow = null;
+      showGreeting();
+      return;
+    }
+    if (command === 'request a quote') { beginQuote(); return; }
+    if (command === 'book a consultation') { startBookingFlow(); return; }
+    if (command === 'find a service') { askServiceNeeds(); return; }
+    if (/\b(?:careers?|jobs?|hiring|internships?|vacanc(?:y|ies)|openings|apply)\b/.test(lower) && state.flow?.kind !== 'quote') { state.flow = null; }
+    else if (state.flow?.kind === 'service' && /\b(?:prices?|estimates?|costs?|pricing|quot(?:e|es|ation|ations)|budget)\b|how much/.test(lower)) { beginQuote(); return; }
+    else if (handleGuidedFlow(q, command)) return;
 
     if (/^(?:hi|hello|hey|good (?:morning|afternoon|evening))(?: there| rox| roxtech)?$/.test(command)) {
       state.unknownCount = 0;
@@ -756,39 +924,39 @@
     // Find a service button options
     if (lower === 'build a website') {
       state.unknownCount = 0;
-      handleServiceRecommendation('website');
+      chooseService('website');
       return;
     }
     if (lower === 'manage my business with software') {
       state.unknownCount = 0;
-      handleServiceRecommendation('erp');
+      chooseService('erp');
       return;
     }
     if (lower === 'create a mobile app') {
       state.unknownCount = 0;
-      handleServiceRecommendation('mobile');
+      chooseService('mobile');
       return;
     }
     if (lower === 'move to the cloud') {
       state.unknownCount = 0;
-      handleServiceRecommendation('cloud');
+      chooseService('cloud');
       return;
     }
     if (lower === 'automate with ai') {
       state.unknownCount = 0;
-      handleServiceRecommendation('ai');
+      chooseService('ai');
       return;
     }
     if (lower === 'clean or enter data') {
       state.unknownCount = 0;
-      handleServiceRecommendation('data');
+      chooseService('data');
       return;
     }
 
     if (/\b(?:careers?|jobs?|hiring|internships?|vacanc(?:y|ies)|openings|apply)\b/.test(lower)) {
       state.unknownCount = 0;
-      botReply("You can browse current openings and application instructions on our Careers page.", {
-        link: { text: 'View Careers →', url: '/careers.html' },
+      botReply("RoxTech accepts general career applications for future opportunities. Use the application form to provide your details and attach your résumé.", {
+        link: { text: 'View Careers →', url: '/careers#career-application' },
         pills: MAIN_PILLS
       });
       return;
@@ -802,49 +970,42 @@
 
     if (/\b(?:consultations?|appointments?|(?:book|schedule|arrange) (?:a )?(?:call|meeting|demo))\b/.test(lower)) {
       state.unknownCount = 0;
+      const detected = identifyService(q);
+      if (SERVICE_INFO[detected] && state.context.service !== detected) state.context = { service: detected, goal: '' };
       startBookingFlow();
       return;
     }
 
     if (/\b(?:prices?|estimates?|costs?|pricing|quot(?:e|es|ation|ations)|budget)\b|how much/.test(lower)) {
       state.unknownCount = 0;
-      botReply("Share your project details so RoxTech can prepare a quote.", {
-        link: { text: "Request a quote →", url: "/contact" },
-        pills: MAIN_PILLS
-      });
+      const detected = identifyService(q);
+      if (SERVICE_INFO[detected] && state.context.service !== detected) state.context = { service: detected, goal: '' };
+      beginQuote();
       return;
     }
 
-    const serviceIntents = [
-      [/\b(?:cloud|aws|azure|devops|google cloud)\b/, 'cloud'],
-      [/\b(?:ai|chatbots?|automations?|ocr|machine learning)\b/, 'ai'],
-      [/\b(?:data entry|data services|analytics|dashboards?|catalog(?:ue)?|clean data|data clean(?:ing|up)|digitiz\w*)\b/, 'data'],
-      [/\b(?:erp|inventory|billing|tally|custom software)\b/, 'erp'],
-      [/\b(?:websites?|web|portals?|storefronts?|e-commerce|ecommerce)\b/, 'website'],
-      [/\b(?:apps?|mobile|ios|android|flutter)\b/, 'mobile']
-    ];
-    const service = serviceIntents.find(([pattern]) => pattern.test(lower));
-    if (service) {
-      state.unknownCount = 0;
-      handleServiceRecommendation(service[1]);
+    if (/\b(?:how long|timeline|duration|time take|delivery time)\b/.test(lower)) {
+      const info = SERVICE_INFO[state.context.service];
+      botReply('Project timelines depend on scope, integrations and review cycles' + (info ? ' for ' + info.booking : '') + '. We agree milestones before work begins.', { pills: MAIN_PILLS });
       return;
     }
-
+    const naturalService = identifyService(q);
+    if (naturalService) { state.unknownCount = 0; chooseService(naturalService); return; }
     if (/\b(?:ahmedabad|gujarat|office|location|address|headquarters|india)\b|where are you/.test(lower)) {
       state.unknownCount = 0;
-      showContactInfo();
+      botReply('RoxTech operates entirely online, with no public walk-in office. We work with businesses remotely.', { link: { text: 'Contact RoxTech →', url: '/contact' }, pills: MAIN_PILLS });
       return;
     }
 
-    // Fallback: If not understood twice, offer four main quick replies and contact link
+    // Ask for clarification before offering direct support.
     state.unknownCount++;
     if (state.unknownCount === 1) {
-      botReply("I'm not sure I understood that. I can help you find a service, book a consultation, or request a project quote.", {
+      botReply("Could you clarify what you want to achieve? If you are planning a project, tell me the business problem or choose an option below.", {
         pills: MAIN_PILLS
       });
     } else {
       botReply("I'm sorry, I'm still having trouble understanding your request. Please choose one of the options below or contact our team directly:", {
-        link: { text: 'Contact RoxTech Team →', url: '/contact.html' },
+        link: { text: 'Contact RoxTech Team →', url: '/contact' },
         pills: MAIN_PILLS
       });
       state.unknownCount = 0;
@@ -880,7 +1041,8 @@
         return;
       }
       b.service = service;
-      askBookingName();
+      if (!b.date || !b.time) askBookingDate();
+      else askBookingName();
       return;
     }
 
@@ -909,11 +1071,12 @@
 
     // 4. Phone (optional)
     if (b.step === 'phone') {
-      if (raw.length > 40) {
-        askBookingPhone();
+      const skipped = /^(?:skip|no)$/.test(lower);
+      if (!skipped && (raw.length > 40 || !/^[\d+().\s-]+$/.test(raw) || raw.replace(/\D/g, '').length < 10 || raw.replace(/\D/g, '').length > 15)) {
+        botReply('Enter a valid phone number with 10–15 digits, or skip.', { pills: [{ label: 'Skip', value: 'skip' }] });
         return;
       }
-      b.phone = (lower === 'skip' || lower === 'no') ? '' : raw;
+      b.phone = skipped ? '' : raw;
       askBookingNote();
       return;
     }
@@ -925,13 +1088,14 @@
 
     if (b.step === 'unconfirmed') {
       botReply("Please email **hello@roxtech.online** so we can check your booking.", {
-        link: { text: 'Contact RoxTech →', url: '/contact.html' },
+        link: { text: 'Contact RoxTech →', url: '/contact' },
         pills: [{ label: 'Main menu', value: 'Menu' }]
       });
       return;
     }
 
     if (b.step === 'date') {
+      if (lower === 'change service') { b.date = ''; b.time = ''; b.slots = []; askBookingService(); return; }
       const dates = generateNextWeekdays();
       const date = dates.find(option => option.value === raw || option.label.toLowerCase() === lower);
       if (date) {
@@ -1021,7 +1185,7 @@
       showGreeting();
     } else if (state.booking?.step === 'date') {
       askBookingDate();
-    } else if (!state.booking && !state.messages.at(-1).pills) {
+    } else if (!state.booking && !state.flow && !state.messages.at(-1).pills) {
       showGreeting();
     } else {
       renderMessages();
@@ -1029,6 +1193,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
+    applyQuoteDraft();
     observeCardModels();
     if ('requestIdleCallback' in window) {
       requestIdleCallback(bootChatWidget, { timeout: 1200 });

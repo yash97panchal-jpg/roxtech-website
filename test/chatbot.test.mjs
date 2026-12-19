@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const source = readFileSync(new URL('../public/assets/chatbot.js', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../public/assets/rox-assistant-guided.js', import.meta.url), 'utf8');
 function assistant(storage = new Map(), options = {}) {
   const fields = { service: { value: '', options: ['Web development','Mobile app'].map(value => ({value})) }, message: { value: '' } };
   const calls = [];

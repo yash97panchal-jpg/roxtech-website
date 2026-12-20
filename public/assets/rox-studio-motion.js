@@ -137,7 +137,8 @@
     });
   }
 
-  if ('IntersectionObserver' in window) {
+  const hasIntersectionObserver = 'IntersectionObserver' in window;
+  if (hasIntersectionObserver) {
     const observer = new IntersectionObserver(entries => {
       for (const e of entries) {
         const item = items.find(x => x.card === e.target);
@@ -160,7 +161,8 @@
     });
   }
 
-  window.addEventListener('scroll', scheduleRefresh, { passive: true });
+  // IntersectionObserver already tracks visibility; avoid repeated layout reads on scroll.
+  if (!hasIntersectionObserver) window.addEventListener('scroll', scheduleRefresh, { passive: true });
   window.addEventListener('resize', scheduleRefresh, { passive: true });
   document.addEventListener('visibilitychange', refreshAll);
   window.addEventListener('pageshow', refreshAll);
@@ -178,7 +180,7 @@
   setInterval(() => {
     if (document.hidden || reduced.matches) return;
     for (const item of items) {
-      item.visible = isInViewport(item.card);
+      if (!hasIntersectionObserver) item.visible = isInViewport(item.card);
       if (item.visible && !item.failed && item.v.paused && !item.pending) {
         sync(item);
       }

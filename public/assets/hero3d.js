@@ -153,14 +153,24 @@
 
   // Animation Loop
   var previousTime = 0;
+  var lastPaint = 0;
+  var mobileMotion = window.matchMedia('(max-width: 760px)');
   function renderBinaryMatrix(time) {
     if (!isVisible || document.hidden) {
       previousTime = 0;
+      lastPaint = 0;
       animFrameId = null;
       return;
     }
 
-    var delta = previousTime ? Math.min(32, time - previousTime) / 16.667 : 1;
+    // Keep continuous motion while avoiding redundant high-refresh-rate canvas paints.
+    var interval = mobileMotion.matches ? 1000 / 30 : 1000 / 60;
+    if (lastPaint && time - lastPaint < interval - 1) {
+      animFrameId = requestAnimationFrame(renderBinaryMatrix);
+      return;
+    }
+    lastPaint = time;
+    var delta = previousTime ? Math.min(64, time - previousTime) / 16.667 : 1;
     previousTime = time;
     ctx.clearRect(0, 0, width, height);
 
@@ -196,12 +206,12 @@
           // Leading bit: ultra bright white-cyan glow
           ctx.fillStyle = '#f0fdfa';
           ctx.shadowColor = '#38bdf8';
-          ctx.shadowBlur = 10;
+          ctx.shadowBlur = mobileMotion.matches ? 5 : 10;
         } else if (progress > 0.65) {
           // Mid-bright cyan bits
           ctx.fillStyle = 'rgba(56, 189, 248, ' + (0.45 + progress * 0.4).toFixed(2) + ')';
           ctx.shadowColor = 'rgba(56, 189, 248, 0.4)';
-          ctx.shadowBlur = 4;
+          ctx.shadowBlur = mobileMotion.matches ? 2 : 4;
         } else {
           // Tail bits: fading cyber blue
           ctx.fillStyle = 'rgba(30, 64, 175, ' + (0.12 + progress * 0.4).toFixed(2) + ')';
@@ -240,6 +250,7 @@
       if (animFrameId) cancelAnimationFrame(animFrameId);
       animFrameId = null;
       previousTime = 0;
+      lastPaint = 0;
     } else if (!reduce && isVisible && !animFrameId) {
       animFrameId = requestAnimationFrame(renderBinaryMatrix);
     }

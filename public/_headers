@@ -9,42 +9,63 @@
   Cache-Control: public, max-age=120, stale-while-revalidate=86400
 
 /sitemap.xml
+  ! Cache-Control
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
 /robots.txt
+  ! Cache-Control
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
 /llms.txt
+  ! Cache-Control
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
 # Immutable caching for images and web fonts
 /assets/img/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/*.webp
-  Cache-Control: public, max-age=31536000, immutable
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /assets/*.woff2
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/*.png
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /*.webp
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 # Cache versioned CSS/JS and static assets for instant navigation
 /assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/rox-studio-v2/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/assets/rox-workspace-refined.mp4
+  ! Cache-Control
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /card-models.css
+  ! Cache-Control
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /card-model-viewer.js
+  ! Cache-Control
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /favicon.png
+  ! Cache-Control
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /favicon.ico
+  ! Cache-Control
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400

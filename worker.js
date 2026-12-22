@@ -20,7 +20,7 @@ const ADMIN_READ_PATHS = new Set([
   '/api/stats', '/api/contact', '/api/orders', '/api/quote', '/api/customers',
   '/api/careers/applications', '/api/newsletter',
 ]);
-const IMMUTABLE_ASSET_EXT = /\.(?:webp|woff2|png|jpe?g|svg|ico)$/i;
+const MEDIA_ASSET_EXT = /\.(?:webp|woff2|png|jpe?g|svg|ico|mp4)$/i;
 const CACHEABLE_CODE_EXT = /\.(?:css|js|mjs)$/i;
 
 function withPublicCacheHeaders(request, url, response) {
@@ -31,10 +31,11 @@ function withPublicCacheHeaders(request, url, response) {
 
   let cacheControl = null;
   const contentType = response.headers.get('Content-Type') ?? '';
-  if (IMMUTABLE_ASSET_EXT.test(url.pathname) || url.searchParams.has('v') || url.searchParams.has('font')) {
-    cacheControl = 'public, max-age=31536000, immutable';
+  if (response.headers.get('Set-Cookie') || /(?:private|no-store)/i.test(response.headers.get('Cache-Control') ?? '')) return response;
+  if (MEDIA_ASSET_EXT.test(url.pathname)) {
+    cacheControl = 'public, max-age=86400, stale-while-revalidate=604800';
   } else if (CACHEABLE_CODE_EXT.test(url.pathname)) {
-    cacheControl = 'public, max-age=604800, stale-while-revalidate=86400';
+    cacheControl = 'public, max-age=3600, stale-while-revalidate=86400';
   } else if (contentType.includes('text/html')) {
     cacheControl = 'public, max-age=120, stale-while-revalidate=86400';
   }
@@ -58,10 +59,20 @@ function bookableDate(date, now) {
   return daysAhead >= 1 && daysAhead <= 14 && ![0, 6].includes(day.getUTCDay());
 }
 
+const apiSecurityHeaders = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+};
+
 function json(data, status = 200, headers = {}) {
   return Response.json(data, {
     status,
-    headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers }
+    headers: { ...apiSecurityHeaders, 'Cache-Control': 'no-store', ...headers }
   });
 }
 
@@ -78,6 +89,9 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{1
 async function readJson(request) {
   if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type') ?? '')) {
     return { error: json({ success: false, message: 'Expected JSON.' }, 415) };
+  }
+  if (Number(request.headers.get('Content-Length')) > 8192) {
+    return { error: json({ success: false, message: 'Request is too large.' }, 413) };
   }
   const reader = request.body?.getReader();
   const bytes = new Uint8Array(8192);
@@ -234,7 +248,7 @@ async function bookingApi(request, db, url, now) {
 
   if (request.method !== 'POST') return json({ success: false }, 405, { Allow: 'POST' });
   const origin = request.headers.get('Origin');
-  if (origin && origin !== url.origin) return json({ success: false, message: 'Invalid origin.' }, 403);
+  if (origin !== url.origin) return json({ success: false, message: 'Invalid origin.' }, 403);
   const { data, error } = await readJson(request);
   if (error) return error;
 
@@ -325,10 +339,8 @@ async function manageBookings(request, db, path) {
   if (!Number.isSafeInteger(id)) return adminNotFound();
   if (request.method !== 'PATCH') return methodNotAllowed('PATCH');
   if (!sameAdminOrigin(request)) return adminJson({ success: false, message: 'Invalid origin.' }, 403);
-  if (!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type') ?? '')) {
-    return adminJson({ success: false }, 415);
-  }
-  const data = await request.json().catch(() => null);
+  const { data, error } = await readJson(request);
+  if (error) return error;
   const status = data?.status;
   if (!['confirmed', 'cancelled'].includes(status)) {
     return adminJson({ success: false, message: 'Invalid booking status.' }, 400);
@@ -407,19 +419,23 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     const normalized = path.replace(/\/$/, '').replace(/\.html$/, '') || '/';
+    if (['/admin-login', '/admin-passkey'].includes(normalized)) {
+      if (!['GET', 'HEAD'].includes(request.method)) return methodNotAllowed('GET, HEAD');
+      return adminRedirect(normalized === '/admin-passkey' ? '/admin/passkey' : '/admin');
+    }
     if (normalized === '/guides/erp-vs-inventory-software' && ['GET', 'HEAD'].includes(request.method)) {
       return Response.redirect('https://roxtech.online/blog/erp-or-inventory-software', 301);
     }
-    if (RETIRED_PATHS.has(normalized) || normalized.startsWith('/guides/')) {
+    if ([...RETIRED_PATHS].some(retired => normalized === retired || normalized.startsWith(retired + '/')) || normalized.startsWith('/guides/')) {
       return new Response(request.method === 'HEAD' ? null : 'This page has been removed.', {
         status: 410,
-        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex' }
+        headers: { ...apiSecurityHeaders, 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' }
       });
     }
     if (path === '/api/health') {
       if (request.method !== 'GET' && request.method !== 'HEAD') return methodNotAllowed('GET, HEAD');
       return request.method === 'HEAD'
-        ? new Response(null, { headers: { 'Cache-Control': 'no-store' } })
+        ? new Response(null, { headers: { ...apiSecurityHeaders, 'Cache-Control': 'no-store', 'Content-Type': 'application/json' } })
         : json({ success: true });
     }
     if (path === '/api/leads') {
@@ -462,6 +478,9 @@ export default {
         console.error('Admin request could not be completed');
         return adminJson({ success: false, message: 'Admin service is temporarily unavailable.' }, 503);
       }
+    }
+    if (path === '/api' || path.startsWith('/api/')) {
+      return json({ success: false, message: 'This endpoint is unavailable.' }, 404);
     }
     return withPublicCacheHeaders(request, url, await env.ASSETS.fetch(request));
   }

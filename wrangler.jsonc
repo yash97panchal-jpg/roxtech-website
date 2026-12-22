@@ -14,7 +14,8 @@
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
     "run_worker_first": [
-      "/admin", "/admin/", "/admin.html", "/admin/passkey", "/admin/passkey/*", "/api/*",
+      "/admin", "/admin/", "/admin.html", "/admin/passkey", "/admin/passkey/*",
+      "/admin-login", "/admin-login/", "/admin-login.html", "/admin-passkey", "/admin-passkey/", "/admin-passkey.html", "/api", "/api/*",
       "/case-studies", "/case-studies/*", "/portfolio", "/portfolio/*", "/services/cloud-devops", "/services/cloud-devops/*", "/guides/*"
     ]
   },

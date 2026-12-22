@@ -38,7 +38,9 @@ async function readCredential(request) {
     bytes.set(value, size);
     size += value.length;
   }
-  const credential = JSON.parse(new TextDecoder().decode(bytes.subarray(0, size)));
+  let credential;
+  try { credential = JSON.parse(new TextDecoder().decode(bytes.subarray(0, size))); }
+  catch { return null; }
   return typeof credential?.id === 'string' && /^[A-Za-z0-9_-]{1,1364}$/.test(credential.id) &&
     credential.type === 'public-key' && credential.response ? credential : null;
 }

@@ -40,7 +40,7 @@ function fixture(t, overrides = {}) {
   const env = {
     ...settings,
     ...overrides,
-    ASSETS: { fetch: request => new Response(`asset ${new URL(request.url).pathname}`) },
+    ASSETS: overrides.ASSETS ?? { fetch: request => new Response(`asset ${new URL(request.url).pathname}`) },
     BOOKINGS: {
       prepare(query) {
         const bind = (...parameters) => ({
@@ -401,4 +401,44 @@ test('legacy ERP guide permanently redirects while retired pages stay retired', 
   assert.equal((await request('/guides/erp-vs-inventory-software', { method: 'POST' })).status, 410);
   assert.equal((await request('/guides/unknown')).status, 410);
   assert.equal((await request('/services/cloud-devops')).status, 410);
+});
+
+test('legacy admin templates are not served as public assets and API errors are private JSON', async t => {
+  const { request } = fixture(t);
+  for (const path of ['/admin-login', '/admin-login.html', '/admin-passkey', '/admin-passkey.html']) {
+    const res = await request(path);
+    assert.equal(res.status, 302, path);
+    assert.match(res.headers.get('Cache-Control'), /no-store/);
+    assert.match(res.headers.get('X-Robots-Tag'), /noindex/);
+  }
+  const unknown = await request('/api/unknown');
+  assert.equal(unknown.status, 404);
+  assert.match(unknown.headers.get('Content-Type'), /application\/json/);
+  assert.match(unknown.headers.get('Cache-Control'), /no-store/);
+  assert.equal(unknown.headers.get('X-Frame-Options'), 'DENY');
+  assert.match(unknown.headers.get('Strict-Transport-Security'), /max-age=31536000/);
+  assert.match(unknown.headers.get('Content-Security-Policy'), /default-src 'none'/);
+  assert.equal((await request('/api/health', { method: 'HEAD' })).headers.get('X-Robots-Tag'), 'noindex, nofollow');
+});
+
+test('booking writes require a same-origin request and oversized JSON is rejected before storage', async t => {
+  const { request, sql } = fixture(t);
+  const headers = { 'Content-Type': 'application/json' };
+  for (const origin of [undefined, 'https://example.com']) {
+    const res = await request('/api/bookings', { method: 'POST', headers: origin ? { ...headers, Origin: origin } : headers, body: '{}' });
+    assert.equal(res.status, 403);
+  }
+  const oversized = await request('/api/bookings', {
+    method: 'POST', headers: { ...headers, Origin: 'https://roxtech.online' },
+    body: JSON.stringify({ note: 'x'.repeat(9000) }),
+  });
+  assert.equal(oversized.status, 413);
+  assert.equal(sql.prepare('SELECT COUNT(*) AS count FROM consultations').get().count, 0);
+});
+
+test('cache-busting queries cannot put HTML into a year-long immutable cache', async t => {
+  const { request } = fixture(t, { ASSETS: { fetch: () => new Response('document', { headers: { 'Content-Type': 'text/html; charset=utf-8' } }) } });
+  const res = await request('/?v=anything');
+  assert.match(res.headers.get('Cache-Control'), /max-age=120,/);
+  assert.doesNotMatch(res.headers.get('Cache-Control'), /immutable/);
 });

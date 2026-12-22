@@ -12,12 +12,26 @@
 - [RoxTech on Instagram](https://www.instagram.com/roxtech.online/)
 - [RoxTech on GitHub](https://github.com/RoxTech-Online)
 
+## Independent company listing
+- [RoxTech profile on Clutch](https://clutch.co/profile/roxtech): third-party company listing linking to the official website. This is a listing, not an endorsement or client review.
+
 ## Services
 - [Website development and redesign](https://roxtech.online/services/web-development)
 - [Custom software and ERP development](https://roxtech.online/services/erp-custom-software)
 - [iOS and Android mobile app development](https://roxtech.online/services/mobile-app-development)
 - [AI and workflow automation](https://roxtech.online/services/ai-automation)
 - [Business dashboards and data analytics](https://roxtech.online/services/data-services)
+
+## Answers to common questions
+- What services does RoxTech offer? Web development, custom software and ERP, mobile apps, AI automation, and data services. [Services overview](https://roxtech.online/services).
+- How can clients engage RoxTech? The company works entirely online. [Request a project consultation or quote](https://roxtech.online/contact).
+- How long does a project take? Timing depends on scope, integrations and reviews; milestones are agreed before work starts.
+- How is pricing determined? A quote is based on written scope; scope changes are discussed before proceeding.
+- Who owns the code? Ownership, access and documentation are agreed in the project scope.
+- What support is available? Bug fixes, updates and maintenance can be scoped before launch.
+- Which technologies does RoxTech use? React, Next.js, Node.js, Python, Django, PostgreSQL and Flutter, depending on requirements.
+- How is security handled? OWASP guidance informs project-specific security requirements, access controls and testing. [Security information](https://roxtech.online/security).
+- Is RoxTech a walk-in office? No; delivery and consultations are remote. [About RoxTech](https://roxtech.online/about).
 
 ## Engineering guides
 - [Offline mobile app checklist](https://roxtech.online/blog/offline-mobile-app-checklist)
@@ -37,4 +51,4 @@
 - [Terms and conditions](https://roxtech.online/terms)
 - [XML sitemap](https://roxtech.online/sitemap.xml)
 
-Updated: 2026-12-20. Project scope, budget, timeline and handover are agreed individually. The canonical site is roxtech.online.
+Updated: 2026-12-23. Project scope, budget, timeline and handover are agreed individually. The canonical site is roxtech.online.

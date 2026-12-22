@@ -12,6 +12,23 @@ form.addEventListener('input', () => {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  const phone = form.elements.phone.value.trim();
+  const digits = phone.replace(/\D/g, '');
+  if (!/^[\d+().\s-]+$/.test(phone) || digits.length < 10 || digits.length > 15) {
+    status.textContent = 'Enter a valid contact number with 10 to 15 digits.';
+    form.elements.phone.focus();
+    return;
+  }
+  if (!resume.files[0]) {
+    status.textContent = 'Attach a PDF, DOC or DOCX résumé.';
+    resume.focus();
+    return;
+  }
+  if (!/\.(pdf|docx?)$/i.test(resume.files[0].name)) {
+    status.textContent = 'Attach a PDF, DOC or DOCX résumé.';
+    resume.focus();
+    return;
+  }
   if (resume.files[0].size > 1024 * 1024) {
     status.textContent = 'Your résumé must be 1 MB or smaller.';
     resume.focus();

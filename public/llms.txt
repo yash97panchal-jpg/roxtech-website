@@ -33,7 +33,11 @@
 - How is security handled? OWASP guidance informs project-specific security requirements, access controls and testing. [Security information](https://roxtech.online/security).
 - Is RoxTech a walk-in office? No; delivery and consultations are remote. [About RoxTech](https://roxtech.online/about).
 
+## Public answer reference
+- [Service questions and answers](https://roxtech.online/service-answers.md): 17 public service FAQs reproduced with links to each canonical source page.
+
 ## Engineering guides
+- [RoxTech internal form reliability test report](https://roxtech.online/blog/form-reliability-test-report): first-party test outcomes and limitations from December 2026.
 - [Offline mobile app checklist](https://roxtech.online/blog/offline-mobile-app-checklist)
 - [AI automation pilot](https://roxtech.online/blog/ai-automation-pilot)
 - [ERP or inventory software](https://roxtech.online/blog/erp-or-inventory-software)

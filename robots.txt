@@ -1,5 +1,7 @@
 # RoxTech Robots Policy
 User-agent: *
+# Permit indexing and retrieval for search and AI answers; training preference is unchanged.
+Content-Signal: search=yes, ai-input=yes
 Allow: /
 Disallow: /admin.html
 Disallow: /admin

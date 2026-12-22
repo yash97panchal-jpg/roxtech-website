@@ -80,7 +80,7 @@
   var bitElements = scene.querySelectorAll('.scene-binary-wall i');
   if (!reduce && bitElements.length > 0) {
     setInterval(function () {
-      if (document.hidden) return;
+      if (document.hidden || isVisible === false) return;
       var count = Math.min(4, Math.floor(bitElements.length * 0.08) + 1);
       for (var k = 0; k < count; k++) {
         var idx = Math.floor(Math.random() * bitElements.length);
@@ -114,6 +114,35 @@
 
   var FONT_SIZE = 14;
   var CHAR_POOL = ['0', '1'];
+  // Reuse rasterized glyphs: avoid expensive blur/text rasterization on every frame.
+  // Keep the same font, opacity, glow, spacing, velocity and frame cadence.
+  var glyphs = new Map();
+  var glyphSize = 64;
+  var glyphAnchorX = 32, glyphAnchorY = 40;
+  var glyphFont = '600 ' + FONT_SIZE + 'px "JetBrains Mono", Consolas, "Courier New", monospace';
+
+  function glyph(bit, color, shadowColor, shadowBlur) {
+    var key = bit + '|' + color + '|' + shadowColor + '|' + shadowBlur;
+    if (glyphs.has(key)) return glyphs.get(key);
+    var sprite = document.createElement('canvas');
+    sprite.width = sprite.height = Math.ceil(glyphSize * dpr);
+    var paint = sprite.getContext('2d');
+    if (!paint) return null;
+    paint.setTransform(dpr, 0, 0, dpr, 0, 0);
+    paint.font = glyphFont;
+    paint.textAlign = 'center';
+    paint.textBaseline = 'alphabetic';
+    paint.fillStyle = color;
+    paint.shadowColor = shadowColor;
+    paint.shadowBlur = shadowBlur;
+    paint.fillText(bit, glyphAnchorX, glyphAnchorY);
+    glyphs.set(key, sprite);
+    return sprite;
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { glyphs.clear(); });
+  }
 
   function initColumns() {
     var colCount = Math.max(1, Math.floor(width / 17));
@@ -141,6 +170,7 @@
     height = rect.height || 480;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    glyphs.clear();
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -180,7 +210,7 @@
     var pY = y * -8;
     ctx.translate(pX, pY);
 
-    ctx.font = '600 ' + FONT_SIZE + 'px "JetBrains Mono", Consolas, "Courier New", monospace';
+    ctx.font = glyphFont;
     ctx.textAlign = 'center';
 
     for (var i = 0; i < columns.length; i++) {
@@ -202,23 +232,29 @@
 
         var progress = 0.55 + 0.4 * Math.sin(j * 0.6 + i + time / 900); // 0 (tail) -> 1 (head)
 
+        var color, shadowColor = 'transparent', shadowBlur = 0;
         if (j === col.chars.length - 1) {
-          // Leading bit: ultra bright white-cyan glow
-          ctx.fillStyle = '#f0fdfa';
-          ctx.shadowColor = '#38bdf8';
-          ctx.shadowBlur = mobileMotion.matches ? 5 : 10;
+          color = '#f0fdfa';
+          shadowColor = '#38bdf8';
+          shadowBlur = mobileMotion.matches ? 5 : 10;
         } else if (progress > 0.65) {
-          // Mid-bright cyan bits
-          ctx.fillStyle = 'rgba(56, 189, 248, ' + (0.45 + progress * 0.4).toFixed(2) + ')';
-          ctx.shadowColor = 'rgba(56, 189, 248, 0.4)';
-          ctx.shadowBlur = mobileMotion.matches ? 2 : 4;
+          color = 'rgba(56, 189, 248, ' + (0.45 + progress * 0.4).toFixed(2) + ')';
+          shadowColor = 'rgba(56, 189, 248, 0.4)';
+          shadowBlur = mobileMotion.matches ? 2 : 4;
         } else {
-          // Tail bits: fading cyber blue
-          ctx.fillStyle = 'rgba(30, 64, 175, ' + (0.12 + progress * 0.4).toFixed(2) + ')';
+          color = 'rgba(30, 64, 175, ' + (0.12 + progress * 0.4).toFixed(2) + ')';
+        }
+        var sprite = glyph(col.chars[j], color, shadowColor, shadowBlur);
+        if (sprite) {
+          ctx.drawImage(sprite, col.x - glyphAnchorX, charY - glyphAnchorY,
+            sprite.width / dpr, sprite.height / dpr);
+        } else {
+          ctx.fillStyle = color;
+          ctx.shadowColor = shadowColor;
+          ctx.shadowBlur = shadowBlur;
+          ctx.fillText(col.chars[j], col.x, charY);
           ctx.shadowBlur = 0;
         }
-
-        ctx.fillText(col.chars[j], col.x, charY);
       }
 
       // Reset column once entire stream travels past bottom

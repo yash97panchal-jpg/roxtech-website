@@ -459,7 +459,7 @@
       text = "We build mobile apps for iOS and Android, with offline sync, notifications and publishing support where required.";
       link = { text: 'Explore Mobile Apps →', url: '/services/mobile-app-development' };
     } else if (t.includes('cloud') || t.includes('aws') || t.includes('azure') || t.includes('devops')) {
-      text = "Cloud & DevOps is not currently listed as a standalone RoxTech service. We can discuss your project requirements in a consultation.";
+      text = "Sorry, we do not offer that service. Please explore our current services.";
       link = { text: 'View available services →', url: '/services' };
     } else if (t.includes('ai') || t.includes('automate') || t.includes('bot') || t.includes('chatbot')) {
       text = "We can help with chatbots, document processing and workflow automation. We scope integrations, human review and security around your existing systems.";

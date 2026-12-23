@@ -120,12 +120,12 @@ window.scrollToSlide = function(barId, index) {
 window.switchHeroPractice = function(practiceKey) {
   const practices = {
     web: {
-      title: 'Custom Web Development & Cloud Portals',
+      title: 'Custom Web Development & Business Portals',
       subtitle: 'Micro-Frontend, Next.js 14, High-Throughput REST/GraphQL',
       team: '1 Lead Architect, 3 Senior Full-Stack Engineers, 1 QA Automation',
       sla: '99.98% High Availability • Automated CI/CD Deployments',
-      deliverables: ['Responsive Cloud Architecture', 'Multi-Tenant Security Gateways', 'Sub-second Core Web Vitals'],
-      badge: 'PRACTICE 01 • WEB & CLOUD'
+      deliverables: ['Responsive Web Architecture', 'Multi-Tenant Security Gateways', 'Sub-second Core Web Vitals'],
+      badge: 'PRACTICE 01 • WEB DEVELOPMENT'
     },
     erp: {
       title: 'ERP & Custom Enterprise Software',

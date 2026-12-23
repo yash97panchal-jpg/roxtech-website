@@ -11,7 +11,7 @@ import { readApplicationForm, readResume } from './career-applications.js';
 const HOUR_SLOTS = Array.from({ length: 8 }, (_, hour) => `${hour + 10}:00`);
 const SERVICES = [
   'Web development', 'ERP & custom software', 'Mobile apps',
-  'Cloud and DevOps', 'AI and automation', 'Data services'
+  'AI and automation', 'Data services'
 ];
 const DAY = 86_400_000;
 const IST_OFFSET = 330 * 60_000;

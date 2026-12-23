@@ -9,7 +9,7 @@ const orgId = site + '#organization';
 const webId = site + '#website';
 const expectedProfiles = ["https://www.linkedin.com/company/roxtech.online/","https://www.instagram.com/roxtech.online/","https://github.com/RoxTech-Online","https://clutch.co/profile/roxtech"];
 const expectedAlt = ["RoxTech Online","roxtech.online","RoxTech IT Consultancy"];
-const description = "RoxTech (roxtech.online) provides IT services and software consultancy: web development, ERP, custom software, mobile apps, AI automation, cloud and data.";
+const description = "RoxTech (roxtech.online) provides IT services and software consultancy: web development, ERP and custom software, mobile app development, AI and automation, and data services.";
 const slogan = "IT Services & Software Consultancy";
 const routes = [...read('sitemap.xml').matchAll(/<loc>(https:\/\/roxtech\.online[^<]*)<\/loc>/g)].map(m => m[1]);
 
@@ -28,6 +28,8 @@ test('all public canonical pages describe one domain-specific RoxTech identity',
     assert.equal(org?.url, site, route);
     assert.equal(org?.slogan, slogan, route);
     assert.equal(org?.description, description, route);
+    assert.doesNotMatch(org.description, /\bcloud\b|devops/i, route);
+    assert.deepEqual(org?.knowsAbout, ['Web Development', 'ERP and Custom Software', 'Mobile App Development', 'AI and Automation', 'Data Services', 'Security and Managed Support'], route);
     assert.match(org?.disambiguatingDescription, /roxtech\.online/);
     assert.deepEqual(org?.sameAs, expectedProfiles, route);
     assert.deepEqual(org?.alternateName, expectedAlt, route);
@@ -50,5 +52,6 @@ test('homepage metadata and AI reference use the approved brand description', ()
   const llms = read('llms.txt');
   assert.ok(llms.includes('Company descriptor: ' + slogan));
   assert.ok(llms.includes('Official domain: ' + site));
+  assert.doesNotMatch(llms, /\bcloud\b|devops/i);
   for (const link of expectedProfiles) assert.ok(llms.includes(link));
 });

@@ -1,6 +1,12 @@
 # RoxTech
 
-> RoxTech (https://roxtech.online/) is an online-only IT consultancy delivering business websites, custom software, ERP, mobile apps, AI workflow automation and data analytics. Projects are delivered remotely; RoxTech does not have a public walk-in office.
+> RoxTech (https://roxtech.online/) is an independent online IT services and software consultancy delivering web development, ERP, custom software, mobile apps, AI and automation, cloud and data services. Projects and consultations are delivered remotely; RoxTech does not have a public walk-in office.
+
+## Company identity
+- Official brand: RoxTech
+- Company descriptor: IT Services & Software Consultancy
+- Official domain: https://roxtech.online/
+- Official alternate name: RoxTech Online
 
 ## Company
 - [About RoxTech](https://roxtech.online/about): online delivery approach and leadership.
@@ -16,6 +22,7 @@
 - [RoxTech profile on Clutch](https://clutch.co/profile/roxtech): third-party company listing linking to the official website. This is a listing, not an endorsement or client review.
 
 ## Services
+- [Cloud and software support](https://roxtech.online/services): project-specific cloud, security and maintenance requirements.
 - [Website development and redesign](https://roxtech.online/services/web-development)
 - [Custom software and ERP development](https://roxtech.online/services/erp-custom-software)
 - [iOS and Android mobile app development](https://roxtech.online/services/mobile-app-development)

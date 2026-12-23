@@ -451,7 +451,7 @@
       text = "We build mobile apps for iOS and Android, with offline sync, notifications and publishing support where required.";
       link = { text: 'Explore Mobile Apps →', url: '/services/mobile-app-development' };
     } else if (t.includes('cloud') || t.includes('aws') || t.includes('azure') || t.includes('devops')) {
-      text = "Cloud & DevOps is not currently listed as a standalone RoxTech service. We can discuss your project requirements in a consultation.";
+      text = "Sorry, we do not offer that service. Please explore our current services.";
       link = { text: 'View available services →', url: '/services' };
     } else if (t.includes('ai') || t.includes('automate') || t.includes('bot') || t.includes('chatbot')) {
       text = "We build custom chatbots, document processing pipelines, and workflow automations that remove repetitive manual work from your team. These smart automation systems integrate directly into your existing databases to save hours every week.";

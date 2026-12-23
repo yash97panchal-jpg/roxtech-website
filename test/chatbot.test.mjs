@@ -79,3 +79,13 @@ test('availability failure provides retry path without booking',async()=>{
   const a=assistant(new Map(),{fail:true}); a.send('Book a consultation');a.send('Web development');a.send(a.generateNextWeekdays()[0].value);await flush();
   assert.match(a.last().text,/couldn't verify/); assert.equal(a.state.booking.step,'date');assert.equal(a.calls.length,1);
 });
+
+test('unsupported service enquiries are declined without offering a booking option for that service', () => {
+  const a = assistant();
+  a.send('cloud services');
+  assert.match(a.last().text, /we do not offer that service/i);
+  assert.equal(a.last().link.url, '/services');
+  a.send('Book a consultation');
+  assert.equal(a.state.booking.step, 'service');
+  assert.ok(a.last().pills.every(p => !/cloud|devops/i.test(p.label)));
+});

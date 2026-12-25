@@ -917,7 +917,15 @@
       return;
     }
     if (command === 'request a quote') { beginQuote(); return; }
-    if (command === 'book a consultation') { startBookingFlow(); return; }
+    if (command === 'book a consultation' ||
+        /\b(?:consultations?|appointments?|(?:book|schedule|arrange) (?:a )?(?:call|meeting|demo))\b/.test(lower)) {
+      state.flow = null;
+      state.unknownCount = 0;
+      const detected = identifyService(q);
+      if (SERVICE_INFO[detected] && state.context.service !== detected) state.context = { service: detected, goal: '' };
+      startBookingFlow();
+      return;
+    }
     if (command === 'find a service') { askServiceNeeds(); return; }
     if (/\b(?:careers?|jobs?|hiring|internships?|vacanc(?:y|ies)|openings|apply)\b/.test(lower) && state.flow?.kind !== 'quote') { state.flow = null; }
     else if (state.flow?.kind === 'service' && /\b(?:prices?|estimates?|costs?|pricing|quot(?:e|es|ation|ations)|budget)\b|how much/.test(lower)) { beginQuote(); return; }
@@ -955,11 +963,6 @@
     if (lower === 'create a mobile app') {
       state.unknownCount = 0;
       chooseService('mobile');
-      return;
-    }
-    if (lower === 'move to the cloud') {
-      state.unknownCount = 0;
-      chooseService('cloud');
       return;
     }
     if (lower === 'automate with ai') {

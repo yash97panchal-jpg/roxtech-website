@@ -76,6 +76,55 @@ function json(data, status = 200, headers = {}) {
   });
 }
 
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[ch]);
+}
+
+async function notifyOwner(env, { subject, rows, replyTo }) {
+  const to = env.NOTIFY_TO_EMAIL?.trim();
+  if (!env.EMAIL || !to) return false;
+  const cleanRows = rows.filter(([, value]) => value != null && String(value).trim() !== '');
+  const text = cleanRows.map(([label, value]) => `${label}: ${value}`).join('\n');
+  const html = [
+    '<div style="font-family:Arial,sans-serif;line-height:1.5;color:#0f172a;">',
+    `<h2 style="margin:0 0 12px;font-size:18px;">${escapeHtml(subject)}</h2>`,
+    '<table style="border-collapse:collapse;width:100%;max-width:600px;">',
+    ...cleanRows.map(([label, value]) =>
+      `<tr><td style="padding:6px 10px;border:1px solid #e2e8f0;font-weight:bold;width:160px;">${escapeHtml(label)}</td><td style="padding:6px 10px;border:1px solid #e2e8f0;white-space:pre-wrap;">${escapeHtml(value)}</td></tr>`
+    ),
+    '</table>',
+    '<p style="margin:14px 0 0;font-size:12px;color:#475569;">Sign in to https://roxtech.online/admin to review full details and manage status.</p>',
+    '</div>',
+  ].join('');
+  try {
+    await env.EMAIL.send({
+      to: [to],
+      from: { email: 'no-reply@notify.roxtech.online', name: 'RoxTech Website' },
+      subject: String(subject).slice(0, 180),
+      text,
+      html,
+      ...(replyTo ? { replyTo } : {}),
+    });
+    return true;
+  } catch (error) {
+    console.error('Owner email notification failed', error?.name ?? 'Error');
+    return false;
+  }
+}
+
+function scheduleNotification(ctx, env, payload) {
+  const task = notifyOwner(env, payload);
+  if (ctx && typeof ctx.waitUntil === 'function') {
+    ctx.waitUntil(task);
+  }
+}
+
 function field(data, key, maxLength, required = true) {
   const value = data[key];
   if (!required && value == null) return '';
@@ -123,7 +172,7 @@ async function limitPublicRequest(request, env, path) {
     { 'Retry-After': '60' });
 }
 
-async function saveInquiry(request, env, url) {
+async function saveInquiry(request, env, url, ctx) {
   if (request.headers.get('Origin') !== url.origin) {
     return json({ success: false, message: 'Invalid origin.' }, 403);
   }
@@ -154,7 +203,24 @@ async function saveInquiry(request, env, url) {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT (id) DO NOTHING RETURNING id
   `).bind(idLower, source, name, email, phone, company, service, budget, message).first();
-  if (inserted) return json({ success: true, reference: inserted.id }, 201);
+  if (inserted) {
+    scheduleNotification(ctx, env, {
+      subject: `New RoxTech Enquiry: ${service || 'General'} (${name})`,
+      replyTo: email,
+      rows: [
+        ['Reference', inserted.id],
+        ['Source', 'Website contact / quote form'],
+        ['Name', name],
+        ['Email', email],
+        ['Phone', phone],
+        ['Company', company],
+        ['Service', service],
+        ['Estimated budget', budget],
+        ['Message', message],
+      ],
+    });
+    return json({ success: true, reference: inserted.id }, 201);
+  }
   const existing = await env.BOOKINGS.prepare(`
     SELECT id FROM project_inquiries WHERE id = ? AND source = ? AND name = ? AND email = ?
       AND phone = ? AND company = ? AND service = ? AND budget = ? AND message = ?
@@ -164,7 +230,7 @@ async function saveInquiry(request, env, url) {
     : json({ success: false, message: 'The submission reference was already used.' }, 409);
 }
 
-async function submitApplication(request, env, url) {
+async function submitApplication(request, env, url, ctx) {
   if (request.headers.get('Origin') !== url.origin) {
     return json({ success: false, message: 'Invalid origin.' }, 403);
   }
@@ -197,7 +263,22 @@ async function submitApplication(request, env, url) {
     INSERT INTO career_applications (id, name, email, phone, message, resume_extension, resume_data, fingerprint)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING RETURNING id
   `).bind(id, name, email, phone, message, resume.extension, resume.data, fingerprint).first();
-  if (saved) return json({ success: true, reference: saved.id }, 201);
+  if (saved) {
+    scheduleNotification(ctx, env, {
+      subject: `New RoxTech Career Application (${name})`,
+      replyTo: email,
+      rows: [
+        ['Reference', saved.id],
+        ['Name', name],
+        ['Email', email],
+        ['Phone', phone],
+        ['Resume format', resume.extension.toUpperCase()],
+        ['Message', message],
+        ['Resume access', 'Stored privately — sign in to /admin to download.'],
+      ],
+    });
+    return json({ success: true, reference: saved.id }, 201);
+  }
 
   const existing = await env.BOOKINGS.prepare('SELECT fingerprint FROM career_applications WHERE id = ?').bind(id).first();
   return existing?.fingerprint === fingerprint
@@ -230,7 +311,7 @@ async function manageApplications(request, db, path) {
   });
 }
 
-async function bookingApi(request, db, url, now) {
+async function bookingApi(request, db, url, now, env, ctx) {
   if (url.pathname === '/api/bookings/availability') {
     if (request.method !== 'GET') return json({ success: false }, 405, { Allow: 'GET' });
     const date = url.searchParams.get('date');
@@ -273,6 +354,19 @@ async function bookingApi(request, db, url, now) {
   `).bind(date, time, name, email.toLowerCase(), phone, service, note).first();
 
   if (!result) return json({ success: false, message: 'That time has just been booked. Please choose another slot.' }, 409);
+  scheduleNotification(ctx, env, {
+    subject: `New RoxTech Consultation: ${service} on ${date} ${time} IST`,
+    replyTo: email.toLowerCase(),
+    rows: [
+      ['Booking ID', result.id],
+      ['Date', `${date} (${time} IST)`],
+      ['Service', service],
+      ['Name', name],
+      ['Email', email.toLowerCase()],
+      ['Phone', phone],
+      ['Note', note],
+    ],
+  });
   return json({ success: true, id: result.id }, 201);
 }
 
@@ -415,7 +509,7 @@ async function adminRequest(request, env, url) {
 const RETIRED_PATHS = new Set(['/case-studies', '/portfolio', '/services/cloud-devops']);
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
     const normalized = path.replace(/\/$/, '').replace(/\.html$/, '') || '/';
@@ -443,7 +537,7 @@ export default {
     }
     if (path === CAREER_PATH && request.method === 'POST') {
       try {
-        return await submitApplication(request, env, url);
+        return await submitApplication(request, env, url, ctx);
       } catch {
         console.error('Career application storage failed');
         return json({ success: false, message: 'We could not save your application. Please try again.' }, 503);
@@ -451,7 +545,7 @@ export default {
     }
     if (path === '/api/contact' && request.method === 'POST') {
       try {
-        return await saveInquiry(request, env, url);
+        return await saveInquiry(request, env, url, ctx);
       } catch {
         console.error('Project inquiry storage failed');
         return json({ success: false, message: 'Inquiry service is temporarily unavailable.' }, 503);
@@ -463,7 +557,7 @@ export default {
           const limited = await limitPublicRequest(request, env, path);
           if (limited) return limited;
         }
-        return await bookingApi(request, env.BOOKINGS, url, new Date());
+        return await bookingApi(request, env.BOOKINGS, url, new Date(), env, ctx);
       } catch (error) {
         console.error('Consultation booking request failed', error?.name);
         return json({ success: false, message: 'Booking service is temporarily unavailable.' }, 503);

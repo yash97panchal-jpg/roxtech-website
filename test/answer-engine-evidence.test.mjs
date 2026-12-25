@@ -5,7 +5,7 @@ const root=new URL('../public/', import.meta.url);
 const read=(path)=>readFileSync(new URL(path,root),'utf8');
 const serviceSlugs=['web-development','erp-custom-software','mobile-app-development','ai-automation','data-services'];
 test('service answer reference agrees with published FAQ schema and preserves canonical source links',()=>{
- const md=read('service-answers.md');
+ const md=read('service-answers.md').replace(/\r\n/g,'\n');
  let count=0;
  for (const slug of serviceSlugs){
   const html=read('services/'+slug+'.html');

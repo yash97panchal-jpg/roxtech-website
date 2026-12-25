@@ -1191,6 +1191,7 @@
   // INITIALIZATION ON PAGE LOAD
   // ---------------------------------------------------------------------------
   function observeCardModels() {
+    if (typeof document.querySelectorAll !== 'function') return;
     const models = document.querySelectorAll('.card-model');
     if (!models.length) return;
     let loaded = false;
@@ -1229,14 +1230,21 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function initAssistant() {
     applyQuoteDraft();
     observeCardModels();
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(bootChatWidget, { timeout: 1200 });
-    } else {
-      setTimeout(bootChatWidget, 150);
-    }
-  });
+    bootChatWidget();
+  }
+
+  if (document.readyState === 'loading' || !document.readyState) {
+    document.addEventListener('DOMContentLoaded', initAssistant, { once: true });
+  } else {
+    initAssistant();
+  }
+
+  // Ensure the launcher is always present on bfcache restore (back/forward navigation)
+  if (typeof window.addEventListener === 'function') {
+    window.addEventListener('pageshow', bootChatWidget);
+  }
 
 })();

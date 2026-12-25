@@ -41,6 +41,7 @@
 - Is RoxTech a walk-in office? No; delivery and consultations are remote. [About RoxTech](https://roxtech.online/about).
 
 ## Public answer reference
+- [Full AI company reference](https://roxtech.online/llms-full.txt): consolidated public overview, services, leadership, general FAQs, 17 service FAQs, and key site links.
 - [Service questions and answers](https://roxtech.online/service-answers.md): 17 public service FAQs reproduced with links to each canonical source page.
 
 ## Engineering guides

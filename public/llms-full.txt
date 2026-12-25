@@ -1,0 +1,137 @@
+# RoxTech — Complete Public Company & Service Reference
+
+> RoxTech (https://roxtech.online/) is an independent online IT services and software consultancy delivering web development, ERP and custom software, mobile app development, AI and automation, and data services. Projects and consultations are delivered remotely; RoxTech does not have a public walk-in office.
+
+## Official Company Identity
+- Official brand name: RoxTech
+- Descriptor: IT Services & Software Consultancy
+- Alternate names: RoxTech Online, roxtech.online, RoxTech IT Consultancy
+- Canonical website: https://roxtech.online/
+- Registration status: Udyam-registered online IT consultancy
+- Service area: Worldwide (remote / online-only; no public walk-in office)
+- Official email: hello@roxtech.online
+- Official phone: +91 8460162774
+- Disambiguation: RoxTech (roxtech.online) is an independent online IT services and software consultancy and is not affiliated with Roxtec or other similarly named companies.
+
+## Leadership
+- Yash Panchal — Co-founder, Strategy & Technology (https://roxtech.online/about#yash-panchal)
+- Kushal Pandit — Co-founder, Engineering & Delivery (https://roxtech.online/about#kushal-pandit)
+- Kush Thakar — Co-founder, Client Relations & Growth (https://roxtech.online/about#kush-thakar)
+
+## Official Company Profiles
+- LinkedIn: https://www.linkedin.com/company/roxtech.online/
+- Instagram: https://www.instagram.com/roxtech.online/
+- GitHub: https://github.com/RoxTech-Online
+- Clutch (third-party listing, not an endorsement or review): https://clutch.co/profile/roxtech
+
+## Services Offered
+RoxTech offers five core services (no cloud consulting or cloud hosting services are advertised):
+
+1. **Web Development** (https://roxtech.online/services/web-development)
+   Responsive business websites, online stores, customer portals, and website redesigns.
+2. **ERP & Custom Software** (https://roxtech.online/services/erp-custom-software)
+   Tailored business software covering inventory, billing, purchasing, approvals, HR, and operational workflows.
+3. **Mobile App Development** (https://roxtech.online/services/mobile-app-development)
+   iOS and Android mobile applications, including cross-platform Flutter apps and scoped offline workflows.
+4. **AI & Automation** (https://roxtech.online/services/ai-automation)
+   Workflow automation, rule-based routing, document processing, and human-reviewed AI helpers.
+5. **Data Services** (https://roxtech.online/services/data-services)
+   Catalogue digitization, data cleanup, migration validation, and business reporting dashboards.
+
+## Technologies Used
+React, Next.js, Node.js, Python, Django, PostgreSQL, and Flutter (selected according to project requirements).
+
+## Delivery Process
+1. Discover — Learn goals, users, constraints, and integration requirements.
+2. Design — Wireframes, UX flows, and system architecture approved before build.
+3. Build — Iterative development sprints with working demos on staging.
+4. Test — QA checks, vulnerability scanning, and OWASP-guided security review.
+5. Launch & Support — Guided go-live, handover documentation, and post-launch support when agreed in the written scope.
+
+## General Frequently Asked Questions
+
+### What IT services does RoxTech offer?
+RoxTech provides online IT services, including web development, ERP and custom software, mobile apps, AI and automation, and data services.
+
+### How do I work with RoxTech?
+RoxTech works entirely online. Contact us at https://roxtech.online/contact or book a consultation online to discuss your project or request a quote.
+
+### How long does a project take?
+Timing depends on the scope, integrations, and review schedule. We agree on milestones before work begins.
+
+### How does pricing work?
+We quote against a written scope after reviewing your requirements. Factors that affect the quotation include the number of pages or features, custom design needs, integrations, data migration, automation complexity, testing, delivery timeline, revisions, and ongoing maintenance. Scope, estimated timeline, deliverables, and applicable support terms are agreed before work begins. If the scope changes, we discuss how it affects cost and timing before proceeding. RoxTech does not publish fixed or starting prices.
+
+### Who owns the code?
+We agree on source code ownership, access, and documentation as part of the written scope.
+
+### What support do you offer after launch?
+We can discuss bug fixes, updates, and other maintenance needs before launch. Support is included when agreed in the scope.
+
+### Which technologies do you use?
+We build with modern, proven stacks: React, Next.js, Node.js, Python, Django, PostgreSQL, and Flutter for cross-platform mobile apps.
+
+### How do you handle security?
+We use OWASP guidance to discuss security requirements such as access controls and testing during project scoping. See https://roxtech.online/security.
+
+## Service-Specific Questions & Answers
+
+### Web Development (https://roxtech.online/services/web-development)
+
+- **Can I update the website myself?** Yes, if content editing is part of the agreed scope. Tell us which pages, products, or prices you want to edit so we can recommend the right setup.
+- **What affects the cost of a website?** Separate the website build, content preparation, recurring hosting and support, and any payment or stock integrations. For a catalogue, tell us the number of products and variants, who prepares the data, and whether the first release needs enquiries or checkout.
+- **What affects when a catalogue website can launch?** Confirm when product photos, item codes, and specifications will be ready. Then allow time for catalogue import, buyer testing and approval of the quote-request flow. Start with one complete product family to identify gaps before importing the rest.
+- **Can RoxTech redesign an existing site?** Yes. Share the current site, your target audience, and the pages or actions you want to improve. We can review what content to keep and which URLs should redirect.
+
+### ERP & Custom Software (https://roxtech.online/services/erp-custom-software)
+
+- **Do we need ERP or just inventory software?** Inventory software is usually enough when your main need is stock counts and movements. ERP makes more sense when purchases, production, dispatch, or approvals need to share records.
+- **Can we move data from spreadsheets?** Yes, when migration is included in the scope. We review samples first to check for missing fields, duplicate records, and which historical data you need.
+- **What affects the ERP project quote?** Scope the first workflow, number of locations and user roles, required imports, and connections to accounting or other tools. For a stock rollout, distinguish the core build from data cleanup, migration, staff training and ongoing support.
+- **What should be ready before an ERP pilot?** Bring one complete workflow, a sample of its records, and a person who can approve the result. For warehouse transfers, test that sending and receiving staff can account for dispatched, in-transit and received quantities before expanding the rollout.
+
+### Mobile App Development (https://roxtech.online/services/mobile-app-development)
+
+- **Can the app work offline?** Yes, if the project defines which actions must work offline. We also agree what happens if people edit the same record, a photo upload fails, or a phone reconnects after several days.
+- **Can we build for both iOS and Android?** Yes. We choose the approach after reviewing device features, performance requirements, and which platforms the team actually uses.
+- **What affects the cost of a mobile app?** The workflows, login roles, device features, offline sync, backend integrations, and release support affect the quote. List the actions users need on day one so we can scope the first release.
+
+### AI & Automation (https://roxtech.online/services/ai-automation)
+
+- **Do all automations need AI?** No. Use predictable rules for tasks such as routing by form field or sending reminders. AI can help classify free-text messages or summarize documents when uncertain outputs can be reviewed.
+- **Can someone approve a step before it runs?** Yes. We can scope approval before actions such as sending an external reply or updating an important record.
+- **What should we prepare for an automation pilot?** Bring a small set of typical examples, difficult cases, and the tools involved. Describe the output you want and who should handle exceptions.
+
+### Data Services (https://roxtech.online/services/data-services)
+
+- **Can you build a dashboard from Excel or Google Sheets?** Yes. We review the source files and confirm who maintains them, how often they change, and whether the dashboard needs to refresh automatically.
+- **Can we combine data from several tools?** Yes, if the sources provide suitable exports or integrations and there is a reliable way to match records, such as an order ID or product code.
+- **What affects the quote for a reporting project?** The number of data sources, cleanup effort, required reports, and refresh frequency affect the quote. A sample export and an example report are a good starting point.
+
+## Engineering Guides & Public Evidence
+- Form reliability test report: https://roxtech.online/blog/form-reliability-test-report
+- Website launch checklist: https://roxtech.online/blog/website-launch-checklist
+- ERP or inventory software: https://roxtech.online/blog/erp-or-inventory-software
+- Offline mobile app checklist: https://roxtech.online/blog/offline-mobile-app-checklist
+- AI automation pilot: https://roxtech.online/blog/ai-automation-pilot
+- Business dashboard KPI checklist: https://roxtech.online/blog/business-dashboard-kpi-checklist
+- Modern ERP planning: https://roxtech.online/blog-erp-planning
+- Web performance checklist: https://roxtech.online/blog-web-performance
+- Data migration checklist: https://roxtech.online/blog-data-migration
+
+## Key Site URLs
+- Home: https://roxtech.online/
+- About: https://roxtech.online/about
+- Services: https://roxtech.online/services
+- Industries: https://roxtech.online/industries
+- Blog / Insights: https://roxtech.online/blog
+- Careers: https://roxtech.online/careers
+- Contact / Quote: https://roxtech.online/contact
+- Security: https://roxtech.online/security
+- Privacy: https://roxtech.online/privacy
+- Terms: https://roxtech.online/terms
+- XML Sitemap: https://roxtech.online/sitemap.xml
+- Short AI summary: https://roxtech.online/llms.txt
+- Service Q&A reference: https://roxtech.online/service-answers.md
+
+Updated: 2026-12-25. Project scope, budget, timeline, support, and handover are agreed individually. The canonical site is roxtech.online.

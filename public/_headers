@@ -19,6 +19,12 @@
 
 /llms.txt
   ! Cache-Control
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+/llms-full.txt
+  ! Cache-Control
+  Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
 # Mutable asset names are not content hashes. Keep repeat visits fast without

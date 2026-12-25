@@ -26,5 +26,11 @@
       "database_name": "roxtech-consultations",
       "database_id": "d8a35c52-b294-42a0-a14b-584d6d5e5e42"
     }
+  ],
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["no-reply@notify.roxtech.online"]
+    }
   ]
 }

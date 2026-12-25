@@ -34,7 +34,7 @@
 - How can clients engage RoxTech? The company works entirely online. [Request a project consultation or quote](https://roxtech.online/contact).
 - How long does a project take? Timing depends on scope, integrations and reviews; milestones are agreed before work starts.
 - How is pricing determined? A quote is based on written scope after reviewing requirements. Quotation factors include pages or features, custom design, integrations, data migration, automation complexity, testing, timeline, revisions and maintenance. No fixed or starting prices are published; scope, estimated timeline, deliverables and applicable support terms are agreed before work starts.
-- Who owns the code? Ownership, access and documentation are agreed in the project scope.
+- Who owns the code? RoxTech provides the full custom project source code, repository access, and handover documentation as agreed in the written scope. Third-party and open-source libraries remain under their respective licenses.
 - What support is available? Bug fixes, updates and maintenance can be scoped before launch.
 - Which technologies does RoxTech use? React, Next.js, Node.js, Python, Django, PostgreSQL and Flutter, depending on requirements.
 - How is security handled? OWASP guidance informs project-specific security requirements, access controls and testing. [Security information](https://roxtech.online/security).

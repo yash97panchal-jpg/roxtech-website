@@ -63,7 +63,7 @@ Timing depends on the scope, integrations, and review schedule. We agree on mile
 We quote against a written scope after reviewing your requirements. Factors that affect the quotation include the number of pages or features, custom design needs, integrations, data migration, automation complexity, testing, delivery timeline, revisions, and ongoing maintenance. Scope, estimated timeline, deliverables, and applicable support terms are agreed before work begins. If the scope changes, we discuss how it affects cost and timing before proceeding. RoxTech does not publish fixed or starting prices.
 
 ### Who owns the code?
-We agree on source code ownership, access, and documentation as part of the written scope.
+RoxTech provides the full custom project source code, repository access, and handover documentation as agreed in the written scope. Third-party and open-source libraries remain under their respective licenses.
 
 ### What support do you offer after launch?
 We can discuss bug fixes, updates, and other maintenance needs before launch. Support is included when agreed in the scope.

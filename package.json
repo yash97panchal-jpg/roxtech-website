@@ -9,7 +9,7 @@
     "build:check": "wrangler deploy --dry-run"
   },
   "devDependencies": {
-    "cf": "1.2.0",
+    "cf": "1.4.0",
     "wrangler": "4.176.0"
   },
   "type": "module",

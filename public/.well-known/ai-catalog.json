@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agentready.org/schemas/ai-catalog-v1.json",
+  "name": "RoxTech",
+  "url": "https://roxtech.online/",
+  "description": "RoxTech is an independent online IT services and software consultancy delivering web development, ERP and custom software, mobile app development, AI and automation, and data services.",
+  "updated": "2026-12-29",
+  "contact": {
+    "email": "hello@roxtech.online",
+    "telephone": "+918460162774",
+    "url": "https://roxtech.online/contact"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/roxtech.online/",
+    "https://www.instagram.com/roxtech.online/",
+    "https://github.com/RoxTech-Online",
+    "https://clutch.co/profile/roxtech"
+  ],
+  "resources": {
+    "llms": "https://roxtech.online/llms.txt",
+    "llmsFull": "https://roxtech.online/llms-full.txt",
+    "serviceAnswers": "https://roxtech.online/service-answers.md",
+    "sitemap": "https://roxtech.online/sitemap.xml",
+    "robots": "https://roxtech.online/robots.txt",
+    "security": "https://roxtech.online/.well-known/security.txt"
+  },
+  "pages": [
+    { "name": "Home", "url": "https://roxtech.online/" },
+    { "name": "Services", "url": "https://roxtech.online/services" },
+    { "name": "Web Development", "url": "https://roxtech.online/services/web-development" },
+    { "name": "ERP & Custom Software", "url": "https://roxtech.online/services/erp-custom-software" },
+    { "name": "Mobile App Development", "url": "https://roxtech.online/services/mobile-app-development" },
+    { "name": "AI & Automation", "url": "https://roxtech.online/services/ai-automation" },
+    { "name": "Data Services", "url": "https://roxtech.online/services/data-services" },
+    { "name": "Industries", "url": "https://roxtech.online/industries" },
+    { "name": "About", "url": "https://roxtech.online/about" },
+    { "name": "Insights & Blog", "url": "https://roxtech.online/blog" },
+    { "name": "Contact & Quote", "url": "https://roxtech.online/contact" }
+  ]
+}

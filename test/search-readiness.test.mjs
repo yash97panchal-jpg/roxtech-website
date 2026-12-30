@@ -19,10 +19,11 @@ test('all sitemap routes have unique metadata, canonical URLs and valid linked s
     assert.ok(description && !descriptions.has(description), route + ' description');
     titles.add(title); descriptions.add(description);
     assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/i)?.[1], route);
+    assert.equal((html.match(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi) || []).length, 1, route + ' single canonical');
     assert.equal(html.match(/<meta property="og:url" content="([^"]+)"/i)?.[1], route);
     assert.equal((html.match(/<h1\b/gi) || []).length, 1, route + ' heading');
     const scripts = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
-    assert.ok(scripts.length, route + ' structured data');
+    assert.equal(scripts.length, 1, route + ' single structured data block');
     const nodes = scripts.flatMap(match => {
       const schema = JSON.parse(match[1]);
       assert.equal(schema['@context'], 'https://schema.org');
@@ -52,4 +53,11 @@ test('public sitemap excludes admin routes; robots advertises the sitemap', () =
   assert.match(read('robots.txt'), /^Sitemap: https:\/\/roxtech\.online\/sitemap\.xml$/m);
   assert.match(read('robots.txt'), /^Disallow: \/admin$/m);
   assert.match(read('robots.txt'), /^Disallow: \/api\/$/m);
+  const notFound = read('404.html');
+  assert.match(notFound, /<meta\s+name=["']robots["']\s+content=["']noindex,\s*nofollow["']/i);
+  for (const legalPath of ['/privacy', '/terms', '/security']) assert.ok(notFound.includes(`href="${legalPath}"`), '404 missing ' + legalPath);
+  const repoRoot = new URL('../', import.meta.url);
+  for (const synced of ['sitemap.xml', '_headers', 'robots.txt']) {
+    assert.equal(read(synced), readFileSync(new URL(synced, repoRoot), 'utf8'), synced + ' root/public sync');
+  }
 });

@@ -1,0 +1,61 @@
+name: RoxTech Cloud Audit & Auto-Improve
+
+on:
+  schedule:
+    # Runs every 30 minutes 24/7 in the cloud (independent of local PC power/sleep).
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit-and-improve:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check 11:00 PM - 1:00 PM IST active window
+        id: window
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "active=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          IST_HOUR=$(TZ='Asia/Kolkata' date +%-H)
+          if [ "$IST_HOUR" -eq 23 ] || [ "$IST_HOUR" -lt 13 ]; then
+            echo "Inside 11:00 PM - 1:00 PM IST window (IST hour: $IST_HOUR)."
+            echo "active=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Outside 11:00 PM - 1:00 PM IST window (IST hour: $IST_HOUR). Skipping."
+            echo "active=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.window.outputs.active == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        if: steps.window.outputs.active == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.window.outputs.active == 'true'
+        run: npm ci
+
+      - name: Run automated non-visual audit & safe fixes
+        if: steps.window.outputs.active == 'true'
+        run: node scripts/auto-audit.mjs
+
+      - name: Commit safe non-visual fixes if any
+        if: steps.window.outputs.active == 'true'
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _headers sitemap.xml robots.txt public/_headers public/sitemap.xml public/robots.txt
+            git diff --cached --quiet || (git commit -m "chore: automated non-visual SEO/security audit fixes" && git push)
+          else
+            echo "No changes to commit."
+          fi

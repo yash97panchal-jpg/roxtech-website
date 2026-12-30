@@ -133,4 +133,4 @@ We use OWASP guidance to discuss security requirements such as access controls a
 - Short AI summary: https://roxtech.online/llms.txt
 - Service Q&A reference: https://roxtech.online/service-answers.md
 
-Updated: 2026-12-25. Project scope, budget, timeline, support, and handover are agreed individually. The canonical site is roxtech.online.
+Updated: 2026-12-30. Project scope, budget, timeline, support, and handover are agreed individually. The canonical site is roxtech.online.
